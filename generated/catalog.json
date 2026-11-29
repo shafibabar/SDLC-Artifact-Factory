@@ -9536,12 +9536,12 @@
         "has_assets": false,
         "has_contract_test": true,
         "has_evals": false,
-        "has_examples": false,
+        "has_examples": true,
         "has_references": true,
-        "has_resources": false,
-        "has_scripts": false,
+        "has_resources": true,
+        "has_scripts": true,
         "has_steps": false,
-        "has_templates": false,
+        "has_templates": true,
         "name": "react-component-testing",
         "owner": "frontend-engineer",
         "phase": "implement",
@@ -9549,27 +9549,59 @@
           "react-component-tests"
         ],
         "related": [
-          "go-unit-test",
+          "acceptance-criteria",
+          "api-contract-design",
+          "bdd-feature-file",
+          "cd-pipeline",
+          "ci-pipeline",
+          "go-mutation-test",
+          "microfrontend-architecture",
+          "mock-generation",
+          "python-mutation-test",
           "react-accessibility",
-          "react-api-client"
+          "react-api-client",
+          "react-component-design",
+          "react-dockerfile",
+          "react-e2e-testing",
+          "react-observability",
+          "react-project-structure",
+          "react-routing",
+          "react-state-management",
+          "sdlc-config-management",
+          "test-fixture-design",
+          "test-pyramid",
+          "uat-plan",
+          "ui-component-spec"
         ],
-        "sources": [],
+        "sources": [
+          "research/frontend-engineering/react-design-patterns-roldan.md",
+          "research/testing/agile-testing-crispin-gregory.md",
+          "research/testing/jest-axe-axe-core-official-docs.md",
+          "research/testing/msw-official-docs.md",
+          "research/testing/react-component-testing-official-docs.md",
+          "research/testing/stryker-js-official-docs.md",
+          "research/testing/testing-library-official-docs.md",
+          "research/testing/unit-testing-khorikov.md",
+          "research/testing/vitest-official-docs.md"
+        ],
         "status": "stable",
         "tags": [
+          "coverage",
           "frontend",
           "implement",
           "jest-axe",
           "msw",
-          "query-priority",
+          "mutation-testing",
           "react",
           "react-testing-library",
-          "snapshot-testing",
+          "strykerjs",
           "tdd",
           "testing",
           "user-event",
-          "vitest"
+          "vitest",
+          "wcag-2-2"
         ],
-        "version": "2.0.0"
+        "version": "3.0.0"
       },
       {
         "created": "2026-06-25",
@@ -11534,8 +11566,8 @@
     "edges_agent_produces": 73,
     "edges_agent_skills": 189,
     "edges_skill_produces": 195,
-    "edges_skill_related": 1371,
-    "edges_skill_sources": 471,
+    "edges_skill_related": 1391,
+    "edges_skill_sources": 480,
     "hooks": 11,
     "orphan_skills": 0,
     "skills": 190,
@@ -11547,20 +11579,20 @@
     "agents_with_produces": 5,
     "agents_with_status": 5,
     "commands_with_test": 15,
-    "research_files_cited": 131,
+    "research_files_cited": 136,
     "skills_with_assets": 6,
     "skills_with_contract_test": 115,
     "skills_with_domain": 190,
     "skills_with_evals": 74,
-    "skills_with_examples": 74,
+    "skills_with_examples": 75,
     "skills_with_produces": 190,
     "skills_with_references": 186,
-    "skills_with_resources": 73,
-    "skills_with_scripts": 67,
-    "skills_with_sources": 75,
+    "skills_with_resources": 74,
+    "skills_with_scripts": 68,
+    "skills_with_sources": 76,
     "skills_with_status": 190,
     "skills_with_steps": 0,
-    "skills_with_templates": 72
+    "skills_with_templates": 73
   },
   "edges": {
     "agent_produces": [
@@ -17575,7 +17607,39 @@
         "skill": "react-component-design"
       },
       {
-        "related": "go-unit-test",
+        "related": "acceptance-criteria",
+        "skill": "react-component-testing"
+      },
+      {
+        "related": "api-contract-design",
+        "skill": "react-component-testing"
+      },
+      {
+        "related": "bdd-feature-file",
+        "skill": "react-component-testing"
+      },
+      {
+        "related": "cd-pipeline",
+        "skill": "react-component-testing"
+      },
+      {
+        "related": "ci-pipeline",
+        "skill": "react-component-testing"
+      },
+      {
+        "related": "go-mutation-test",
+        "skill": "react-component-testing"
+      },
+      {
+        "related": "microfrontend-architecture",
+        "skill": "react-component-testing"
+      },
+      {
+        "related": "mock-generation",
+        "skill": "react-component-testing"
+      },
+      {
+        "related": "python-mutation-test",
         "skill": "react-component-testing"
       },
       {
@@ -17584,6 +17648,54 @@
       },
       {
         "related": "react-api-client",
+        "skill": "react-component-testing"
+      },
+      {
+        "related": "react-component-design",
+        "skill": "react-component-testing"
+      },
+      {
+        "related": "react-dockerfile",
+        "skill": "react-component-testing"
+      },
+      {
+        "related": "react-e2e-testing",
+        "skill": "react-component-testing"
+      },
+      {
+        "related": "react-observability",
+        "skill": "react-component-testing"
+      },
+      {
+        "related": "react-project-structure",
+        "skill": "react-component-testing"
+      },
+      {
+        "related": "react-routing",
+        "skill": "react-component-testing"
+      },
+      {
+        "related": "react-state-management",
+        "skill": "react-component-testing"
+      },
+      {
+        "related": "sdlc-config-management",
+        "skill": "react-component-testing"
+      },
+      {
+        "related": "test-fixture-design",
+        "skill": "react-component-testing"
+      },
+      {
+        "related": "test-pyramid",
+        "skill": "react-component-testing"
+      },
+      {
+        "related": "uat-plan",
+        "skill": "react-component-testing"
+      },
+      {
+        "related": "ui-component-spec",
         "skill": "react-component-testing"
       },
       {
@@ -20347,6 +20459,42 @@
       {
         "skill": "python-unit-test",
         "source": "research/testing/unit-testing-khorikov.md"
+      },
+      {
+        "skill": "react-component-testing",
+        "source": "research/frontend-engineering/react-design-patterns-roldan.md"
+      },
+      {
+        "skill": "react-component-testing",
+        "source": "research/testing/agile-testing-crispin-gregory.md"
+      },
+      {
+        "skill": "react-component-testing",
+        "source": "research/testing/jest-axe-axe-core-official-docs.md"
+      },
+      {
+        "skill": "react-component-testing",
+        "source": "research/testing/msw-official-docs.md"
+      },
+      {
+        "skill": "react-component-testing",
+        "source": "research/testing/react-component-testing-official-docs.md"
+      },
+      {
+        "skill": "react-component-testing",
+        "source": "research/testing/stryker-js-official-docs.md"
+      },
+      {
+        "skill": "react-component-testing",
+        "source": "research/testing/testing-library-official-docs.md"
+      },
+      {
+        "skill": "react-component-testing",
+        "source": "research/testing/unit-testing-khorikov.md"
+      },
+      {
+        "skill": "react-component-testing",
+        "source": "research/testing/vitest-official-docs.md"
       },
       {
         "skill": "read-model-design",
