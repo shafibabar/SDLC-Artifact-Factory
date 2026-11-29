@@ -14,7 +14,7 @@ description: >
   real", "add a p99 budget to the benchmark", "run benchmarks on
   ubuntu-latest", "our handler must take under 5 ms". Produces
   performance-regression-gate.
-version: 3.0.0
+version: 3.0.1
 phase: quality
 owner: test-strategist
 created: 2026-06-25
@@ -63,11 +63,11 @@ Every product size follows all ten, lean included (D048.2); size changes how man
 1. **How it is decided:** "old and new code are benchmarked side by side in the same job on the same machine, alternating, and that comparison alone decides"; a stored baseline, a laptop number or one run is never evidence, and there is no baseline to "update so CI passes".
 2. **What counts:** "statistically real by benchstat's test (not `~`) and larger than the product's percentage"; name the percentage and its source (a requirement id, or the default 10%, unverified until measured on the product's runner). Name the correction in words when several benchmarks are compared: Bonferroni, alpha divided by the number of comparisons.
 3. **When it blocks:** "pull requests get a report only, on GitHub-hosted runners; the full run before each release blocks publication and finishes first (the publishing job needs it), on the product team's dedicated self-hosted runner". Never `release: published`, never a path filter.
-4. **Numbers:** an absolute limit only where an NFR or SLO states it for that operation, cited by id; otherwise "not slower than before". Never split an end-to-end latency into an in-process budget, and say a benchmark reports a mean per iteration, not a p99.
+4. **Numbers:** an absolute limit only where an NFR or SLO states it for that operation, cited by id; otherwise "not slower than before". Never split an end-to-end latency into an in-process budget, and say both halves: a benchmark's ns/op is a mean per iteration, never a p99, and a percentile counts only if the benchmark measures it and reports it with `b.ReportMetric`; otherwise the load test verifies it.
 5. **How benchmarks are written:** `for b.Loop()` in `//go:build perf` files, setup before the loop, never mixed with `b.N`.
 6. **Tools:** benchstat pinned to its pseudo-version, never `@latest`; it has no failing exit, so `check-go-performance.sh` gives the verdict.
 7. **What is benchmarked:** hot paths tied to NFR or SLO ids, plus what a profile shows hot.
-8. **Load-test rules:** benchmarks run in-process, so the designated environment and signed impact statement do not apply.
+8. **Load-test rules:** benchmarks run in-process, so the designated environment and signed impact statement do not apply; say in the same breath that the release verdict stays on the team's dedicated self-hosted runner.
 9. **The report** the product owner approves.
 10. **One line on what was run**; anything not run (GitHub Actions, the self-hosted runner, Linux) is called unverified.
 
