@@ -5,6 +5,8 @@
 set -uo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$SCRIPT_DIR/../lib/harness.sh"
+# GitHub Actions sets these on every job; the tests set them only where a case needs them.
+unset RUNNER_ENVIRONMENT RUNNER_NAME
 SCRIPT="$REPO_ROOT/skills/go-performance-test/scripts/run-go-performance.sh"
 TMP="$(cd "$(mktemp -d)" && pwd -P)"
 trap 'rm -rf "$TMP"' EXIT
