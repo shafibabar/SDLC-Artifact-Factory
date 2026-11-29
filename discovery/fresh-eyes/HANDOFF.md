@@ -17,7 +17,7 @@ Work moved to another machine and another Claude account. Everything needed is i
 
 ## Status
 
-Done and merged into the wave branch (23 sub-issues, board status Done): setup (#1451, #1453, #1455), research (#1456–#1459, #1473, #1474), Python build-skill repair (#1477), and **21 of 24 skills**:
+Done and merged into the wave branch (24 sub-issues, board status Done): setup (#1451, #1453, #1455), research (#1456–#1459, #1473, #1474), Python build-skill repair (#1477), and **22 of 24 skills**:
 
 | Skill | Eval runs | Eval cost | Final |
 |---|---|---|---|
@@ -42,7 +42,8 @@ Done and merged into the wave branch (23 sub-issues, board status Done): setup (
 | go-mutation-test | 6 | $16.66 | pass, +1.00 |
 | python-mutation-test | 2 | $5.56 | pass, +1.00 |
 | go-performance-test | 2 | $5.46 | pass, +0.89 |
-| **Total** | | **$173.90** | |
+| python-performance-test | 4 | $11.73 | pass, +0.89 |
+| **Total** | | **$185.63** | |
 
 Earlier chat and issue totals of $73.99, $87.90 and $98.37 were addition errors; $84.87 is the sum of the saved run results (which are gitignored and stay on the old machine).
 
@@ -51,7 +52,7 @@ Also done (2026-11-28): **#1510**, every script and test runs on stock macOS as 
 Remaining:
 
 0. **Working procedure per skill (product owner, 2026-11-28):** discovery of the current state by one subagent, research by a second only if required, then rebuild, separately authored evals, eval runs, CI on both systems, merge into the wave branch. The product owner has authorised continuing through the remaining skills in sequence under it.
-1. **#1500** `python-performance-test` next (follows the D048 performance decisions of 2026-11-29), then #1501–#1502 in order. Eval spend outside the per-skill table: #1510 $5.67, #1512 $20.30, #1518 $3.96, `go-load-test` re-run on #1494 $2.75, `go-chaos-test` re-runs on #1496 $8.56. Lab briefs: no machine-wide cleanup. For #1503: the alignment lists on #1489–#1499 (for #1499: `schemas/sdlc-config.schema.json:85` and `config-field-reference.md:119` default 12 → 10, `go-makefile` committed-baseline lines and `bench` target without `-tags perf`, `go-performance-optimization` `b.N` and baseline lines; for #1498: `test-pyramid` coverage-and-mutation-gates lines 74-75 `--all true` and `skipped`, `ci-pipeline`/`cd-pipeline` mutation job, `python-makefile` mutation targets; for #1497: `test-pyramid` coverage-and-mutation-gates lines 32 and 70, `sdlc-config-management` cadence line 116, `go-performance-test` package-targeting lines), including `disaster-recovery-plan` (weekly production chaos), `ci-pipeline`, `go-concurrency-patterns`, and the missing circuit breaker, bulkhead and retry in both the Go and the Python build skills (a later wave).
+1. **#1501** `react-component-testing` next, then #1502 `react-e2e-testing`. Eval spend outside the per-skill table: #1510 $5.67, #1512 $20.30, #1518 $3.96, `go-load-test` re-run on #1494 $2.75, `go-chaos-test` re-runs on #1496 $8.56. Lab briefs: no machine-wide cleanup. For #1503: the alignment lists on #1489–#1500 (for #1500: `python-makefile` Python 3.12 and no perf targets, `python-performance-optimization` `tests/perf/` and single-table evidence, test-pyramid examples 02:53 and 03:55 trigger and Python selector; for #1499: `schemas/sdlc-config.schema.json:85` and `config-field-reference.md:119` default 12 → 10, `go-makefile` committed-baseline lines and `bench` target without `-tags perf`, `go-performance-optimization` `b.N` and baseline lines; for #1498: `test-pyramid` coverage-and-mutation-gates lines 74-75 `--all true` and `skipped`, `ci-pipeline`/`cd-pipeline` mutation job, `python-makefile` mutation targets; for #1497: `test-pyramid` coverage-and-mutation-gates lines 32 and 70, `sdlc-config-management` cadence line 116, `go-performance-test` package-targeting lines), including `disaster-recovery-plan` (weekly production chaos), `ci-pipeline`, `go-concurrency-patterns`, and the missing circuit breaker, bulkhead and retry in both the Go and the Python build skills (a later wave).
 2. **#1507** Python coverage gate lists test-support code (decided, option B); re-evaluate `python-unit-test`. Separate branch.
 3. **#1490–#1502** the other 13 skills: python-contract, go/python e2e, load, chaos, mutation, performance, react-component, react-e2e.
 4. **#1503** close-out: follow-ups recorded on #1450 and #1503 (including re-running evals for `test-pyramid`, `go-unit-test`, `mock-generation`, edited after they passed), then a PR from the wave branch to `main` for the product owner's review. Also for #1503: align `test-pyramid`, `ci-pipeline` and `cd-pipeline` with the daily Pact run and the `can-i-deploy` deployment check.
