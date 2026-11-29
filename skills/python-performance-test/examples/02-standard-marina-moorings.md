@@ -46,7 +46,7 @@ The job is green, because pull requests are report only; the reviewer sees the l
 
 ## The release
 
-Tag `v2.3.0` starts `release.yml`. Its `performance` job calls `performance.yml`; `release-verdict` runs on `[self-hosted, marina-perf-01]`, a small machine in the harbour office used for nothing else, power profile fixed to performance, updates scheduled for Sunday nights; the repository is private, and the runner is registered to it alone. The old code is `v2.2.1`. Result: PASS, `test_allocate_berth[berths=300]` median 6.1 ms against its 20 ms limit. `publish` ran only after that, because it `needs: [performance]`.
+Tag `v2.3.0` starts `release.yml`. Its `performance` job calls `performance.yml`; `release-verdict` runs on `[self-hosted, marina-perf-01]`, a small machine in the harbour office used for nothing else, power profile fixed to performance, updates scheduled for Sunday nights; the repository is private, and the runner is registered to it alone. The old code is `v2.2.1`. Result: PASS, `test_allocate_berth[berths=300]` centre 6.1 ms against its 20 ms limit. `publish` ran only after that, because it `needs: [performance]`.
 
 The test-strategist fills `python-performance-report.md`, appends the four trend lines to `perf/trend.csv`, and puts the report to the product owner.
 

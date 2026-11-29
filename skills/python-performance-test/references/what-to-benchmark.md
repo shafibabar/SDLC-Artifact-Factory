@@ -24,7 +24,7 @@ Procedure:
 
 - **An end-to-end latency is not an in-process limit.** "p95 under 300 ms at the API" covers network, the mesh, middleware, the database and the handler. Dividing it into a handler budget ("5 ms for the logic") invents a number nobody agreed. Benchmark the handler as delta only and leave the 300 ms to the load test (`python-load-test`), which measures the deployed system.
 - **No requirement, no number.** If the product owner wants an absolute limit on a function, it goes into the NFR specification first, with its id; then the `limit` line cites it.
-- **A benchmark reports no percentile.** Each round's figure is the median of that round's per-call times, and the verdict compares the medians of the rounds. A "p99" from a benchmark is not measured; a percentile counts only if a test measures it and reports it, and then it is the p99 of one in-process call, not of a request. Otherwise the load test verifies it.
+- **A benchmark reports no percentile.** Each round's figure is the mean of that round's per-call times, and the verdict compares the median of those figures on each side. A "p99" from a benchmark is not measured; a percentile counts only if a test measures it and reports it, and then it is the p99 of one in-process call, not of a request. Otherwise the load test verifies it.
 
 ## Memory: gated only where a requirement states it
 

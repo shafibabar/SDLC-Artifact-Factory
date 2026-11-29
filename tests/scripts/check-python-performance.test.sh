@@ -99,7 +99,7 @@ for side in ("old", "new"):
             fig = base.get(name, 1e-6) * (1 + jitter) * (slow.get(name, 1.0) if side == "new" else 1.0)
             r, it = shape.get((side, name), (20, 100))
             b = {"group": None, "name": name, "fullname": "tests/performance/test_x.py::" + name, "params": None,
-                 "extra_info": {}, "options": {}, "stats": {"data": [fig * 0.99, fig, fig * 1.01], "rounds": r,
+                 "extra_info": {}, "options": {}, "stats": {"data": ([fig, fig, fig * 3] if (side, name) in extra.get("skew", ()) else [fig * 0.99, fig, fig * 1.01]), "rounds": r,
                  "iterations": it, "median": fig, "mean": fig}}
             if name in peak:
                 b["extra_info"]["peak_bytes"] = peak[name] * (extra.get("peak_factor", 1) if side == "new" else 1)
@@ -149,6 +149,8 @@ case_ "release: a real slowdown over the percentage fails and blocks" 1 "Verdict
 case_ "release: the regression names benchmark, change and threshold" 1 "Problem: test_nearest \+40\.[0-9]+% \(p=1.08e-05\) over 10% \(default-unverified\)" release "$REL; $SLOW"
 case_ "pull request: the same slowdown is reported, exit 0" 0 "Verdict: FAIL \(report only" pr "$SLOW"
 case_ "a real slowdown within the percentage passes" 0 "real, within 10%" pr 'slow["test_label"] = 1.05'
+case_ "the figure per round is the mean: one slow call in each new round counts" 1 "Problem: test_label \+6[67]\.[0-9]+%" release "$REL; extra['skew'] = [('new', 'test_label')]"
+case_ "the verdict names the mean as the figure per round" 0 "Figure per round: the mean of that round's per-call times" pr ''
 case_ "a faster benchmark passes" 0 "test_label .*faster" pr 'slow["test_label"] = 0.7'
 case_ "a large change that is not significant is not a slowdown" 0 "test_index .*~ .*no change.*|Verdict: PASS" pr 'slow["test_index"] = 1.0'
 case_ "a time limit exceeded fails" 1 "Problem: test_nearest time per call 6.0[0-9]* ms > 5 ms \(NFR-PERF-01\)" release "$REL; base['test_nearest'] = 6e-3"

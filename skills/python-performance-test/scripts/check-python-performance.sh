@@ -23,8 +23,9 @@
 #                                              release, against that old commit only (release mode)
 # A benchmark is named by pytest-benchmark's "name" (test_parse, test_rank[2000]).
 #
-# The figure for one round is the median of that round's per-call times
-# (stats.data); each side then has one figure per round. The two samples are
+# The figure for one round is the mean of that round's per-call times
+# (stats.data; product owner, 2026-11-29, as go-performance-test's ns/op);
+# each side then has one figure per round. The two samples are
 # compared with the two-sided Mann-Whitney U test, as benchstat does, computed
 # by scipy.stats.mannwhitneyu in <python> (default <project-dir>/.venv/bin/python,
 # else python3): exact when there are no ties and at most 50 rounds a side;
@@ -33,8 +34,8 @@
 # correction. Significant means p <= alpha / g, where g is the number of
 # benchmarks compared (Bonferroni: the chance of any false slowdown in the run
 # stays at most alpha; NIST/SEMATECH 7.4.7.3). The change is the median of the
-# new figures against the median of the old. A regression is significant AND
-# larger than max_increase. A time limit is judged on the new median; a memory
+# new rounds' figures against the median of the old (benchstat's centre). A regression is significant AND
+# larger than max_increase. A time limit is judged on the new centre (median of the rounds); a memory
 # limit on the largest peak_bytes of the new rounds. Peak memory with no
 # memory_limit is reported as not gated.
 # Verdicts:
@@ -216,7 +217,7 @@ for s in sides:
             if shape.setdefault(name, key) != key:
                 invalid(f"{name}: rounds and iterations differ between runs ({shape[name]} and {key}); "
                         "write it with benchmark.pedantic and fixed rounds and iterations")
-            data[s].setdefault(name, []).append(statistics.median(times))
+            data[s].setdefault(name, []).append(statistics.mean(times))
             if s == "new" and "peak_bytes" in (b.get("extra_info") or {}):
                 peaks.setdefault(name, []).append(int(b["extra_info"]["peak_bytes"]))
 if len(pyver) != 1:
@@ -296,7 +297,7 @@ def show(x):
 say(f"Run: {mode}; old {run['old_commit'][:12]} against new {run['new_commit'][:12]}; {rounds} rounds "
     f"{'of the new code only' if first else 'alternating'}; Python {run['python']}; {run.get('machine', '?')}; "
     f"runner {run['runner_environment']} {run['runner_name']}")
-say("Figure per round: the median of that round's per-call times; centre: the median of the rounds")
+say("Figure per round: the mean of that round's per-call times; centre: the median of the rounds")
 if not first:
     say(f"Significance: two-sided Mann-Whitney U (scipy {scipy_version}), alpha {alpha} / {g} benchmarks = {alpha_g:.6g} (Bonferroni)")
 say()
@@ -346,7 +347,7 @@ if limits or mem_limits or peaks:
 for name, value, req in limits:
     med = statistics.median(data["new"][name])
     ok = med <= value
-    say(f"| {name} time per call <= {show(value)} | {req} | median {show(med)} | {'met' if ok else 'EXCEEDED'} |")
+    say(f"| {name} time per call <= {show(value)} | {req} | centre {show(med)} | {'met' if ok else 'EXCEEDED'} |")
     if not ok:
         limit_fail.append(f"{name} time per call {show(med)} > {show(value)} ({req})")
 gated = {n for n, _, _ in mem_limits}

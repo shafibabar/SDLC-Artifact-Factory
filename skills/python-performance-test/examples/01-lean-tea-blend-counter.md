@@ -206,7 +206,7 @@ The plain `benchmark(...)` run also showed why `pedantic` is required: pytest-be
 
 ## The figure per round and the noise on this Mac
 
-Twelve runs of unchanged code against itself (a doc-only commit against `v0.1.0`), change of the centre with the median per round:
+Twelve runs of unchanged code against itself (a doc-only commit against `v0.1.0`), change of the centre with the median per round (the figure the lab first chose; the verdict now uses the mean, see below):
 
 | Run | build_flavour_index | label | nearest_blends | parse_recipe | quote |
 |---|---|---|---|---|---|
@@ -223,7 +223,7 @@ Twelve runs of unchanged code against itself (a doc-only commit against `v0.1.0`
 | 11 | +0.05% | -0.43% | -0.24% | +0.02% | -3.06% |
 | 12 | +0.03% | +0.03% | -0.34% | -0.13% | +0.43% |
 
-Largest 3.06% (the coroutine benchmark), mean of the sizes 0.54%; none of the 60 significant at the corrected 0.01 (two at an uncorrected 0.05). The same runs with the mean per round: largest 1.93%, mean 0.48%, the same two at 0.05. The median's rounds were steadier (round-to-round variation 1.15% against 2.04%, median over 120 samples), so the skill uses the median per round (`../references/comparison-and-verdict.md`). Within a run, single per-round figures spread by up to 34%. Hence the default of 10%: about three times the largest shift, below the real 28.6% slowdown, above the real 4.13% one. It holds for this Mac only; a hosted runner and the product's own release runner are unmeasured, so the default stays labelled unverified until the product measures its runner the same way.
+Largest 3.06% (the coroutine benchmark), mean of the sizes 0.54%; none of the 60 significant at the corrected 0.01 (two at an uncorrected 0.05). The same runs with the mean per round: largest 1.93%, mean 0.48%, the same two at 0.05. The median's rounds were steadier (round-to-round variation 1.15% against 2.04%, median over 120 samples), but the product owner chose the mean per round on 2026-11-29 for consistency with `go-performance-test` (`../references/comparison-and-verdict.md`). The verdict outputs in the table above were produced with the median per round; they were not re-run with the mean. Within a run, single per-round figures spread by up to 34%. Hence the default of 10%: about three times the largest shift (five times the mean figure's 1.93%), below the real 28.6% slowdown, above the real 4.13% one. It holds for this Mac only; a hosted runner and the product's own release runner are unmeasured, so the default stays labelled unverified until the product measures its runner the same way.
 
 ## scipy against benchstat
 

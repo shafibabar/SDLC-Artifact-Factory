@@ -6,11 +6,11 @@ Self-contained. Read before judging a run, changing a threshold, reading pytest-
 
 1. **Side by side.** `run-python-performance.sh` checks the old code out in a throwaway detached worktree (`git worktree add -d`), builds each tree its own environment from its own lock file (`uv sync --frozen`, into that tree's `.venv`), and benchmarks the old and the new code in the same job, on the same machine, alternating: old then new in odd rounds, new then old in even ones. That comparison alone decides. A file of earlier results (the trend, or pytest-benchmark's `.benchmarks/` store) never decides: a number measured on another day or another machine differs for reasons that have nothing to do with the code (W3-D21).
 2. **A fixed number of rounds**, at least 10 (benchstat's documentation: at least 10, 20 if possible), set in `perf/settings.conf` before any run. Rerunning until a change appears, or until it disappears, is the multiple-testing error benchstat's documentation names; "re-run at higher rounds to confirm" is that error.
-3. **One figure per round.** Each round is one `pytest -m performance --benchmark-only` run per side, writing `--benchmark-json`. Its `stats.data` holds the time per call of each of the benchmark's own rounds; the figure for the round is their **median**. Each side then has one figure per round, like benchstat's one ns/op per `-count`.
+3. **One figure per round.** Each round is one `pytest -m performance --benchmark-only` run per side, writing `--benchmark-json`. Its `stats.data` holds the time per call of each of the benchmark's own rounds; the figure for the round is their **mean**, as Go's ns/op is a mean per iteration. Each side then has one figure per round, like benchstat's one ns/op per `-count`.
 4. **The test.** Old and new figures are compared with the **two-sided Mann-Whitney U test**, as benchstat does, computed by **scipy** (`scipy.stats.mannwhitneyu`, product owner 2026-11-29), pinned in the dev group.
-5. **The verdict** (`check-python-performance.sh`) counts a slowdown only when it is **both** statistically real (p at or below the corrected level below) **and** larger than the product's percentage (`max_increase`). The change is the median of the new figures against the median of the old. A big change that is not significant is noise, whatever its size; a small, real change within the percentage is reported and passes.
+5. **The verdict** (`check-python-performance.sh`) counts a slowdown only when it is **both** statistically real (p at or below the corrected level below) **and** larger than the product's percentage (`max_increase`). Each side's centre is the median of its rounds' figures, as benchstat's; the change is the new centre against the old. A big change that is not significant is noise, whatever its size; a small, real change within the percentage is reported and passes.
 
-## Why the median per round (lab evidence)
+## Why the mean per round (the product owner's choice, with the lab evidence)
 
 Twelve runs of unchanged code against itself on the lab Mac (5 benchmarks, 10 rounds a side, 120 samples of 10 figures):
 
@@ -19,7 +19,7 @@ Twelve runs of unchanged code against itself on the lab Mac (5 benchmarks, 10 ro
 | Median of the round's per-call times | **1.15%** | 71 of 120 | 3.06% | 0.54% | 2 / 0 of 60 |
 | Mean of the round's per-call times | 2.04% | 49 of 120 | 1.93% | 0.48% | 2 / 0 of 60 |
 
-The median gives the test less noisy samples (one interrupted round moves a mean, not a median); the mean's centre moved slightly less across runs, both stayed far under 10%, and neither produced a false slowdown at the corrected level. The skill uses the median. This is one Mac; the product's release runner may differ.
+The product owner chose the **mean** on 2026-11-29, for consistency with `go-performance-test` (Go's ns/op is a mean per iteration), although the median's rounds varied less (1.15% against 2.04%): one interrupted round moves a mean, not a median. The mean's centre moved slightly less across runs (largest 1.93% against 3.06%), both stayed far under 10%, and neither produced a false slowdown after the Bonferroni correction. This is one Mac; the product's release runner may differ.
 
 ## How scipy is called, and how close it is to benchstat
 
@@ -46,7 +46,7 @@ At 0.05, about 5% of unchanged benchmarks will look significantly changed by cha
 
 ## Absolute limits
 
-Only where a requirement states one: `limit <benchmark> <seconds per call> <NFR-or-SLO-id>` and `memory_limit <benchmark> <bytes> <id>`. The time limit is compared with the new code's median, the memory limit with the largest `peak_bytes` over the new rounds. The verdict refuses a limit line without an id, and a memory limit on a benchmark that records no `peak_bytes`. Everywhere else the rule is "not slower than before", and memory is not gated. In the lab, a +29% slowdown (391 µs to 506 µs) still met its 5 ms limit: the comparison, not the limit, caught it.
+Only where a requirement states one: `limit <benchmark> <seconds per call> <NFR-or-SLO-id>` and `memory_limit <benchmark> <bytes> <id>`. The time limit is compared with the new code's centre (the median of its rounds' means), the memory limit with the largest `peak_bytes` over the new rounds. The verdict refuses a limit line without an id, and a memory limit on a benchmark that records no `peak_bytes`. Everywhere else the rule is "not slower than before", and memory is not gated. In the lab, a +29% slowdown (391 µs to 506 µs) still met its 5 ms limit: the comparison, not the limit, caught it.
 
 ## Verdicts
 
@@ -75,4 +75,4 @@ A benchmark renamed, added or removed cannot be compared. Declare it: `added <na
 
 ## The trend
 
-`--trend <file>` appends one CSV line per compared benchmark (date, mode, commits, Python, runner, benchmark, old and new medians, change, p, how p was computed, result). Release runs' lines go into `perf/trend.csv` with the report. It shows drift across releases; it never decides a verdict.
+`--trend <file>` appends one CSV line per compared benchmark (date, mode, commits, Python, runner, benchmark, old and new centres, change, p, how p was computed, result). Release runs' lines go into `perf/trend.csv` with the report. It shows drift across releases; it never decides a verdict.

@@ -28,7 +28,7 @@ traces-to: [implement/test-strategy.md, NFR and SLO ids benchmarked, commit [old
 
 ## Comparison
 
-Figure per round: the median of that round's per-call times; each side's centre is the median of its rounds. Significance: the two-sided Mann-Whitney U test (scipy [version], [method line from the verdict]) at alpha [a] divided by [g] benchmarks = [a/g] (Bonferroni, so the chance of any false slowdown in this run stays at most [a]).
+Figure per round: the mean of that round's per-call times; each side's centre is the median of its rounds. Significance: the two-sided Mann-Whitney U test (scipy [version], [method line from the verdict]) at alpha [a] divided by [g] benchmarks = [a/g] (Bonferroni, so the chance of any false slowdown in this run stays at most [a]).
 
 | Benchmark | Old | New | Change | p | Allowed | Result |
 |---|---|---|---|---|---|---|
@@ -40,7 +40,7 @@ Figure per round: the median of that round's per-call times; each side's centre 
 
 | Limit | Requirement | New | Result |
 |---|---|---|---|
-| [benchmark time per call <= value, or "none: every benchmark is delta only"] | [NFR-… / SLO-…] | [median] | [met / EXCEEDED] |
+| [benchmark time per call <= value, or "none: every benchmark is delta only"] | [NFR-… / SLO-…] | [centre: median of the rounds' means] | [met / EXCEEDED] |
 | [benchmark peak memory <= bytes, or "memory: not gated, no stated memory requirement"] | [NFR-… / SLO-…] | [largest peak] | [met / EXCEEDED] |
 
 ## Thresholds Used
@@ -61,6 +61,6 @@ Figure per round: the median of that round's per-call times; each side's centre 
 
 ## Limits of This Report
 
-Benchmarks run the product's own functions in-process; they measure no network, database or deployed system and say nothing about capacity or end-to-end latency (`python-load-test` does). The figure per round is a median of per-call times, not a percentile of requests. The result holds for this machine; [for a pull-request run: a GitHub-hosted runner, whose noise is not measured].
+Benchmarks run the product's own functions in-process; they measure no network, database or deployed system and say nothing about capacity or end-to-end latency (`python-load-test` does). The figure per round is a mean of per-call times, not a percentile of requests. The result holds for this machine; [for a pull-request run: a GitHub-hosted runner, whose noise is not measured].
 
 **For approval:** [the report itself; any accepted slowdown; any threshold or limit change asked for]

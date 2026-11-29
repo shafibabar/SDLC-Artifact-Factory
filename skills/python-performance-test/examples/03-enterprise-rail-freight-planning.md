@@ -41,7 +41,7 @@ Release `v5.0.0` adds a mandatory dangerous-goods segregation check to packing. 
 
 ```text
 | test_pack[wagons=60] | 142.0 ms | 155.3 ms | +9.37% | p=6.8e-08 n=20+20 | 5% (NFR-PERF-22) | REGRESSION |
-| test_pack[wagons=60] time per call <= 250 ms | NFR-PERF-21 | median 155.3 ms | met |
+| test_pack[wagons=60] time per call <= 250 ms | NFR-PERF-21 | centre 155.3 ms | met |
 | test_pack[wagons=60] peak memory <= 50331648 B | NFR-MEM-23 | largest peak 41203712 B | met |
 Verdict: FAIL (the release is blocked until the slowdown is fixed or the product owner accepts it)
 ```
