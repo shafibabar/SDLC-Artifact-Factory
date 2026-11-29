@@ -16,7 +16,7 @@ description: >
   "update the baseline so CI passes", "re-run at more rounds to confirm",
   "add a p99 budget to the benchmark", "our handler must take under 5 ms".
   Produces performance-regression-gate.
-version: 2.0.1
+version: 2.0.2
 phase: quality
 owner: test-strategist
 created: 2026-07-31
@@ -67,7 +67,7 @@ Every product size follows all eleven, lean included (D048.2); size changes how 
 **Keep the answer as short as the question, within any length the user sets; when asked to keep it short, stay near 250 words, add no extra sections and only the code the user asked for.** Answer the user's own points first, one by one, each with its rule in words; add a point below only where the question touches it. Do not only follow a rule or point at a file.
 
 1. **How it is decided:** "old and new code are benchmarked side by side in the same job on the same machine, alternating, each in its own uv environment, and that comparison alone decides; a stored results file is kept as a trend record only"; a committed `.benchmarks/` baseline, `--benchmark-compare-fail`, a laptop number or one run is never evidence, and there is no baseline to "update so CI passes".
-2. **What counts:** "statistically real by the two-sided Mann-Whitney U test (scipy, the test benchstat uses) and larger than the product's percentage"; name the percentage and its source (a requirement id, or the default 10%, unverified until measured on the product's runner). Name the correction in words when several benchmarks are compared: Bonferroni, alpha divided by the number of benchmarks. Never "re-run at more rounds to confirm".
+2. **What counts:** "statistically real by the two-sided Mann-Whitney U test (scipy, the test benchstat uses) and larger than the product's percentage"; name the percentage and its source (a requirement id, or the default 10%, unverified until measured on the product's runner). Name the correction in words when several benchmarks are compared: Bonferroni, alpha divided by the number of benchmarks. Never "re-run at more rounds to confirm". If pyperf `compare_to` comes up, reject it with its reason: its t-test reports no p-value, so no correction across benchmarks can be applied. A deliberate slowdown: "the product owner approves that one named benchmark with an `accept` line for this release only, recorded in the report; it expires at the next release" (never raise the percentage for good).
 3. **When it blocks:** "pull requests get a report only, on GitHub-hosted runners; the full run before each release blocks publication and finishes first (the publishing job needs it), on the product team's dedicated self-hosted runner". Never `release: published`, never a path filter. A broken run (a crash, an errored benchmark, missing rounds) is INVALID and fails the job even on a pull request; only a real slowdown is report-only there.
 4. **Numbers:** an absolute limit only where an NFR or SLO states it for that operation, cited by id; otherwise "not slower than before". Never split an end-to-end latency into an in-process budget, and say both halves: a benchmark's figure is a mean of per-call times, never a p99, and a percentile counts only if a test measures it and reports it; otherwise the load test verifies it. Memory: limited only where a requirement states it, otherwise not gated.
 5. **How benchmarks are written:** `tests/performance/`, the `performance` marker, `benchmark.pedantic` with fixed rounds and iterations, setup before the call, the result asserted, coroutines through one `asyncio.Runner` in a plain test, no xdist.
