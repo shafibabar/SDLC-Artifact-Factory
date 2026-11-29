@@ -142,7 +142,7 @@ Create and change them with Write and Edit so the manifest registers them; after
 - Accessibility checks target **WCAG 2.2**. (`test-pyramid`)
 - E2E journeys with **flakiness mitigation** (dynamic waits, deterministic seeding — never arbitrary sleeps). (`go-e2e-test`; Python: `python-e2e-test`)
 - **Test-trace correlation**: inject a test id so failures trace through the backend's OpenTelemetry spans.
-- **Performance gated** against regression (benchstat baselines); **load** is an indicative nightly check plus a verdict on the stated targets in a designated performance environment (`go-load-test`); **chaos** proves each resilience pattern the product implements (Circuit Breaker, Retry/Backoff, timeout, bulkhead, degradation) by its defined behaviour under an injected fault, and names a missing pattern as missing (`go-chaos-test`).
+- **Performance** compared old against new code side by side in one job (benchstat); pull requests get a report, the release run blocks publication on the team's dedicated self-hosted runner (`go-performance-test`); **load** is an indicative nightly check plus a verdict on the stated targets in a designated performance environment (`go-load-test`); **chaos** proves each resilience pattern the product implements (Circuit Breaker, Retry/Backoff, timeout, bulkhead, degradation) by its defined behaviour under an injected fault, and names a missing pattern as missing (`go-chaos-test`).
 
 ### 8. Strict, actionable assertions
 - Failures state **expected vs actual** with context, so a red test is diagnosable without a debugger.
@@ -186,7 +186,7 @@ Load each step's skill for the service's language before starting it (see **Load
 
 ### Shift-right (during Quality — once the system runs)
 5. **E2E** — automate the critical user journeys with trace correlation (`go-e2e-test`; Python: `python-e2e-test`).
-6. **Performance & load** — baseline and gate performance; verify SLOs under load (`go-performance-test`, `go-load-test`; Python: `python-performance-test`, `python-load-test`).
+6. **Performance & load** — compare old and new code side by side and gate the release; verify SLOs under load (`go-performance-test`, `go-load-test`; Python: `python-performance-test`, `python-load-test`).
 7. **Chaos** — inject faults to validate resilience patterns (`go-chaos-test`; Python: `python-chaos-test`).
 8. **Mutation** — run mutation testing monthly and before release; catch or record every planted mutant (`test-pyramid`; mechanics: `go-mutation-test`; Python: `python-mutation-test`).
 
@@ -228,7 +228,7 @@ Before declaring testing complete for a product:
 - [ ] Coverage is 100% lines and branches (Go limits stated), or a result above 90% carries a recorded waiver; every exclusion is approved
 - [ ] Every planted mutant is caught or recorded with a reason, or the result above 90% carries a recorded waiver; timeouts and type-checker rejections checked one by one
 - [ ] Critical user journeys have stable e2e tests with trace correlation (no arbitrary sleeps)
-- [ ] Performance baselines gate regressions; load tests verify SLOs; chaos validates resilience patterns
+- [ ] Performance side-by-side comparison blocks a release on a real slowdown; load tests verify SLOs; chaos validates resilience patterns
 - [ ] Every known production bug has a regression test that reproduces it
 - [ ] Security/compliance test layers exist and are owned by the security-engineer
 - [ ] Tooling is frugal and justified; any heavier tool has an ADR
