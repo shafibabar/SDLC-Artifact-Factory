@@ -9128,12 +9128,12 @@
         "has_assets": false,
         "has_contract_test": true,
         "has_evals": false,
-        "has_examples": false,
+        "has_examples": true,
         "has_references": true,
-        "has_resources": false,
-        "has_scripts": false,
+        "has_resources": true,
+        "has_scripts": true,
         "has_steps": false,
-        "has_templates": false,
+        "has_templates": true,
         "name": "python-performance-test",
         "owner": "test-strategist",
         "phase": "quality",
@@ -9141,25 +9141,47 @@
           "performance-regression-gate"
         ],
         "related": [
+          "cd-pipeline",
+          "ci-pipeline",
           "go-performance-test",
+          "mock-generation",
+          "nfr-specification",
           "python-load-test",
-          "python-performance-optimization"
+          "python-makefile",
+          "python-performance-optimization",
+          "python-project-structure",
+          "python-unit-test",
+          "sdlc-config-management",
+          "slo-definition",
+          "test-pyramid"
         ],
-        "sources": [],
+        "sources": [
+          "research/testing/benchstat-official-docs.md",
+          "research/testing/github-actions-official-docs.md",
+          "research/testing/go-benchmark-comparison-official-docs.md",
+          "research/testing/pytest-asyncio-official-docs.md",
+          "research/testing/pytest-benchmark-official-docs.md",
+          "research/testing/pytest-official-docs.md",
+          "research/testing/python-benchmark-comparison-official-docs.md",
+          "research/testing/python-testing-with-pytest-okken.md"
+        ],
         "status": "stable",
         "tags": [
           "async",
-          "baseline",
           "benchmark",
-          "ci-gate",
+          "mann-whitney",
           "performance",
           "pytest-benchmark",
           "python",
           "quality",
           "regression",
-          "throughput"
+          "release-gate",
+          "scipy",
+          "self-hosted-runner",
+          "side-by-side",
+          "tracemalloc"
         ],
-        "version": "1.2.0"
+        "version": "2.0.0"
       },
       {
         "created": "2026-07-31",
@@ -11512,8 +11534,8 @@
     "edges_agent_produces": 73,
     "edges_agent_skills": 189,
     "edges_skill_produces": 195,
-    "edges_skill_related": 1361,
-    "edges_skill_sources": 463,
+    "edges_skill_related": 1371,
+    "edges_skill_sources": 471,
     "hooks": 11,
     "orphan_skills": 0,
     "skills": 190,
@@ -11525,20 +11547,20 @@
     "agents_with_produces": 5,
     "agents_with_status": 5,
     "commands_with_test": 15,
-    "research_files_cited": 129,
+    "research_files_cited": 131,
     "skills_with_assets": 6,
     "skills_with_contract_test": 116,
     "skills_with_domain": 190,
     "skills_with_evals": 73,
-    "skills_with_examples": 73,
+    "skills_with_examples": 74,
     "skills_with_produces": 190,
     "skills_with_references": 186,
-    "skills_with_resources": 72,
-    "skills_with_scripts": 66,
-    "skills_with_sources": 74,
+    "skills_with_resources": 73,
+    "skills_with_scripts": 67,
+    "skills_with_sources": 75,
     "skills_with_status": 190,
     "skills_with_steps": 0,
-    "skills_with_templates": 71
+    "skills_with_templates": 72
   },
   "edges": {
     "agent_produces": [
@@ -17333,7 +17355,23 @@
         "skill": "python-performance-optimization"
       },
       {
+        "related": "cd-pipeline",
+        "skill": "python-performance-test"
+      },
+      {
+        "related": "ci-pipeline",
+        "skill": "python-performance-test"
+      },
+      {
         "related": "go-performance-test",
+        "skill": "python-performance-test"
+      },
+      {
+        "related": "mock-generation",
+        "skill": "python-performance-test"
+      },
+      {
+        "related": "nfr-specification",
         "skill": "python-performance-test"
       },
       {
@@ -17341,7 +17379,31 @@
         "skill": "python-performance-test"
       },
       {
+        "related": "python-makefile",
+        "skill": "python-performance-test"
+      },
+      {
         "related": "python-performance-optimization",
+        "skill": "python-performance-test"
+      },
+      {
+        "related": "python-project-structure",
+        "skill": "python-performance-test"
+      },
+      {
+        "related": "python-unit-test",
+        "skill": "python-performance-test"
+      },
+      {
+        "related": "sdlc-config-management",
+        "skill": "python-performance-test"
+      },
+      {
+        "related": "slo-definition",
+        "skill": "python-performance-test"
+      },
+      {
+        "related": "test-pyramid",
         "skill": "python-performance-test"
       },
       {
@@ -20221,6 +20283,38 @@
       {
         "skill": "python-mutation-test",
         "source": "research/testing/unit-testing-khorikov.md"
+      },
+      {
+        "skill": "python-performance-test",
+        "source": "research/testing/benchstat-official-docs.md"
+      },
+      {
+        "skill": "python-performance-test",
+        "source": "research/testing/github-actions-official-docs.md"
+      },
+      {
+        "skill": "python-performance-test",
+        "source": "research/testing/go-benchmark-comparison-official-docs.md"
+      },
+      {
+        "skill": "python-performance-test",
+        "source": "research/testing/pytest-asyncio-official-docs.md"
+      },
+      {
+        "skill": "python-performance-test",
+        "source": "research/testing/pytest-benchmark-official-docs.md"
+      },
+      {
+        "skill": "python-performance-test",
+        "source": "research/testing/pytest-official-docs.md"
+      },
+      {
+        "skill": "python-performance-test",
+        "source": "research/testing/python-benchmark-comparison-official-docs.md"
+      },
+      {
+        "skill": "python-performance-test",
+        "source": "research/testing/python-testing-with-pytest-okken.md"
       },
       {
         "skill": "python-unit-test",

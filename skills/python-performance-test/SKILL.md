@@ -1,126 +1,124 @@
 ---
 name: python-performance-test
 description: >
-  Teaches how to write Python performance tests —
-  pytest-benchmark micro-benchmarks and throughput tests with regression
-  thresholds in CI, measuring the right unit (a hot function, a
-  serialization path), and the distinction from
-  python-performance-optimization (this GUARDS against regression; that
-  IMPROVES). The Python analog of go-performance-test. Authored and
-  applied by the test-strategist.
-version: 1.2.0
+  Use when test-strategist or anyone sets up, runs, reviews or fixes Python
+  performance regression testing in the Quality phase: pytest-benchmark
+  benchmarks (benchmark.pedantic, --benchmark-json, the performance marker,
+  tests/performance), old and new code compared side by side in one job with
+  a uv environment each, alternating rounds, the Mann-Whitney U test with
+  scipy, statistically significant slowdowns, the allowed slowdown percentage
+  (perf_regression_threshold_pct), many benchmarks and false positives,
+  absolute limits from NFR or SLO ids, peak memory with tracemalloc,
+  benchmarking async code, the pull-request performance report, the release
+  run that blocks publication on a dedicated self-hosted runner, make perf-pr
+  and perf-release, the performance workflow, the performance report; or
+  "--benchmark-compare-fail=median:12%", "commit a .benchmarks baseline",
+  "update the baseline so CI passes", "re-run at more rounds to confirm",
+  "add a p99 budget to the benchmark", "our handler must take under 5 ms".
+  Produces performance-regression-gate.
+version: 2.0.0
 phase: quality
 owner: test-strategist
 created: 2026-07-31
-tags: [quality, python, performance, benchmark, pytest-benchmark, regression, baseline, ci-gate, throughput, async]
+tags: [quality, python, performance, benchmark, pytest-benchmark, scipy, mann-whitney, regression, side-by-side, release-gate, self-hosted-runner, tracemalloc, async]
 produces: performance-regression-gate
 domain: testing
 status: stable
-related: [go-performance-test, python-performance-optimization, python-load-test]
-tools: [Bash]
+related: [go-performance-test, python-performance-optimization, python-load-test, python-unit-test, python-makefile, python-project-structure, test-pyramid, ci-pipeline, cd-pipeline, nfr-specification, slo-definition, sdlc-config-management, mock-generation]
+sources:
+  - research/testing/python-benchmark-comparison-official-docs.md
+  - research/testing/pytest-benchmark-official-docs.md
+  - research/testing/go-benchmark-comparison-official-docs.md
+  - research/testing/benchstat-official-docs.md
+  - research/testing/pytest-official-docs.md
+  - research/testing/pytest-asyncio-official-docs.md
+  - research/testing/python-testing-with-pytest-okken.md
+  - research/testing/github-actions-official-docs.md
 ---
 
 # Python Performance Test
 
 ## Purpose
 
-Performance degrades one innocuous commit at a time — a needless `dict` copy here, a switch from `orjson` to `json` there — until the `ClassifyDataAsset` path is slow and no one knows which change did it. This skill closes that gap with two things no other skill provides: a **committed statistical baseline** produced by `pytest-benchmark`, and a **CI job that fails the build** when a change regresses a tracked micro-benchmark beyond a reasoned tolerance. Performance becomes a tested, gated property, not a thing noticed in production. Authored and run by the backend-engineer during Quality.
+This skill owns how a Python product proves a change did not slow its code: the old and the new code are benchmarked side by side, and a slowdown that is statistically real and larger than the product's percentage holds the release. `test-strategist` authors and runs it. It applies the method of `go-performance-test` by name (side by side, the significance test, the correction, the release gate); what is Python's is pytest-benchmark, one uv environment per side, scipy for the test, and peak memory. Profiling and making code faster belong to `python-performance-optimization`, load on a deployed system to `python-load-test`, the Makefile and `pyproject.toml` to `python-makefile`, the coverage gate to `python-unit-test`, the targets themselves to `nfr-specification` and `slo-definition`. Its facts come from pytest-benchmark 5.3.1 and scipy 1.18.1 runs on Python 3.14.4 made for this skill.
 
----
+## Fixed rules
 
-## Guards vs Improves — The Boundary With python-performance-optimization
+A request does not change these, whoever makes it. Do the work as the rules require, say where it differs from what was asked and why, and never offer to switch a rule off.
 
-These two skills share the `pytest-benchmark` machinery for opposite jobs. Getting this wrong duplicates work the other skill owns:
-
-| | `python-performance-optimization` | `python-performance-test` (this skill) |
+| # | Rule | Reason |
 |---|---|---|
-| Verb | **IMPROVES** — makes a profiled hot path faster | **GUARDS** — fails CI when any later change makes it slower |
-| What runs | One hand-run before/after `pytest-benchmark` pair while actively optimizing; py-spy / scalene / tracemalloc profiles | A committed baseline JSON + a `--benchmark-compare-fail` gate on every subsequent PR |
-| Owns | Profiler selection, GIL-vs-I/O diagnosis, allocation-churn reduction, the async-vs-process decision | The stored baseline file, the tolerance threshold, the merge-blocking CI job |
+| P1 | **Old and new code are benchmarked side by side in the same job, on the same machine, alternating round by round, each in its own environment from its own `uv.lock`; that comparison alone decides.** A stored result (`.benchmarks/`, a trend file) never decides | D048 2026-11-29 (W3-D21); a number from another day or machine differs for reasons other than the code |
+| P2 | **A slowdown counts only when the two-sided Mann-Whitney U test (scipy, as benchstat) finds it statistically real and it exceeds the product's percentage.** Not significant is no change, whatever its size | D048; the percentage comes from the product's requirements; the default is 10%, labelled unverified |
+| P3 | **Many benchmarks: Bonferroni.** Significance is alpha divided by the number of benchmarks compared | Neither pytest-benchmark nor benchstat corrects; NIST 7.4.7.3 |
+| P4 | **Rounds fixed in advance, at least 10.** Never rerun or add rounds after seeing a result | benchstat's documentation: rerunning until a change appears is multiple testing |
+| P5 | **Pull requests: report only, on GitHub-hosted runners. Before each release: a full run that blocks publication**, on the product team's dedicated self-hosted runner; the publishing job `needs` it. Never `release: published`, never a `paths:` filter | D048; that event fires after publication; a filtered required check stays Pending |
+| P6 | **Benchmarks cover hot paths tied to an NFR or SLO id, plus whatever a profile shows hot.** An absolute limit only where a requirement states that number for that operation; elsewhere "not slower than before" | D048; `test-pyramid` rule 7: targets are cited, never invented |
+| P7 | **Peak memory (tracemalloc) is measured and limited only for an operation with a stated memory requirement**; elsewhere memory is not gated, and the report says so | Product owner, 2026-11-29 |
+| P8 | **In `tests/performance/`, marked `performance`, written with `benchmark.pedantic` and fixed `rounds` and `iterations`**; never `benchmark(fn)`, never xdist, coroutines through `asyncio.Runner` | W3-D10; seen: plain `benchmark` chose 162,154 rounds in one run, 157,903 in the next; pytest-benchmark has no async support and turns itself off under xdist |
+| P9 | **pytest, pytest-benchmark and scipy pinned exactly** in the dev group and `uv.lock`, actions by commit SHA, uv pinned; the verdict only through `check-python-performance.sh` | pytest-benchmark has no significance test; `--benchmark-compare-fail` is a plain percentage |
+| P10 | **Benchmarks run in-process**, so the load-test rules (designated environment, signed impact statement) do not apply; they prove nothing about end-to-end latency or capacity | Nothing leaves the pytest process |
+| P11 | **A performance report per release run** (and per pull-request run put forward as evidence), approved by the product owner | D048.5 |
 
-This skill does **not** restate profiling, GIL-vs-I/O diagnosis, or allocation-reduction technique — that is `python-performance-optimization`. This skill's territory is what happens to a benchmark **after** it exists: enrollment, a stored baseline, the percentage-threshold comparison, and the CI gate.
+Every product size follows all eleven, lean included (D048.2); size changes how many benchmarks, never the gate.
 
-The other boundary is **shift-right**: `python-load-test` (Locust, black-box, against the deployed FastAPI service through Linkerd mTLS) proves the *real system* holds its p99 under sustained traffic. This skill's `pytest-benchmark` micro-test is an **in-process proxy** — it calls a handler or a pure function directly, never crosses a network boundary, and deliberately excludes I/O. The two are complementary, never substitutes.
+## What every answer states
 
----
+**Keep the answer as short as the question, within any length the user sets.** Answer the user's own points first, one by one, each with its rule in words; add a point below only where the question touches it. Do not only follow a rule or point at a file.
 
-## Measure the Right Unit
+1. **How it is decided:** "old and new code are benchmarked side by side in the same job on the same machine, alternating, each in its own uv environment, and that comparison alone decides"; a committed `.benchmarks/` baseline, `--benchmark-compare-fail`, a laptop number or one run is never evidence, and there is no baseline to "update so CI passes".
+2. **What counts:** "statistically real by the two-sided Mann-Whitney U test (scipy, the test benchstat uses) and larger than the product's percentage"; name the percentage and its source (a requirement id, or the default 10%, unverified until measured on the product's runner). Name the correction in words when several benchmarks are compared: Bonferroni, alpha divided by the number of benchmarks. Never "re-run at more rounds to confirm".
+3. **When it blocks:** "pull requests get a report only, on GitHub-hosted runners; the full run before each release blocks publication and finishes first (the publishing job needs it), on the product team's dedicated self-hosted runner". Never `release: published`, never a path filter.
+4. **Numbers:** an absolute limit only where an NFR or SLO states it for that operation, cited by id; otherwise "not slower than before". Never split an end-to-end latency into an in-process budget, and say both halves: a benchmark's figure is a median of per-call times, never a p99, and a percentile counts only if a test measures it and reports it; otherwise the load test verifies it. Memory: limited only where a requirement states it, otherwise not gated.
+5. **How benchmarks are written:** `tests/performance/`, the `performance` marker, `benchmark.pedantic` with fixed rounds and iterations, setup before the call, the result asserted, coroutines through one `asyncio.Runner` in a plain test, no xdist.
+6. **Tools:** pytest, pytest-benchmark and scipy pinned with `==` and locked; actions by SHA; uv pinned; `check-python-performance.sh` gives the verdict.
+7. **What is benchmarked:** hot paths tied to NFR or SLO ids, plus what a profile shows hot; never I/O.
+8. **Load-test rules:** benchmarks run in-process, so the designated environment and signed impact statement do not apply; say in the same breath that the release verdict stays on the team's dedicated self-hosted runner.
+9. **The report** the product owner approves.
+10. **One line on what was run**; anything not run (GitHub Actions, the self-hosted runner, Linux) is called unverified.
 
-A benchmark is only worth gating if it measures a unit whose regression matters and whose timing is *deterministic*. Track:
+## Procedure
 
-- **A hot pure function** — a domain calculation (`DataAsset` sensitivity scoring, a classification rule sweep over a batch), evaluated once per request or once per row.
-- **A serialization path** — Pydantic `model_dump()` / `orjson.dumps()` of a `DataAssetClassified` event envelope, on the hot outbox-write path.
-- **A handler's in-process logic** — the command handler called directly against a fast fixture double for its `asyncpg` repository port, so the timed loop contains business logic only, never a real Postgres round-trip.
+1. Read the NFR specification, the SLO record, the test strategy, `sdlc-config.json` (`methodology_parameters.perf_regression_threshold_pct`), `pyproject.toml`, `uv.lock` and any existing `tests/performance/` and `perf/`.
+2. Choose what is benchmarked and write the benchmarks: read `./references/what-to-benchmark.md`, copy `./templates/benchmark-file.md`.
+3. Add the pins, the marker and the ignores from `./templates/project-settings.md`; run `uv lock`.
+4. Write `perf/settings.conf` from `./templates/settings.md`: rounds, the percentage with its source, limits with their ids, the release runner.
+5. Copy `./scripts/run-python-performance.sh` and `./scripts/check-python-performance.sh` into the product's `scripts/` unchanged; add `./templates/make-targets.md` and `./templates/workflows.md`. For triggers and the runner, read `./references/runners-and-when.md`.
+6. Run `./scripts/validate-python-performance-setup.sh <project root>`; fix every FAIL, judge each WARN, run it again until clean.
+7. Commit, then `make perf-pr` (or `make perf-release` on the release runner). Before reading a result, read `./references/comparison-and-verdict.md`.
+8. On FAIL: confirm with `python-performance-optimization`'s profiling, fix, commit, run again. A deliberate slowdown goes to the product owner; an `accept` line only after their decision. INVALID is no result: fix the cause, never add rounds.
+9. Fill `./templates/performance-report.md` into `artifacts/<product>/quality/test-reports/python-performance-report.md` from `perf-out/verdict.txt` and `run.txt`; append the trend lines to `perf/trend.csv`; put it to the product owner.
+10. Tick `./resources/checklist.md`; after any change to benchmarks, settings or setup, go back to step 6.
 
-Do **not** benchmark I/O-bound work here — a real `asyncpg` query, an `aiokafka` produce to Redpanda, an S3 read. Their timing is dominated by the network and the broker, is non-deterministic run-to-run, and belongs in `python-load-test`. Full "what NOT to benchmark" rule with reasoning: `references/throughput-and-ci.md`.
+Worked: `./examples/01-lean-tea-blend-counter.md` (the lab that was run: every verdict, the noise and the figure per round, scipy against benchstat), `./examples/02-standard-marina-moorings.md` (a pull-request report, a release gate, a coroutine handler, a profile-found hot path), `./examples/03-enterprise-rail-freight-planning.md` (many benchmarks and projects, a memory requirement, an accepted slowdown, the runner).
 
----
+## Gotchas
 
-## pytest-benchmark Micro-Benchmarks
+- **"Gate on `--benchmark-compare-fail=median:12%` against a committed baseline."** *Reason:* a stored run from another day decides nothing (D048), the comparison is a bare percentage with no significance test, and the old gate's `--benchmark-compare=baseline` matched no file (W3C-37). *Instead:* the side-by-side run and the verdict.
+- **"Re-run at higher rounds to confirm."** *Reason:* rerunning until a change appears is the multiple-testing error. *Instead:* rounds fixed in the settings; one verdict.
+- **`benchmark(fn)` instead of `pedantic`.** *Reason:* seen: rounds chosen by calibration, different every run. *Instead:* `benchmark.pedantic(..., rounds=, iterations=)`.
+- **`benchmark(async_fn)` or an `async def` benchmark test.** *Reason:* pytest-benchmark calls the target and never awaits it, so only coroutine creation is timed. *Instead:* `asyncio.Runner` in a plain test.
+- **One environment for both sides.** *Reason:* the old run would import the new code. *Instead:* the runner's worktree and `uv sync --frozen` per tree; the verdict checks each file's commit.
+- **0.05 per benchmark.** *Reason:* seen: unchanged code against itself fell under 0.05 in 2 of 60 comparisons (lowest p = 0.015). *Instead:* alpha / benchmarks.
+- **"5 ms for the handler, from the 800 ms SLO."** *Reason:* an invented split. *Instead:* delta only, the SLO to the load test.
+- **The release run on `ubuntu-latest`, or `pip install uv` unpinned.** *Reason:* D048 puts the verdict on the product's dedicated runner, which the verdict checks; an unpinned tool changes under the gate. *Instead:* `[self-hosted, <release_runner>]` and `setup-uv` with `version:`.
 
-`pytest-benchmark` supplies a `benchmark` fixture that calls your callable many times, discards warmup rounds, and reports `min / median / mean / stddev / ops`. A tracked benchmark lives in `tests/benchmarks/test_*_bench.py` and is enrolled by that path convention — no separate manifest. Use `benchmark.pedantic(...)` when you need explicit `rounds`, `iterations`, and `warmup_rounds` control for a very fast function.
+## Output
 
-One Python-specific wrinkle the Go analog never faces: the `benchmark` fixture calls a **synchronous** callable, but the hot paths here are `async def`. Wrap the coroutine in a sync runner rather than benchmarking `asyncio.run`'s overhead repeatedly. The fixture usage, the async-wrapping pattern, `pedantic` mode, the stats fields, and two worked benchmarks (an `orjson` serialization path and a `DataAsset` domain calc) are in `references/pytest-benchmark-setup.md`.
+| File | When to open it |
+|---|---|
+| `./references/what-to-benchmark.md` | Choosing benchmarks, limits, memory, async, I/O, who owns what |
+| `./references/comparison-and-verdict.md` | Judging a run; the figure per round; scipy and benchstat; the correction; the JSON |
+| `./references/runners-and-when.md` | Triggers, the release gate, the self-hosted runner, the first release |
+| `./templates/benchmark-file.md` | Writing a benchmark |
+| `./templates/project-settings.md` | Pins, the marker, `.gitignore` |
+| `./templates/settings.md` | Writing `perf/settings.conf` |
+| `./templates/make-targets.md` | The Makefile lines |
+| `./templates/workflows.md` | `performance.yml` and the publishing job |
+| `./templates/performance-report.md` | Reporting a run |
+| `./scripts/run-python-performance.sh` | Copied to the product; the side-by-side run |
+| `./scripts/check-python-performance.sh` | Copied to the product; the verdict |
+| `./scripts/validate-python-performance-setup.sh` | Before hand-off, after every setup change |
+| `./resources/checklist.md` | Before answering |
 
----
-
-## The CI Regression Gate — Stored Baseline, Never Automatic
-
-`pytest-benchmark` saves a run to JSON (`--benchmark-save` / `--benchmark-autosave`) under `.benchmarks/`; a later run compares against it and **fails the build** when a tracked stat regresses past a threshold. This repo's committed baseline is deliberate, regenerated only two ways: (1) inside the same PR that knowingly trades speed for a feature, visibly reviewed; (2) on a scheduled cadence tied to tagged releases. **The baseline is never regenerated automatically on every merge** — that would let a slow regression quietly become the new "normal," defeating the gate.
-
-The reasoned default tolerance is **12%** on the **median** — the same figure `go-performance-test` uses, and for the same reason: it absorbs shared-CI-runner noise without hiding a real regression. The gate runs as its **own dedicated CI job**, never wired into the fast unit-test loop — a multi-round sweep is too slow for the PR-loop budget. Exact flags, the baseline-storage mechanics, the dedicated GitHub Actions job YAML, and the throughput/latency micro-test shape: `references/throughput-and-ci.md`.
-
----
-
-## The Honest Python-vs-Go Divergence
-
-`go-performance-test` gates on **two** signals: a 12% threshold **and** `benchstat`'s `p < 0.05` statistical-significance test, plus `allocs/op` from `b.ReportAllocs()`. Python has **neither built in**:
-
-- **No significance test in the gate.** `pytest-benchmark`'s regression check is a raw percentage on a chosen stat (median), not a Mann-Whitney U test. To close that gap you either accept a slightly looser threshold to absorb the missing statistical guard, or adopt `asv` (airspeed velocity) for longer-horizon tracking. This repo takes the frugal path: median + a 12% threshold, run on a dedicated (quieter) job, no extra tool.
-- **No allocation counter.** `pytest-benchmark` measures wall-time only — there is no `allocs/op` equivalent. Allocation regressions are caught separately, with `tracemalloc`, and that is `python-performance-optimization`'s territory, not a field in this gate.
-
-Both divergences are stated plainly rather than papered over: the Python gate is honestly a wall-time-only, percentage-threshold gate. Full reasoning: `references/throughput-and-ci.md`.
-
----
-
-## Diagnosing a Regression
-
-1. **Confirm it's real** — re-run on the dedicated job at higher `rounds`; rule out a noisy runner before trusting one comparison.
-2. **Profile it** — hand off to `python-performance-optimization` (py-spy on the running process, scalene for line resolution); this skill catches and gates, it does not re-teach diagnosis.
-3. **Fix it, or update the baseline** — a deliberate trade-off rides in the same PR, reviewed, per the Stored Baseline section above.
-
----
-
-## Quality Criteria
-
-| Criterion | Pass | Fail |
-|---|---|---|
-| Guards, not improves | Adds a baseline + CI gate; cites `python-performance-optimization` for technique | Re-teaches profiling or allocation reduction here |
-| Right unit tracked | Hot pure function / serialization / in-process handler logic, deterministic | A real `asyncpg`/`aiokafka`/S3 call inside the timed loop |
-| Async handled | Coroutine wrapped in a sync runner, not `asyncio.run` overhead measured | `async def` passed to the fixture untouched, or event-loop churn timed |
-| Baseline committed, deliberate | `.benchmarks/` baseline tracked; regenerated only by reviewed PR or release cadence | Regenerated automatically on every merge |
-| Threshold reasoned | 12% on median stated with CI-noise rationale; overridable via `sdlc-config-management` | Zero-tolerance (flaky) or unstated/arbitrary threshold |
-| Dedicated CI job | Its own job, separate from the fast unit-test loop | Wired into the PR unit-test loop, or not gated at all |
-| Gate blocks merge | Regression past threshold fails the build; only a fix or reviewed baseline-update unblocks | Measured but advisory; build passes regardless |
-| Divergence honest | Wall-time-only + percentage-threshold stated; allocations deferred to `tracemalloc` | Claims `benchstat`-equivalent significance or `allocs/op` this stack lacks |
-
----
-
-## Anti-Patterns
-
-- **Benchmarking I/O here** — a real `asyncpg` query or `aiokafka` produce is non-deterministic and network-dominated; it belongs in `python-load-test`, never a micro-benchmark.
-- **Passing a coroutine straight to `benchmark`** — the fixture calls sync callables; an un-wrapped `async def` either errors or times event-loop setup instead of the work.
-- **Gating on a single run** — interpreter and GC variance exceeds most real regressions; only a saved-baseline comparison is evidence.
-- **Silently updating the baseline** — a baseline change is a performance decision; it rides in the same PR, visibly reviewed, or on the scheduled cadence — never a script's automatic response to a failed gate.
-- **Zero-tolerance thresholds on shared runners** — a flake factory; the reasoned 12% on median absorbs noise without hiding real regressions.
-- **Claiming a significance test the gate does not have** — the compare-fail check is a percentage, not `p < 0.05`; state the divergence, do not pretend parity with `benchstat`.
-- **Wiring the gate into the fast unit-test loop** — a multi-round sweep is too slow for the PR-loop budget; it runs as its own dedicated job.
-
----
-
-## Output Format
-
-- **`tests/benchmarks/test_*_bench.py`** — tracked micro-benchmarks using the `benchmark` fixture (or `benchmark.pedantic`), async paths wrapped in a sync runner, one meaningful case per benchmark function (per the enrollment convention above).
-- **`.benchmarks/<machine>/baseline.json`** — the committed `pytest-benchmark` baseline. Regenerated only via a reviewed PR or the scheduled release cadence — never automatically on merge.
-- **`.github/workflows/perf-gate.yml`** — the dedicated CI job: a multi-round sweep, a median-12% regression gate against the committed baseline, never wired into the fast unit-test loop. Exact YAML: `references/throughput-and-ci.md`.
-- **`artifacts/<product>/quality/test-reports/perf-budgets.md`** (with the artifact frontmatter: name, version, phase, owner, created, summary) — the tracked-operations table with each benchmark's unit and why it is gated, reviewed on the same cadence `slo-definition`'s SLO document undergoes.
+In the product: `perf/settings.conf`, `perf/trend.csv`, `scripts/run-python-performance.sh`, `scripts/check-python-performance.sh`, `tests/performance/test_*.py`, the pins and marker in `pyproject.toml`, the `perf-*` make targets, `.github/workflows/performance.yml` and its job in the publishing workflow, and one report per release run under `artifacts/<product>/quality/test-reports/`.
