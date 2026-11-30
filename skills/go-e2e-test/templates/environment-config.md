@@ -53,9 +53,10 @@ E2E_SUITES="
 | `E2E_RELEASES` | **Every** chart the deployment plan names, the web shell included, dependencies first. Each is the product's real chart; only the values file differs. A dependency the charts need (a broker, an ingress controller, the service mesh) is a line here too |
 | `E2E_ENDPOINTS` | Each name is an address the tests may use; nothing else is reachable from the test process. The NodePort must be the one the release's values file sets |
 | `E2E_SMOKE_ENDPOINT` | The endpoint the read-only smoke tests read from inside this run |
-| `E2E_SUITES` | Commands run in order, each in the product root. A browser suite of `react-e2e-testing` is one more line here; it reads the address from `E2E_ADDR_<NAME>` |
+| `E2E_SUITES` | Commands run in order, each in the product root. A browser suite of `react-e2e-testing` is one more line here; like the Go journeys it ignores `E2E_ADDR_<NAME>` and reads the address from the run marker, through `react-e2e-testing`'s guard (`run-react-e2e-suite.sh` and `resolveRunTarget()`) |
+| `E2E_POD_SECURITY` | Optional; default `baseline`. The script creates `E2E_NAMESPACE` before any release and labels it `pod-security.kubernetes.io/enforce=<level>`, so the API server refuses a Pod that breaks that standard. `baseline` admits the pods these templates install, including the stock `postgres` image, which starts as root; `restricted` needs every Pod to run as non-root with all capabilities dropped and the `RuntimeDefault` seccomp profile, so set it only when every chart, dependencies included, does. `privileged` only for an injector such as Chaos Mesh, inside this throwaway cluster (`go-chaos-test`) |
 
-Each suite receives `E2E_RUN_ID`, `E2E_KUBECONFIG`, `E2E_RESULTS_DIR`, `E2E_SMOKE_URL` and one `E2E_ADDR_<NAME>` per endpoint (`E2E_ADDR_WEB=127.0.0.1:<port>`). The Go journey build ignores the address variables and reads the run marker instead.
+Each suite receives `E2E_RUN_ID`, `E2E_KUBECONFIG`, `E2E_RESULTS_DIR`, `E2E_SMOKE_URL` and one `E2E_ADDR_<NAME>` per endpoint (`E2E_ADDR_WEB=127.0.0.1:<port>`). The Go journey build and the React browser suite ignore the address variables and read the run marker instead.
 
 ## Values files
 

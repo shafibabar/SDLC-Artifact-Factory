@@ -15,7 +15,7 @@ description: >
   report, a product with both Go and Python services, or "can we run pytest
   e2e against staging / with Docker Compose / with ASGITransport / on every
   pull request". Produces python-e2e-test-suite.
-version: 2.0.0
+version: 2.1.0
 phase: quality
 owner: test-strategist
 created: 2026-07-31

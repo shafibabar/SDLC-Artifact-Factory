@@ -9,7 +9,7 @@ description: >
   only via Vault Agent), and the promotion invariance check that proves the
   artifact never changed between environments. Used by the platform-engineer
   during Deploy.
-version: 1.4.0
+version: 1.5.0
 phase: deploy
 owner: platform-engineer
 created: 2026-07-20
@@ -34,9 +34,9 @@ The second law is **Configuration as Code**: every value that shapes an environm
 
 | Environment | Purpose | Lifecycle | Who deploys |
 |---|---|---|---|
-| **kind-local** | Chart install tests in CI; engineer's laptop | Created and destroyed per run | CI (`helm-chart`'s kind gate), engineers |
+| **kind-local** | Chart install tests in CI; engineer's laptop; the throwaway cluster of every e2e, indicative load and chaos run (`go-e2e-test`, `go-load-test`, `go-chaos-test`) | Created and destroyed per run | CI (`helm-chart`'s kind gate), engineers |
 | **dev** | First real-cluster convergence after merge | Long-lived, disposable — rebuilt from Git at will | Auto-commit from CI on green main |
-| **staging** | Full-stack soak: nightly e2e/load suites, SLO soak, rollback and DR drills | Long-lived; mirrors production topology at reduced sizing | PR merged by platform-engineer |
+| **staging** | Full-stack soak after promotion: read-only smoke (`E2E_SMOKE_URL`), SLO soak, rollback and DR drills. Never the nightly e2e or load suites: those run in their own throwaway kind cluster; a load verdict runs only in a designated performance environment the product owner approved, and load on staging needs the product owner's signed impact statement (D048) | Long-lived; mirrors production topology at reduced sizing | PR merged by platform-engineer |
 | **production** | The shared production environment; a pooled fleet serves its tenants here, with tenants as data | Long-lived; the same OpenTofu module and charts as staging | PR merged by platform-engineer; the product owner approves first production promotion |
 | **tenant-\<id\> silo stamps** | Only where `multi-tenancy-design` chose a silo for that tenant: its own namespace/cluster and backing services | Long-lived; stamped from the same OpenTofu module and charts | PR per wave; the product owner approves first production promotion |
 
@@ -129,8 +129,8 @@ A digest may not enter any production environment or silo stamp unless it is the
 
 `make local-up` is the golden path for local setup. It executes three steps in order:
 
-1. `kind create cluster --name <service>` — boots the kind cluster
-2. `helm upgrade --install <service> ./charts/<service> -f values/local-values.yaml` — installs the service's Helm chart with local overrides (reduced sizing, local endpoints)
+1. `kind create cluster --name <service> --kubeconfig <scratch file for this run>` — boots the kind cluster and writes its credentials to a fresh scratch file (for example under `mktemp -d`), never into the engineer's own `~/.kube/config`; every later `helm`/`kubectl` call passes `--kubeconfig` with that file
+2. `helm upgrade --install <service> ./charts/<service> -f values/local-values.yaml --kubeconfig <that file>` — installs the service's Helm chart with local overrides (reduced sizing, local endpoints)
 3. `kind load docker-image <image>:<digest>` — loads the locally-built image directly into the kind cluster without a registry round-trip
 
 A new engineer runs `make local-up` on day one and gets a working Kubernetes environment with the real chart and the real locally-built image — no documentation to read, no platform engineer to ask (Thinnest Viable Platform principle from `platform-engineering`). If `make local-up` requires more than one command or requires reading a setup guide first, the golden path has failed.

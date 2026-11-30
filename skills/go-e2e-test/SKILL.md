@@ -14,7 +14,7 @@ description: >
   end-to-end test report, or "can we run e2e against staging / with Docker
   Compose / on every pull request". Also the environment python-e2e-test and
   react-e2e-testing run in. Produces go-e2e-test-suite.
-version: 3.0.0
+version: 3.1.0
 phase: quality
 owner: test-strategist
 created: 2026-06-25

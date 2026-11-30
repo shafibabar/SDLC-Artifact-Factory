@@ -16,7 +16,7 @@ description: >
   promotion, the browser e2e test report; or "run Playwright on every pull
   request", "against staging", "with docker compose", "just skip the flaky
   test". Produces react-e2e-test-suite.
-version: 3.0.3
+version: 3.1.0
 phase: quality
 owner: frontend-engineer
 created: 2026-06-25

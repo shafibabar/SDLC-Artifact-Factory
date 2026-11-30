@@ -394,12 +394,12 @@ green:
 kubectl rollout status deployment/compliance-engine-green -n tenant-acme
 watch -n 10 kubectl get pods -n tenant-acme -l slot=green
 
-# 2. Smoke — hit green's debug Service directly (never the live selector)
+# 2. Smoke — read-only, against green's debug Service directly (never the live selector)
 kubectl port-forward svc/compliance-engine-debug 18080:8080 -n tenant-acme &
-curl -X PATCH http://localhost:18080/v1/data-assets/fixture-001/classification \
-     -H "X-Tenant: acme-fixture" \
-     -d '{"classification":"PII","confidence":0.97}' | jq '.evidence_ref'
-# Expected: non-null string
+E2E_SMOKE_URL=http://localhost:18080 ./tests/e2e/run-go-e2e-suite.sh smoke -- -tenant=acme-fixture
+# The smoke tests only read (GET); they refuse any write against a deployed
+# environment. Writing evidence_ref was proven by the e2e journeys in the
+# throwaway kind cluster, never here.
 
 # 3. Linkerd identity
 linkerd viz stat deploy/compliance-engine-green -n tenant-acme

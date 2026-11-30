@@ -8,7 +8,7 @@ description: >
   the Pipeline of Pipelines composition, dependency caching, PR/main/nightly
   trigger split, concurrency groups, and least-privilege GITHUB_TOKEN
   permissions. Used by the platform-engineer during Deploy.
-version: 1.2.0
+version: 1.3.0
 phase: deploy
 owner: platform-engineer
 created: 2026-07-20
@@ -77,7 +77,7 @@ Add this step to the `image` job in `reusable-go-ci.yml` and `reusable-react-ci.
 ```yaml
 - name: Emit deployment-frequency event
   if: success()
-  uses: actions/github-script@v7
+  uses: actions/github-script@v7 # pin by SHA: replace with the full commit SHA of the release used, version in this comment
   with:
     script: |
       await github.rest.repos.createRelease({
@@ -117,7 +117,7 @@ Every merge to `main` passes these gates, in order. Gates 1–6 run inside `make
 | 1 | Build | engineer (`make build`) | Code does not compile |
 | 2 | Vet / lint | engineer (`make ci`) | `go vet` or `golangci-lint` / eslint findings |
 | 3 | Race tests | engineer (`make ci`) | Any test failure or data race (`-race` always on) |
-| 4 | Coverage | engineer (`make ci`) | Coverage below the enforced threshold (≥80%) |
+| 4 | Coverage | engineer (`make ci`) | Below 100% of lines and of branches (D048 A). Go: 100% of statement blocks plus `gobco` branch coverage, so CI installs the pinned `gobco` (`go-unit-test`); a "no result" from either gate also fails |
 | 5 | `govulncheck` / `npm audit` | engineer (`make ci`) | Known-vulnerable dependency in the call graph |
 | 6 | Freshness | engineer (`make ci`) | Generated code or lockfile drift uncommitted |
 | 7 | Image build | platform | Dockerfile violates `dockerfile-patterns` conformance |
@@ -155,13 +155,13 @@ A PR touching only `services/entity-extractor/**` runs only that service's gates
 |---|---|---|
 | **Pull request** | `make ci` (unit + integration, race, coverage, vuln, lint) | Fast, hermetic feedback — minutes |
 | **Push to main** | PR gates + image build, Trivy, Cosign, push by digest + deployment-frequency event | Only merged code produces a deployable artifact |
-| **Nightly schedule** | e2e, load, chaos suites against kind/staging | Too slow and environment-hungry for every PR |
+| **Nightly schedule** | e2e, indicative load and chaos suites, each through its testing skill's own runner (`make e2e`), only in the throwaway kind cluster the run creates and deletes; never staging. A load verdict needs a designated environment, and load or chaos anywhere else a signed impact statement (D048) | Too slow and environment-hungry for every PR |
 
 ---
 
 ## Least-Privilege GITHUB_TOKEN
 
-Default is `permissions: {}` — deny everything; each job requests only what it needs. The gates job reads contents only; only the publish job writes packages; `id-token: write` exists solely for Cosign keyless signing via GitHub OIDC (no long-lived signing keys to store, rotate, or leak).
+Every action is pinned by its full commit SHA with the version in a comment (`actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1`), as GitHub's security hardening guidance recommends: a version tag can be moved to other code. An action whose SHA no rebuilt skill has recorded yet carries a `# pin by SHA` note until one is looked up; a SHA is never guessed. Default is `permissions: {}` — deny everything; each job requests only what it needs. The gates job reads contents only; only the publish job writes packages; `id-token: write` exists solely for Cosign keyless signing via GitHub OIDC (no long-lived signing keys to store, rotate, or leak).
 
 ---
 

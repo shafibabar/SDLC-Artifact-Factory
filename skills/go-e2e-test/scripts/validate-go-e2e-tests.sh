@@ -11,6 +11,7 @@
 # file), SMOKEWRITE (a file compiled into the smoke build that can write),
 # UPSERT, SLEEP, ENVADDR (journey address read from the environment), SKIP,
 # KUBECONFIG (kind, helm or kubectl without the run's kubeconfig; use-context),
+# SWEEP (kind delete clusters --all: every cluster on the machine),
 # HELMWAIT, TRAPONLY (cluster deleted by an exit trap before the tests run),
 # NOTEARDOWN, RERUN, CLOUD, COMPOSE, PERMISSIONS, PRTRIGGER, RELEASE,
 # CREDENTIALS. WARN rules: NOCRITERION, UNPINNED, NOALWAYS.
@@ -182,10 +183,13 @@ def check_commands(path, lines):
                 if "--kubeconfig" not in rest:
                     report("FAIL", "KUBECONFIG", path, number, "helm without --kubeconfig acts on the caller's current context; name the kubeconfig file created for this run")
             else:
-                if re.match(r"(create|delete)\s+clusters?\b|export\s+kubeconfig\b", rest):
+                if re.match(r"delete\s+clusters?\b", rest) and re.search(r"--all\b", rest):
+                    report("FAIL", "SWEEP", path, number, "deletes every kind cluster on the machine, other people's and other runs' included; "
+                           "a run deletes the one cluster it created, by name")
+                elif re.match(r"(create|delete)\s+clusters?\b|export\s+kubeconfig\b", rest):
                     if "--kubeconfig" not in rest:
                         report("FAIL", "KUBECONFIG", path, number, "kind without --kubeconfig writes the caller's kubeconfig and switches its current context")
-                    if not re.search(r"--name\b|--all\b", rest):
+                    if not re.search(r"--name\b", rest):
                         report("FAIL", "KUBECONFIG", path, number, "kind without --name acts on the default cluster 'kind'; name this run's cluster")
         if (re.search(r"\bhelm\b[^;|&]*\s(install|upgrade)\s|\bupgrade\s+--install\b", line)
                 and not re.search(r"--wait(\s|=|$)|--rollback-on-failure|--atomic", line)):

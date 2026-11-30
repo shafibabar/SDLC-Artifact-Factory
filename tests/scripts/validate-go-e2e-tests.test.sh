@@ -98,6 +98,12 @@ kind delete cluster --name e2e-1 --kubeconfig "$KCFG"'
 sh_case kind-default-name "FAIL KUBECONFIG .*kind without --name" 1 'kind create cluster --kubeconfig "$KCFG"
 go test -tags e2e ./tests/e2e/
 kind delete cluster --name x --kubeconfig "$KCFG"'
+sh_case kind-delete-all "FAIL SWEEP .*every kind cluster on the machine" 1 'kind create cluster --name "e2e-$RUN" --kubeconfig "$KCFG"
+go test -tags e2e ./tests/e2e/
+kind delete clusters --all'
+sh_case kind-delete-all-with-kubeconfig "FAIL SWEEP" 1 'kind create cluster --name "e2e-$RUN" --kubeconfig "$KCFG"
+go test -tags e2e ./tests/e2e/
+kind delete clusters --all --kubeconfig "$KCFG"'
 sh_case use-context "FAIL KUBECONFIG .*kubectl config" 1 'kubectl config use-context kind-e2e'
 sh_case continued-line "FAIL KUBECONFIG .*run.sh:2" 1 'helm install app charts/app \
   --wait --timeout 180s'
