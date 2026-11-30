@@ -16,7 +16,7 @@ description: >
   references/quality-gate-targets.md; coverage/benchmark mechanics in
   references/coverage-and-benchmark-standard.md. Used by the backend-engineer
   during Implement.
-version: 3.2.0
+version: 3.2.1
 phase: implement
 owner: backend-engineer
 created: 2026-06-25

@@ -24,10 +24,12 @@ fails 1.4.1.
 
 ## 2. Verification
 
-- **Automated**: `jest-axe`'s `color-contrast` rule catches 1.4.3
-  text-contrast violations reliably; it does **not** reliably catch
-  1.4.11 (non-text) violations — icon-only buttons, chart strokes, and
-  focus-ring contrast need a manual or design-tool check.
+- **Automated**: `jest-axe` cannot measure contrast in jsdom, which has
+  no layout or colours, so `react-component-testing` switches the
+  `color-contrast` rule off. `react-e2e-testing`'s real-browser axe
+  scan checks 1.4.3; its `incomplete` results are reviewed by hand. No
+  axe rule covers 1.4.11 (non-text) — icon-only buttons, chart strokes,
+  and focus-ring contrast need a manual or design-tool check.
 - **Manual tools**: a contrast checker (WebAIM Contrast Checker, or a
   browser DevTools colour picker's built-in contrast readout) against
   the actual foreground/background pair, not an eyeballed guess.

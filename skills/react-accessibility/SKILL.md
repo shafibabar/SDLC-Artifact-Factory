@@ -1,7 +1,7 @@
 ---
 name: react-accessibility
 description: >
-  Teaches the WCAG 2.1 Level AA accessibility standard this repo enforces for
+  Teaches the WCAG 2.2 Level AA accessibility standard this repo enforces for
   every React UI: the First Rule of ARIA (native HTML before ARIA), the
   keyboard-operability and focus-management standard (focus-trap effect,
   focus-return-to-trigger-never-body, tab-order via tabIndex={-1}), accessible
@@ -13,7 +13,7 @@ description: >
   frontend-engineer during Implement, and the accessibility minimum every
   other react-* skill (react-component-design, react-dashboard-components)
   cites.
-version: 2.0.0
+version: 2.1.0
 phase: implement
 owner: frontend-engineer
 created: 2026-06-25
@@ -21,7 +21,9 @@ tags: [implement, frontend, react, accessibility, wcag, aria, keyboard, axe]
 produces: react-accessible-components
 domain: frontend
 status: stable
-related: [react-component-testing, react-component-design, react-dashboard-components, react-graph-visualization]
+related: [react-component-testing, react-e2e-testing, react-component-design, react-dashboard-components, react-graph-visualization]
+sources:
+  - research/testing/wcag-22-official-docs.md
 ---
 
 # React Accessibility
@@ -32,13 +34,13 @@ Accessibility is a requirement, not a polish step. Every `ui-component-spec` car
 
 ---
 
-## Conformance Level: WCAG 2.1, Level AA
+## Conformance Level: WCAG 2.2, Level AA
 
-This repo targets **WCAG 2.1 Level AA**, exactly — not A, not AAA:
+This repo targets **WCAG 2.2 Level AA** (decision D048), exactly — not A, not AAA:
 
 - **A alone is insufficient** for a real product: it omits contrast minimums (1.4.3), focus visibility (2.4.7), and several other criteria users hit constantly, not edge cases.
 - **AAA is not the target** — WCAG's own guidance states AAA is not achievable for all content types (e.g. 7:1 text contrast, sign-language alternatives for all audio) and recommends AA as the general conformance target for web content; requiring AAA site-wide produces either false compliance claims or design constraints disproportionate to the benefit for arbitrary product content.
-- **WCAG 2.2 (Oct 2023) is backward-compatible with 2.1** — it adds success criteria, it does not remove any 2.1 AA criterion. Meeting this repo's 2.1 AA floor is a prerequisite for 2.2 AA, not in tension with it.
+- **WCAG 2.2 content also conforms to 2.1 and 2.0.** Against 2.1, 2.2 adds nine success criteria (six at A or AA, in Quality Criteria below) and removes one, 4.1.1 Parsing, now obsolete (`research/testing/wcag-22-official-docs.md`).
 
 Every section below states the exact success criteria it satisfies so a reviewer can check conformance criterion-by-criterion, not by vibe.
 
@@ -133,8 +135,8 @@ The estate graph (WebGL) and charts are inaccessible by default; each ships an e
 
 Two layers, both required — full stack, TDD flow, and query-priority table owned by `react-component-testing`; this skill states only what each layer must assert:
 
-- **Automated (`jest-axe`)** — catches missing accessible names, invalid ARIA, and text-contrast violations (~30–40% of issues); does not catch focus management, `prefers-reduced-motion` handling, or non-text (1.4.11) contrast.
-- **Behavioural (Testing Library)** — `getByRole("button", { name })`/`getByLabelText` queries are proof of 4.1.2: if a test can't find an element by its accessible name, neither can a screen reader. Focus-trap/focus-return assertions (`user.tab()`, `user.keyboard("{Escape}")`, asserting `document.activeElement`) belong here — axe cannot verify them.
+- **Automated (axe)** — `jest-axe` runs the WCAG 2.0, 2.1 and 2.2 A and AA rules on every component state and finds only what its rules see in the markup, such as missing accessible names and invalid ARIA. It cannot measure colour contrast (1.4.3) or target size (2.5.8) in jsdom; `react-e2e-testing`'s real-browser scan checks those. It does not check focus management or `prefers-reduced-motion`, and no axe rule covers non-text contrast (1.4.11).
+- **Behavioural (Testing Library)** — `getByRole("button", { name })`/`getByLabelText` queries show an element has that role and accessible name. That is only part of 4.1.2 (states, values and their changes need their own assertions) and says nothing about keyboard use. Focus-trap/focus-return assertions (`user.tab()`, `user.keyboard("{Escape}")`, asserting `document.activeElement`) belong here — axe cannot verify them.
 - **Manual** keyboard-only and screen-reader passes for every custom widget and every focus transition before it ships.
 
 ---
@@ -150,8 +152,14 @@ Two layers, both required — full stack, TDD flow, and query-priority table own
 | 2.1.1 / 2.1.2 Keyboard | A | Every action keyboard-reachable; no trap | Mouse-only controls; focus can't escape a widget |
 | 2.4.3 Focus Order | A | Tab order matches visual order | `tabindex` > 0 fighting DOM order |
 | 2.4.7 Focus Visible | AA | Visible focus indicator always | `outline: none` with no replacement |
+| 2.4.11 Focus Not Obscured (Minimum) | AA | Focused component never entirely hidden by author content | Sticky header or overlay fully covers it |
+| 2.5.7 Dragging Movements | AA | Every drag action also works with a single pointer without dragging (unless essential) | Reorder by drag only |
+| 2.5.8 Target Size (Minimum) | AA | Pointer targets at least 24 by 24 CSS px, or an exception (spacing, equivalent, inline, user agent, essential) | Crowded 8 px icon buttons |
+| 3.2.6 Consistent Help | A | Help repeated across pages keeps the same relative order | Help moves between pages |
+| 3.3.7 Redundant Entry | A | Information already given in a process is filled in or offered (some exceptions) | The same field typed twice |
+| 3.3.8 Accessible Authentication (Minimum) | AA | No cognitive function test without another way; paste and password managers work | Paste blocked on sign-in |
 | 3.3.1 / 3.3.2 Error handling | A | Errors associated + announced; labels present | Silent errors; placeholder-as-label |
-| 4.1.2 Name, Role, Value | A | `getByRole`/`getByLabelText` finds every control | Query fails — no accessible name |
+| 4.1.2 Name, Role, Value | A | Name and role determinable; states and values exposed, changes too | No accessible name, or stale state |
 | 4.1.3 Status Messages | AA | Live region announces dynamic change | Silent dynamic update |
 | — | — | axe clean + role/label queries + manual passes | No a11y tests; query by test-id only |
 

@@ -11,7 +11,7 @@ description: >
   small (lean) product, script clicks or endpoints into steps, change a
   scenario so it matches the code or passes, or report scenarios as passing
   without a run. Produces artifacts/<product>/implement/features/US-n.feature.
-version: 3.0.0
+version: 3.0.1
 phase: implement
 owner: test-strategist
 created: 2026-06-25
@@ -62,7 +62,7 @@ In a chat reply as much as with the file:
 - that an **edge-case scenario is required at every product size**, lean included, whether or not it was asked for;
 - when asked for notes at the end of a line: that Gherkin has **no trailing comments; a comment must start on its own line**, so labels go in tags above the scenario;
 - when click, request or query steps are asked for: that they are rewritten **because** a step states business behaviour, and interface detail makes scenarios break when the screen changes and hides what is being agreed; the detail goes in step definitions;
-- for browser journeys: plain Playwright tests tagged with the same criterion IDs **plus a coverage check that fails when a Must Have criterion has no tagged test**. Do not offer a Gherkin adapter as an alternative;
+- for browser journeys: plain Playwright tests whose titles start with the same criterion IDs **plus a coverage check that fails when a Must Have criterion has no passing test carrying its ID**. Do not offer a Gherkin adapter as an alternative;
 - that a pipeline run publishes a report readable without opening the code;
 - the criteria file used, by path, and whether it is approved;
 - the feature file path, and **each criterion ID** with its scenario and angle; any ID without one, with the reason;
@@ -121,7 +121,7 @@ Not `When she sends a DELETE request`, not `Then the row is removed`, not a `# n
 - **Eleven near-identical Examples rows.** *Reason:* a row that proves nothing new only hides the rules. *Instead:* keep rows whose removal would lose something; split mixed rules.
 - **`@wip` to get CI green.** *Reason:* the criterion is now unproven. *Instead:* say the gate is red for that ID.
 - **"It runs in CI, so it is living documentation."** *Reason:* that is half; the verified result must also be rendered readably. *Instead:* generate the report.
-- **"The browser journey reuses the .feature file."** *Reason:* Playwright does not read it as written. *Instead:* plain browser tests tagged with the same IDs.
+- **"The browser journey reuses the .feature file."** *Reason:* Playwright does not read it as written. *Instead:* plain browser tests titled with the same IDs.
 
 ## Files
 

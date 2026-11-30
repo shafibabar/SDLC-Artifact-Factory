@@ -64,7 +64,7 @@ The research library covers pytest but no Gherkin binding library, so this skill
 
 ## Browser journeys
 
-Playwright does not run these feature files here. Must Have journeys are plain Playwright tests tagged with the same criterion IDs (`@AC-US-n.m`), selected with `--grep`; `react-e2e-testing` owns them. A `skip` or `fixme` test does not run, so it proves nothing; forbid `.only` on CI. The skill's script checks feature files only: check browser tags against the criteria separately.
+Playwright does not run these feature files here. Must Have journeys are plain Playwright tests whose titles start with the same criterion id (`AC-US-n.m ...`); `react-e2e-testing` owns them. A `skip` or `fixme` test does not run, so it proves nothing; forbid `.only` on CI. The skill's script checks feature files only: browser coverage is checked by `react-e2e-testing`'s run check (`check-react-e2e-run.sh --must`).
 
 ## Reporting results
 

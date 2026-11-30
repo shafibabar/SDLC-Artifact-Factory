@@ -9,7 +9,7 @@ description: >
   fake clocks and testing/synctest, fuzzing in CI, what to unit test, or Go
   coverage: go test -cover, 100% statement and branch gates, gobco, exclusions
   and unmeasured code. Produces go-test-file.
-version: 5.0.0
+version: 5.1.0
 phase: implement
 owner: test-strategist
 created: 2026-06-25

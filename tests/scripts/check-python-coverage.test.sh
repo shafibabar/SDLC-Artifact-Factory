@@ -88,9 +88,10 @@ if [ "$(cat "$STUB_LOG.env")" = 0 ] && grep -qx 'addopts=' "$STUB_LOG" && grep -
    && grep -q '^branch = True' "$STUB_LOG.rc"; then
   echo "PASS: runs with addopts cleared, branch on and its own config"
 else echo "FAIL: pytest command or config"; FAILED=1; fi
-STUB_REPORT="$(report line 2503 1 2 0)"; run "one line in 2503 fails" 1 "FAIL \(line\).*Above 90%"
+STUB_REPORT="$(report line 2503 1 2 0)"; run "one line in 2503 needs a waiver" 3 "FAIL \(line\).*Above 90%"
 STUB_REPORT="$(report br 10 0 10 1)"; run "exactly 90 branch has no waiver" 1 "FAIL \(branch\).*no waiver"
-STUB_REPORT="$(report br91 10 0 11 1)"; run "above 90 branch is waivable" 1 "FAIL \(branch\).*may waive"
+STUB_REPORT="$(report br91 10 0 11 1)"; run "above 90 branch is waivable" 3 "FAIL \(branch\).*may waive"
+STUB_REPORT="$(report mix 2503 1 10 1)"; run "a waivable line beside a refused branch exits 1" 1 "FAIL \(branch\).*no waiver"
 STUB_REPORT="$(report nob 4 0 2 0 "" false)"; run "no branch data" 2 "no branch data"
 STUB_REPORT="$(report zero 0 0 0 0)"; run "zero statements" 2 "no statements"
 STUB_REPORT="$(report exc 4 0 2 0 "1,2")"; run "unapproved excluded lines" 2 "unapproved exclusion: src/p/a.py lines 1, 2"

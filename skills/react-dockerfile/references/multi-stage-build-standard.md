@@ -15,7 +15,7 @@ in shape, with one additional serving rule for a remote (CORS, below).
 # syntax=docker/dockerfile:1
 
 # ---- Build stage ----
-FROM node:20-alpine AS build
+FROM node:22-alpine AS build
 WORKDIR /app
 
 # Cache deps separately from source: the lockfile layer is reused
@@ -37,7 +37,7 @@ EXPOSE 8080
 
 | Choice | Why |
 |---|---|
-| `node:20-alpine` builder | Small builder base; only used to produce `/dist` — its size doesn't ship |
+| `node:22-alpine` builder | Small builder base; only used to produce `/dist` — its size doesn't ship |
 | `npm ci` (not `install`) | Reproducible install from the lockfile, identical guarantee to `go mod download` |
 | `--mount=type=cache` | BuildKit caches `npm`'s download cache across builds → faster CI |
 | Lockfile copied before source | Dependency layer is reused when only source changes, not busted every commit |

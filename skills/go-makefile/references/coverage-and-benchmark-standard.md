@@ -42,7 +42,8 @@ each runs the tests itself:
 ./scripts/check-go-branch-coverage.sh $(COVER_EXCEPTIONS) .
 ```
 
-**Exit codes:** `0` pass, `1` a gap, `2` no result. Both non-zero codes stop `make cover` and so
+**Exit codes:** `0` pass, `1` a gap at 90% or below, `2` no result, `3` a gap above 90% awaiting the
+user's waiver review. Every non-zero code stops `make cover` and so
 `make ci`. The branch check runs without `-race`: it measures only, and `gobco`'s counters are
 unsynchronised. Race detection stays with the line check's run.
 

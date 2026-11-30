@@ -18,7 +18,7 @@ check-go-line-coverage.sh [--tags t] [--exclusions file] [--out file] [module-di
 check-go-branch-coverage.sh [--tags t] [--exclusions file] [module-dir]
 ```
 
-Copy `../scripts/check-go-line-coverage.sh` and `../scripts/check-go-branch-coverage.sh` into the product's `scripts/`. Install the pinned tool: `go install github.com/rillig/gobco@v1.3.4`. Both need Python 3; the line gate runs `-race`, which needs cgo (a C compiler). Exit 0 pass, 1 gap, 2 no result; any non-zero exit blocks the build (`go-makefile` runs both in `make ci`).
+Copy `../scripts/check-go-line-coverage.sh` and `../scripts/check-go-branch-coverage.sh` into the product's `scripts/`. Install the pinned tool: `go install github.com/rillig/gobco@v1.3.4`. Both need Python 3; the line gate runs `-race`, which needs cgo (a C compiler). Exit 0 pass; 1 a gap at 90% or below (no waiver); 2 no result; 3 WAIVER-NEEDED, a gap above 90% awaiting the product owner's review. Any non-zero exit blocks the build (`go-makefile` runs both in `make ci`).
 
 | | Line gate | Branch gate |
 |---|---|---|

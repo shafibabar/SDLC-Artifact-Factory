@@ -2194,7 +2194,7 @@
           "Skill",
           "Write"
         ],
-        "version": "3.5.0"
+        "version": "3.6.0"
       },
       {
         "created": "2026-07-20",
@@ -2543,7 +2543,7 @@
           "Skill",
           "Write"
         ],
-        "version": "2.4.0"
+        "version": "2.5.0"
       }
     ],
     "commands": [
@@ -3297,7 +3297,7 @@
           "registry",
           "traceability"
         ],
-        "version": "2.9.0"
+        "version": "2.10.0"
       },
       {
         "created": "2026-06-25",
@@ -3351,7 +3351,7 @@
           "implement",
           "quality"
         ],
-        "version": "3.0.0"
+        "version": "3.0.1"
       },
       {
         "created": "2026-07-20",
@@ -5348,7 +5348,7 @@
           "governance",
           "ubiquitous-language"
         ],
-        "version": "1.20.1"
+        "version": "1.21.0"
       },
       {
         "created": "2026-07-31",
@@ -6162,7 +6162,7 @@
           "makefile",
           "race-detector"
         ],
-        "version": "3.2.0"
+        "version": "3.2.1"
       },
       {
         "created": "2026-06-25",
@@ -6724,7 +6724,7 @@
           "tdd",
           "unit-test"
         ],
-        "version": "5.0.0"
+        "version": "5.1.0"
       },
       {
         "created": "2026-07-31",
@@ -9403,7 +9403,7 @@
           "tdd",
           "unit-test"
         ],
-        "version": "2.1.0"
+        "version": "2.2.0"
       },
       {
         "created": "2026-06-25",
@@ -9428,9 +9428,12 @@
           "react-component-design",
           "react-component-testing",
           "react-dashboard-components",
+          "react-e2e-testing",
           "react-graph-visualization"
         ],
-        "sources": [],
+        "sources": [
+          "research/testing/wcag-22-official-docs.md"
+        ],
         "status": "stable",
         "tags": [
           "accessibility",
@@ -9442,7 +9445,7 @@
           "react",
           "wcag"
         ],
-        "version": "2.0.0"
+        "version": "2.1.0"
       },
       {
         "created": "2026-06-25",
@@ -9529,7 +9532,7 @@
           "prop-design",
           "react"
         ],
-        "version": "2.0.0"
+        "version": "2.0.1"
       },
       {
         "created": "2026-06-25",
@@ -9690,7 +9693,7 @@
           "static",
           "vite"
         ],
-        "version": "2.0.0"
+        "version": "2.1.0"
       },
       {
         "created": "2026-06-25",
@@ -9761,7 +9764,7 @@
           "visual-regression",
           "wcag-2-2"
         ],
-        "version": "3.1.0"
+        "version": "3.1.1"
       },
       {
         "created": "2026-06-25",
@@ -11097,7 +11100,7 @@
           "uat",
           "walking-skeleton"
         ],
-        "version": "3.0.0"
+        "version": "3.0.1"
       },
       {
         "created": "2026-07-20",
@@ -11219,7 +11222,9 @@
           "ui-component-spec"
         ],
         "related": [],
-        "sources": [],
+        "sources": [
+          "research/testing/wcag-22-official-docs.md"
+        ],
         "status": "stable",
         "tags": [
           "accessibility",
@@ -11231,7 +11236,7 @@
           "ui-components",
           "ux"
         ],
-        "version": "2.2.0"
+        "version": "2.3.0"
       },
       {
         "created": "2026-06-25",
@@ -11598,8 +11603,8 @@
     "edges_agent_produces": 73,
     "edges_agent_skills": 189,
     "edges_skill_produces": 195,
-    "edges_skill_related": 1408,
-    "edges_skill_sources": 490,
+    "edges_skill_related": 1409,
+    "edges_skill_sources": 492,
     "hooks": 11,
     "orphan_skills": 0,
     "skills": 190,
@@ -11621,7 +11626,7 @@
     "skills_with_references": 186,
     "skills_with_resources": 75,
     "skills_with_scripts": 69,
-    "skills_with_sources": 77,
+    "skills_with_sources": 79,
     "skills_with_status": 190,
     "skills_with_steps": 0,
     "skills_with_templates": 74
@@ -17595,6 +17600,10 @@
         "skill": "react-accessibility"
       },
       {
+        "related": "react-e2e-testing",
+        "skill": "react-accessibility"
+      },
+      {
         "related": "react-graph-visualization",
         "skill": "react-accessibility"
       },
@@ -20561,6 +20570,10 @@
         "source": "research/testing/unit-testing-khorikov.md"
       },
       {
+        "skill": "react-accessibility",
+        "source": "research/testing/wcag-22-official-docs.md"
+      },
+      {
         "skill": "react-component-testing",
         "source": "research/frontend-engineering/react-design-patterns-roldan.md"
       },
@@ -20967,6 +20980,10 @@
       {
         "skill": "ubiquitous-language",
         "source": "research/domain-driven-design/strategic-design-supplement.md"
+      },
+      {
+        "skill": "ui-component-spec",
+        "source": "research/testing/wcag-22-official-docs.md"
       },
       {
         "skill": "user-persona",

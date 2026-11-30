@@ -26,7 +26,8 @@ It runs the whole `tests/` folder and reads the JSON report it has just written,
 
 | Condition | Exit |
 |---|---|
-| Any line not run or branch not taken, in either measure | 1 (waiver wording printed per measure) |
+| A line not run or branch not taken, and a failing measure is at 90% or below | 1 (waiver wording printed per measure) |
+| A line not run or branch not taken, and every failing measure is above 90% (WAIVER-NEEDED) | 3 (waiver wording printed per measure) |
 | Failed test, pytest error, no test collected or run, any test deselected | 2 |
 | Report missing or without branch data; zero statements | 2 |
 | A `.py` file under a source folder that is absent from the report | 2 |

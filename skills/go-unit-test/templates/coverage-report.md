@@ -21,8 +21,8 @@ traces-to: [implement/test-strategy.md, [commit or run id]]
 
 | Measure | Covered | Total | Exit code | Verdict |
 |---|---|---|---|---|
-| Statement blocks | [statements] | [statements] | [0/1/2] | [pass / fail / no result] |
-| Branches (gobco) | [outcomes] | [outcomes] | [0/1/2] | [pass / fail / no result] |
+| Statement blocks | [statements] | [statements] | [0/1/2/3] | [pass / waiver needed / fail / no result] |
+| Branches (gobco) | [outcomes] | [outcomes] | [0/1/2/3] | [pass / waiver needed / fail / no result] |
 
 **Gaps:** [each file, line and condition or block not run, with the behaviour case that will cover it; or "none"]
 

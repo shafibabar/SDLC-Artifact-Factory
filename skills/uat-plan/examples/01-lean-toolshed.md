@@ -30,7 +30,7 @@ created: 2026-11-02
 summary: Toolshed Release 1 UAT: six scenarios over the five Musts plus a three-line OAT smoke, run in two days by the volunteer under a solo-operator exception.
 profile: lean
 release: Release 1 — the walking skeleton (US-1, US-8, US-3, US-9, US-2)
-traces_to: ideate/user-stories.md (Must / Won't-this-time block); ideate/acceptance-criteria/*.md; quality/features/*.feature
+traces_to: ideate/user-stories.md (Must / Won't-this-time block); ideate/acceptance-criteria/*.md; implement/features/*.feature
 ---
 
 # UAT Plan — Toolshed, Release 1
@@ -47,11 +47,11 @@ traces_to: ideate/user-stories.md (Must / Won't-this-time block); ideate/accepta
 ## Scope Traceability
 | Must story | Acceptance criteria | Feature file | UAT scenarios | Risk |
 |---|---|---|---|---|
-| US-1 See whether a tool is in | AC-US-1 | features/tool-status.feature | UAT-1a | normal |
-| US-8 Steward records a loan | AC-US-8 | features/loans.feature | UAT-8a | high: no loan, no due date |
-| US-3 See my own loans | AC-US-3 | features/my-loans.feature | UAT-3a | normal |
-| US-9 Steward records a return | AC-US-9 | features/loans.feature | UAT-9a | high |
-| US-2 Friday overdue list | AC-US-2 | features/overdue.feature | UAT-2a, UAT-2b | high: moves KR-1.1 |
+| US-1 See whether a tool is in | AC-US-1 | implement/features/US-1.feature | UAT-1a | normal |
+| US-8 Steward records a loan | AC-US-8 | implement/features/US-8.feature | UAT-8a | high: no loan, no due date |
+| US-3 See my own loans | AC-US-3 | implement/features/US-3.feature | UAT-3a | normal |
+| US-9 Steward records a return | AC-US-9 | implement/features/US-9.feature | UAT-9a | high |
+| US-2 Friday overdue list | AC-US-2 | implement/features/US-2.feature | UAT-2a, UAT-2b | high: moves KR-1.1 |
 
 ## Out of Scope
 Contingency US-4 (reminder) and US-5 (block an overdue member); Won't-this-time US-6, US-7. Observations about them are logged as feedback.

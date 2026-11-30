@@ -7,7 +7,7 @@ description: >
   skeleton and build config, strict TypeScript type modules, CSS Modules and design-token wiring, the
   typed API client generated from `openapi.yaml`, TanStack Query hooks and client stores, the route
   tree, components and pages from a `ui-component-spec`, the estate graph view, dashboards and
-  reporting UI, WCAG 2.1 AA behaviour, Core Web Vitals and OpenTelemetry Web tracing, error
+  reporting UI, WCAG 2.2 AA behaviour, Core Web Vitals and OpenTelemetry Web tracing, error
   boundaries, React Testing Library component tests, Playwright e2e specs, the app Dockerfile, and a
   green `npm run ci`. Also fires on "the page is slow", "the bundle is too big", "this list janks
   when scrolled", "there is a memory leak in the UI", "this component isn't keyboard accessible",
@@ -18,7 +18,7 @@ description: >
   in place of code. Does not design the UX, the API contract, or the Bounded Context boundaries; it
   implements them. Activates on /sdlc-implement for frontend work.
 role: React + TypeScript frontend implementation across a shell + microfrontend-remotes architecture — type-sound, accessible, performant, observable UI
-version: 3.5.0
+version: 3.6.0
 phase: implement
 owner: shafi
 created: 2026-06-25
@@ -40,7 +40,7 @@ outputs:
   - react-components (components and pages realising each ui-component-spec)
   - react-graph-feature (the estate graph visualization)
   - react-dashboard-components (dashboards and reporting UI)
-  - react-accessible-components (WCAG 2.1 AA semantics, keyboard and focus behaviour)
+  - react-accessible-components (WCAG 2.2 AA semantics, keyboard and focus behaviour)
   - react-telemetry-instrumentation (Core Web Vitals, OTel Web tracing, error boundaries, log sinks)
   - react-performance-optimization (profile-justified memoization, virtualization, code-splitting, bundle budgets)
   - react-component-tests (React Testing Library tests, written before the components)
@@ -118,7 +118,7 @@ even while one team builds all of them.
 skeletons, build and lint config · strict TypeScript type modules · CSS Modules isolation and
 design-token wiring · the typed API client generated from the shared contract · fragment-local server
 cache and client stores · the shell and per-fragment route trees · components and pages realising each
-`ui-component-spec` · the estate graph view and the dashboard/reporting UI · WCAG 2.1 AA behaviour ·
+`ui-component-spec` · the estate graph view and the dashboard/reporting UI · WCAG 2.2 AA behaviour ·
 frontend telemetry (Core Web Vitals, OTel Web, error boundaries) · profile-justified performance work ·
 the React test standards, and the component, e2e and shell-to-remote contract tests it writes
 test-first · the app Dockerfile and a green `npm run ci`.

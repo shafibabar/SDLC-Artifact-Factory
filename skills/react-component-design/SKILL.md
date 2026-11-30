@@ -14,7 +14,7 @@ description: >
   referencing react-component-testing, react-accessibility, and
   react-observability for the full standard rather than duplicating it.
   Used by the frontend-engineer during Implement.
-version: 2.0.0
+version: 2.0.1
 phase: implement
 owner: frontend-engineer
 created: 2026-06-25
@@ -139,7 +139,7 @@ satisfy; each cited skill owns the full standard, not duplicated here.
 | Standard | Minimum this skill requires | Full standard owned by |
 |---|---|---|
 | Testing hook | Test-first against the spec's state/interaction table; queried by role/label, never internal state | `react-component-testing` (stack, TDD flow, MSW isolation) |
-| Accessibility baseline | Semantic HTML first, ARIA only for gaps; every control keyboard-reachable and named; focus managed at modal/route/error transitions | `react-accessibility` (full WCAG 2.1 AA standard, testing layers) |
+| Accessibility baseline | Semantic HTML first, ARIA only for gaps; every control keyboard-reachable and named; focus managed at modal/route/error transitions | `react-accessibility` (full WCAG 2.2 AA standard, testing layers) |
 | Error-boundary placement | An organism that can fail independently (modal, widget, the graph) sits behind its own boundary, never one top-level boundary | `react-observability` (mechanics, granular placement, log enrichment) |
 
 ---

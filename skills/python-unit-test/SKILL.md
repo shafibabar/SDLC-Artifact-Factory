@@ -9,7 +9,7 @@ description: >
   publisher or repository, fake clocks, Hypothesis property tests, or Python
   coverage: pytest-cov, coverage.py, --cov-fail-under, 100% line and branch
   gates, pragma no cover and exclusions. Produces pytest-suite.
-version: 2.1.0
+version: 2.2.0
 phase: implement
 owner: test-strategist
 created: 2026-07-31
