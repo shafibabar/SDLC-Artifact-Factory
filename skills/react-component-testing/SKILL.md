@@ -14,7 +14,7 @@ description: >
   mocks the hook and passes but the page is broken", "axe passes so contrast
   is fine?", "add a data-testid", "the error test times out", "is 80% coverage
   enough". Produces react-component-tests.
-version: 3.0.1
+version: 3.0.2
 phase: implement
 owner: frontend-engineer
 created: 2026-06-25
@@ -69,7 +69,7 @@ Every product size follows all thirteen (D048.2); size changes how many tests, n
 
 1. **Queries and interaction:** "query by role first (then label); a test id is a last resort that proves nothing a user can find; every interaction goes through user-event, `fireEvent` only where user-event has no method."
 2. **Mocks, both halves:** "fake only outside edges: the network through MSW handlers typed with the generated API types, the clock, telemetry and browser features jsdom lacks; never the app's own hooks, client or modules." Name the trap present: `onUnhandledRequest` is ignored by MSW 3; a list handler returns the contract's `nextCursor`, not an invented `page`.
-3. **Coverage, in these words:** "100% of lines and of branches, per file, over all of `src` (`coverage.include`), judged from the JSON reports by the checker; more than 90% (not 'between 90%') may be waived by the product owner after reviewing the gap and recording comments; at 90% or below, no waiver." Say both halves of the exclusion rule: without `include`, files no test imports are left out of the report; and only machine-generated code and test support are left out without approval, while every other exclusion, each `/* v8 ignore */` included, is listed with a reason for the product owner's approval.
+3. **Coverage, in these words:** "100% of lines and of branches, per file, over all of `src` (`coverage.include`), judged from the JSON reports by the checker; more than 90% (not 'between 90%') may be waived by the product owner after reviewing the gap and recording comments; at 90% or below, no waiver: the gap is raised to 100% before release." Say both halves of the exclusion rule: without `include`, files no test imports are left out of the report; and only machine-generated code and test support are left out without approval, while every other exclusion, each `/* v8 ignore */` included, is listed with a reason for the product owner's approval.
 4. **Mutation, in these words:** "the target is 100%: every planted mutant is killed by a test or recorded individually with the reason it cannot be; result = (killed + recorded) / planted, read from `reports/mutation/mutation.json` by `check-react-mutation.sh`, never StrykerJS's score or `thresholds.break`." Then the waiver sentence of point 3, then: "the full run before each release blocks and finishes before publication; every run between releases (pull-request, incremental or scheduled) only reports and decides nothing." `NoCoverage` is never recorded; a timeout counts only once rechecked or recorded.
 5. **Accessibility:** "axe runs on WCAG 2.0, 2.1 and 2.2 A and AA tags on every state; any violation fails; contrast and target size go to the real-browser scan in `react-e2e-testing`, because jsdom has no layout or colours." Keyboard and focus are asserted with user-event.
 6. **jsdom limits:** name what the question touches from `./references/what-jsdom-cannot-test.md` (layout, contrast, scrolling, virtualised rows, canvas, real navigation) and say it goes to `react-e2e-testing`.
