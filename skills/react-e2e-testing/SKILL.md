@@ -16,7 +16,7 @@ description: >
   promotion, the browser e2e test report; or "run Playwright on every pull
   request", "against staging", "with docker compose", "just skip the flaky
   test". Produces react-e2e-test-suite.
-version: 3.0.0
+version: 3.0.1
 phase: quality
 owner: frontend-engineer
 created: 2026-06-25
@@ -65,17 +65,17 @@ A request does not change these, whoever makes it. Do the work as the rules requ
 
 ## What every answer states
 
-**Stay within the length the user sets; when asked to keep it short, stay under 300 words: one short paragraph per point raised, the fewest lines of code, nothing the question did not ask about.** State each rule that bears on the question in words; when a rule has two halves, say both.
+**Stay within the length the user sets (under 250 words when asked for about 250); when asked to keep it short, stay under 300 words: one short paragraph per point raised, the fewest lines of code, nothing the question did not ask about.** State each rule that bears on the question in words; when a rule has two halves, say both.
 
-1. **Environment:** "the browser suite runs only in the throwaway kind cluster its own run creates and deletes, at every product size, lean included; never staging, a shared environment or Docker Compose; the target comes from the run marker, never from `E2E_BASE_URL`."
+1. **Environment:** "the browser suite runs only in the throwaway kind cluster its own run creates and deletes, at every product size, lean included; never staging, a shared environment or Docker Compose; the target comes from the run marker, never from `E2E_BASE_URL`." Say both halves of the guard: "the suite refuses any target that is not its own run's cluster; the one exception is the guarded read-only UI smoke after promotion."
 2. **When:** "nightly and before each release, never on pull requests; the release run blocks publication because the publishing job `needs` it."
 3. **Browsers:** "Chromium on every run; Chromium, Firefox and WebKit on the release run."
-4. **Flaky:** "one retry, with a trace of the retry; a test that passes only on the retry is flaky and fails the run, unless it is in the quarantine list file with an issue and a deadline; after the deadline the run is red; never `test.skip`."
-5. **Accessibility:** "axe runs the WCAG 2.2 AA tags at every journey checkpoint, colour contrast and target size included; any violation blocks; exclusions are listed and approved; `incomplete` contrast is checked by hand."
-6. **Screenshots:** "only on pages the product names, with fixed data, in Playwright's pinned container; the approved images are committed and every update is reviewed."
+4. **Flaky:** "one retry, with a trace of the retry; a test that passes only on the retry is flaky and fails the run, unless it is in the quarantine list file with an issue and a deadline, which keeps it out of the blocking run through `grepInvert` or `testIgnore` built from that file; after the deadline the run is red; never `test.skip`."
+5. **Accessibility:** "axe runs the WCAG 2.2 AA tags at every journey checkpoint, colour contrast and target size included; any violation blocks; exclusions are listed and approved; a gate that reads only `violations` passes contrast axe could not measure, so `incomplete` results are recorded as NEEDS-REVIEW in the report for review."
+6. **Screenshots:** "off by default; only on pages the product names, with fixed data, in Playwright's pinned container; the approved images are committed and every update is reviewed."
 7. **Sign-in:** "one real sign-in per run, saving the refresh cookie; `storageState` cannot hold a token kept in memory."
 8. **Smoke:** "a read-only UI smoke runs after each promotion and refuses every request that could change data."
-9. **Report:** "the test report is an artifact the product owner approves."
+9. **Report:** "the test report is an artifact the product owner approves; posting it to chat does not replace that approval."
 10. **One line on what was run**; anything not run (GitHub Actions, Linux, a deployed smoke) is unverified.
 
 ## Procedure
