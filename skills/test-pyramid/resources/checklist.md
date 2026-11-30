@@ -14,7 +14,7 @@ Run after `validate-test-strategy.sh` (the skill's script) is clean. The script 
 - [ ] Each chaos experiment proves a pattern the design actually has.
 
 ## Gates
-- [ ] Coverage rows match the languages; Go states its unmeasured cases and the trial outcome (not run, passed or failed), never assumed.
+- [ ] Coverage rows match the languages; Go states its unmeasured cases and that any gobco "no result" blocks, never reported as passing.
 - [ ] Every non-generated exclusion, including tool defaults, ignore comments and packages left out of mutation, has a reason and is shown to the product owner.
 - [ ] Mutation rows read per-mutant results and state what is never planted.
 - [ ] No gate is described as met without a run.
@@ -22,8 +22,8 @@ Run after `validate-test-strategy.sh` (the skill's script) is clean. The script 
 - [ ] Where the strategy differs from what was asked, the answer says so and why, with no offer to go outside the policy.
 
 ## Operation
-- [ ] Browser journeys with mocks run as their own pull-request job; full end-to-end nightly and before release.
+- [ ] No browser tier on pull requests; full end-to-end, browser journeys included, nightly and before release in the throwaway cluster. Contract description and schema checks on pull requests; Pact daily, with `can-i-deploy` before deploy.
 - [ ] Smoke is read-only; destructive suites cannot reach a real environment.
-- [ ] Quarantine has a deadline and an owner.
+- [ ] Quarantine is a list file entry with an issue, a deadline and an owner.
 - [ ] Delegated checks have a named gate; any missing one is an open question.
 - [ ] Open questions and layers without an owning skill are put to the product owner.

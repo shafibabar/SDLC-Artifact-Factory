@@ -45,12 +45,12 @@ traces-to: [ideate/acceptance-criteria/US-1.md, ideate/acceptance-criteria/US-2.
 |---|---|---|---|---|---|
 | Unit | Queue order, application rules, remote screens | go-unit-test, react-component-testing | backend-engineer, frontend-engineer | pull request | default |
 | Integration | Queries, migrations, repeat submission, error replies | go-integration-test | backend-engineer | pull request | default |
-| Contract | HTTP spec both sides use; shell loads both remotes | go-contract-test, react-component-testing | test-strategist, frontend-engineer | pull request | default |
-| End-to-end | Apply, then committee offers | go-e2e-test, react-e2e-testing | test-strategist, frontend-engineer | mocked journeys per pull request; full nightly and before release | tag e2e |
-| Performance | Offer calculation not slower than before | go-performance-test | test-strategist | when that code changes and before release | tag perf |
-| Load | The list under an opening-day burst | go-load-test | test-strategist | before release | tag load |
+| Contract | HTTP spec both sides use; shell loads both remotes | go-contract-test, react-component-testing | test-strategist, frontend-engineer | description and schema checks per pull request; Pact (daily, can-i-deploy before deploy) once a service calls another | default |
+| End-to-end | Apply, then committee offers | go-e2e-test, react-e2e-testing | test-strategist, frontend-engineer | nightly and before release in the throwaway kind cluster; never on a pull request | Go e2e build tag, Playwright suite |
+| Performance | Offer calculation not slower than before | go-performance-test | test-strategist | reported on every pull request; blocking at release | Go perf build tag |
+| Load | The list under an opening-day burst | go-load-test | test-strategist | indicative check nightly in the throwaway cluster; verdict once a designated environment is approved | load runner (k6) |
 | Chaos | Database unavailable during an application | go-chaos-test | test-strategist | before release | tag chaos |
-| Mutation | All product code | go-mutation-test; no owning skill (StrykerJS) | test-strategist, frontend-engineer | monthly and before release | separate job |
+| Mutation | All product code | go-mutation-test, react-component-testing (StrykerJS) | test-strategist, frontend-engineer | monthly and before release | separate job |
 
 ## Acceptance and Journeys
 
@@ -81,7 +81,7 @@ traces-to: [ideate/acceptance-criteria/US-1.md, ideate/acceptance-criteria/US-2.
 
 | Language | Line gate | Branch gate | Not measured (stated in each report) |
 |---|---|---|---|
-| go | 100% of statement blocks, no zero-count block | gobco after a trial (not yet run) | select, range and zero-iteration loops; boolean expressions outside conditions |
+| go | 100% of statement blocks, no zero-count block | gobco per package, kept strictly: any no result blocks | select, range and zero-iteration loops; boolean expressions outside conditions |
 | typescript | coverage.include covers all source; lines 100% per file | branches 100% per file | browser journey runs |
 
 **If a gate cannot be measured:** it returns to the product owner; the statement gate alone is not accepted.
@@ -121,7 +121,7 @@ traces-to: [ideate/acceptance-criteria/US-1.md, ideate/acceptance-criteria/US-2.
 | End-to-end | 1 |
 | Performance, Load, Chaos, Mutation | 0 |
 
-- **Quarantine:** tagged, non-blocking, tracked issue, deadline of two weeks; a quarantined test proves nothing.
+- **Quarantine:** named in the quarantine list file with its tracked issue and deadline of two weeks; non-blocking until the deadline; a quarantined test proves nothing.
 - **Deletion:** only with a record of why and what proves the behaviour instead.
 - **Regression:** every production defect gets a failing test before the fix.
 
@@ -140,5 +140,5 @@ traces-to: [ideate/acceptance-criteria/US-1.md, ideate/acceptance-criteria/US-2.
 - OQ-1: how many applications must the opening day absorb, and how fast? Owner: product owner, via nfr-specification.
 - OQ-2: is the default slowdown threshold acceptable? Owner: product owner.
 - OQ-3: which WCAG 2.2 level? Owner: product owner, via nfr-specification.
-- Performance, load and chaos have no front-end owning skill; mutation for the web code has none either.
+- Performance, load and chaos have no front-end owning skill (planned, later wave).
 ````

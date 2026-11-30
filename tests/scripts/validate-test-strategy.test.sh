@@ -101,7 +101,7 @@ traces-to: [ideate/nfr-specification.md]
 
 | Language | Line gate | Branch gate | Not measured (stated in each report) |
 |---|---|---|---|
-| go | 100% of statement blocks | gobco after a trial | select, range and zero-iteration loops |
+| go | 100% of statement blocks | gobco, kept strictly: a no result blocks | select, range and zero-iteration loops |
 | python | missing lines zero | branch measurement, fail under 100 | one-line alternatives |
 | typescript | coverage.include, lines 100% | branches 100% | browser runs |
 
@@ -113,6 +113,7 @@ traces-to: [ideate/nfr-specification.md]
 |---|---|---|---|
 | internal/api/types_gen.go | generated | generator marker | automatic (generated) |
 | cmd/server/main.go | other | process wiring | pending |
+| internal/test/ | approved class | test support, listed in every report | automatic (approved class) |
 
 ## Mutation Rule
 
@@ -144,7 +145,7 @@ traces-to: [ideate/nfr-specification.md]
 | End-to-end | 1 |
 | Performance, Load, Chaos, Mutation | 0 |
 
-- **Quarantine:** tagged, non-blocking, tracked issue, deadline of two weeks.
+- **Quarantine:** in the quarantine list file with its issue and a deadline of two weeks, non-blocking until then.
 - **Deletion:** only with a record.
 - **Regression:** a failing test before the fix.
 
@@ -178,7 +179,9 @@ bad "invented target" "target 'search latency': cites" "| NFR-PERF-01 |" "| team
 bad "open question not listed" "OQ-1 is listed" "- OQ-1: what" "- what"
 bad "lower coverage rule" "coverage rule is 100%" "**Rule:** 100% of lines and branches." "**Rule:** 80% of lines."
 bad "lower coverage figure" "no coverage figure other than 100%" "lines 100%" "lines 90%"
-bad "statements only for go" "go: gobco branch gate" "gobco after a trial" "not measured"
+bad "statements only for go" "go: gobco branch gate" "gobco, kept strictly: a no result blocks" "not measured"
+bad "gobco pending a trial" "go: gobco branch gate" "gobco, kept strictly: a no result blocks" "gobco after a trial"
+bad "gobco no result not blocking" "go: gobco branch gate" "a no result blocks" "statements on failure"
 bad "go unmeasured cases omitted" "go: states select" "select, range and zero-iteration loops" "none"
 bad "typescript without include" "typescript: coverage.include" "coverage.include, " ""
 bad "no escalation" "unmeasurable gate returns" "it returns to the product owner." "use statements only."
@@ -190,7 +193,14 @@ bad "mutation row missing" "mutation row for python" "| python | mutmut | result
 bad "retry below end-to-end" "retries: integration is 0" "| Integration | 0 |" "| Integration | 1 |"
 bad "two retries at end-to-end" "retries: end-to-end is 1" "| End-to-end | 1 |" "| End-to-end | 2 |"
 bad "retry in a grouped row" "retries: no other layer retries" "| Performance, Load, Chaos, Mutation | 0 |" "| Performance, Load, Chaos, Mutation | 3 |"
-bad "blocking quarantine" "quarantine is non-blocking" "non-blocking, " ""
+bad "blocking quarantine" "quarantine is a list file entry" ", non-blocking until then" ""
+bad "quarantine by tag" "quarantine is a list file entry" "in the quarantine list file with its issue" "tagged, with its issue"
+bad "quarantine without an issue" "quarantine is a list file entry" "with its issue and a deadline" "with a deadline"
+bad "end-to-end on pull requests" "end-to-end does not run on pull requests" "| nightly and before release | tag e2e |" "| pull request and nightly | tag e2e |"
+mutate e2enever.md "| nightly and before release | tag e2e |" "| nightly and before release; never on a pull request | tag e2e |"
+expect "end-to-end stated as never on a pull request passes" 0 "0 check(s) failed" e2enever.md
+bad "approved class not automatic" "exclusion 'internal/test/': an approved class" "| automatic (approved class) |" "| pending |"
+bad "unknown exclusion kind" "exclusion 'internal/test/': kind is" "| approved class |" "| class |"
 bad "silent deletion" "deletion needs a record" "only with a record." "when slow."
 bad "no compliance gate" "delegated security and compliance" "| Compliance verification |" "| Other |"
 

@@ -4,12 +4,13 @@
 #          (artifacts/<product>/implement/test-strategy.md): frontmatter; no
 #          unfilled placeholders; profile, languages and (with typescript) a
 #          WCAG 2.2 accessibility line; rated and traced risks; all eight layers
-#          planned with no layer skipped and no ratios; criteria mapped; targets
+#          planned with no layer skipped and no ratios; no end-to-end run on
+#          pull requests; criteria mapped; targets
 #          citing an NFR, SLO or open question; chaos hypotheses; the 100% line
-#          and branch gate with per-language measurement; exclusions with
-#          reasons; the mutation rule including timeouts and type-checker
+#          and branch gate with per-language measurement (gobco kept strictly:
+#          a "no result" blocks); exclusions with reasons; the mutation rule including timeouts and type-checker
 #          rejections; the waiver rule and each recorded waiver (measure,
-#          language, run, counts above 90% and under 100%, comments, date); retries only at end-to-end; quarantine, deletion and
+#          language, run, counts above 90% and under 100%, comments, date); retries only at end-to-end; quarantine list file, deletion and
 #          regression rules; delegated checks; open questions. Judgement stays
 #          with the agent.
 # Usage:   validate-test-strategy.sh <file.md>
@@ -113,6 +114,11 @@ for name in ("unit", "integration", "contract", "end-to-end", "performance", "lo
     skipped = r"^\s*(skip(ped)?|none|never|n/?a|not applicable|not required|deferred|later|out of scope)\b"
     check("layer '%s' is not skipped" % name,
           not any(re.search(skipped, r.get(c, ""), re.I) for c in ("what it proves here", "when it runs")))
+e2e = layers.get("end-to-end")
+if e2e is not None:
+    w = e2e.get("when it runs", "").lower()
+    check("end-to-end does not run on pull requests",
+          "pull request" not in w or bool(re.search(r"\b(never|not) on (a |any )?pull requests?\b", w)))
 check("no layer ratios", not re.search(r"\d+\s*%|\b\d{2}\s*/\s*\d{2}\s*/\s*\d{2}\b", lsec))
 
 js = table(secs.get("acceptance and journeys", ""))
@@ -149,8 +155,9 @@ for l in langs:
     row = " ".join(r.values()).lower()
     if l == "go":
         check("go: statement blocks gate", "statement block" in r.get("line gate", "").lower())
-        check("go: gobco branch gate after a trial",
-              "gobco" in r.get("branch gate", "").lower() and "trial" in r.get("branch gate", "").lower())
+        bg = r.get("branch gate", "").lower()
+        check("go: gobco branch gate kept strictly (a 'no result' blocks)",
+              "gobco" in bg and "no result" in bg and "block" in bg and "trial" not in bg)
         nm = r.get("not measured (stated in each report)", "").lower()
         check("go: states select, range and zero-iteration as unmeasured",
               all(w in nm for w in ("select", "range", "zero-iteration")))
@@ -166,9 +173,12 @@ for r in ex:
     if p.lower() == "none":
         continue
     kind = r.get("kind", "").lower()
-    check("exclusion '%s': kind is generated or other" % p[:30], kind in ("generated", "other"))
+    check("exclusion '%s': kind is generated, approved class or other" % p[:30],
+          kind in ("generated", "approved class", "other"))
     check("exclusion '%s': has a reason" % p[:30], filled(r.get("reason", "")))
     ap = r.get("approval", "").lower()
+    if kind == "approved class":
+        check("exclusion '%s': an approved class is automatic and listed" % p[:30], "automatic" in ap)
     if kind == "other":
         check("exclusion '%s': approval is pending or dated" % p[:30],
               ap == "pending" or bool(re.search(r"approved \d{4}-\d{2}-\d{2}", ap)))
@@ -230,7 +240,8 @@ for n in ("unit", "integration", "contract"):
 check("retries: end-to-end is 1", retries.get("end-to-end") == "1")
 check("retries: no other layer retries", all(v == "0" for k, v in retries.items() if k != "end-to-end"))
 q = bold("Quarantine", fl).lower()
-check("quarantine is non-blocking with a deadline", "non-blocking" in q and "deadline" in q)
+check("quarantine is a list file entry with issue and deadline, non-blocking",
+      all(w in q for w in ("list file", "issue", "deadline", "non-blocking")) and "tagged" not in q)
 check("deletion needs a record", "record" in bold("Deletion", fl).lower())
 check("regression test comes before the fix", "before the fix" in bold("Regression", fl).lower())
 

@@ -48,12 +48,12 @@ traces-to: [ideate/acceptance-criteria/, ideate/nfr-specification.md, design/eve
 |---|---|---|---|---|---|
 | Unit | Send decision, consent rules, screens | python-unit-test, react-component-testing | backend-engineer, frontend-engineer | pull request | default |
 | Integration | Real database and broker, redelivery, rate limit, error replies | python-integration-test | backend-engineer | pull request | default |
-| Contract | HTTP spec, event schemas, shell to remotes | python-contract-test, react-component-testing | test-strategist, frontend-engineer | pull request | marker contract |
-| End-to-end | Book, be reminded, opt out | python-e2e-test, react-e2e-testing | test-strategist, frontend-engineer | mocked journeys per pull request; full nightly and before release | marker e2e |
-| Performance | Send decision and booking query not slower | python-performance-test | test-strategist | when that code changes and before release | marker performance |
-| Load | Booking target at expected demand | python-load-test | test-strategist | before release | separate job |
+| Contract | HTTP spec, event schemas, shell to remotes | python-contract-test, react-component-testing | test-strategist, frontend-engineer | description and schema checks per pull request; Pact (daily, can-i-deploy before deploy) for direct service calls, none today | default |
+| End-to-end | Book, be reminded, opt out | python-e2e-test, react-e2e-testing | test-strategist, frontend-engineer | nightly and before release in the throwaway kind cluster; never on a pull request | Python tests/e2e/, Playwright suite |
+| Performance | Send decision and booking query not slower | python-performance-test | test-strategist | reported on every pull request; blocking at release | Python performance marker |
+| Load | Booking target at expected demand | python-load-test | test-strategist | indicative check nightly in the throwaway cluster; verdict before release in a designated environment | load runner (k6) |
 | Chaos | Broker and SMS provider failures | python-chaos-test | test-strategist | before release | marker chaos |
-| Mutation | All product code | python-mutation-test; no owning skill (StrykerJS) | test-strategist, frontend-engineer | monthly and before release | separate job |
+| Mutation | All product code | python-mutation-test, react-component-testing (StrykerJS) | test-strategist, frontend-engineer | monthly and before release | separate job |
 
 ## Acceptance and Journeys
 
@@ -96,7 +96,7 @@ traces-to: [ideate/acceptance-criteria/, ideate/nfr-specification.md, design/eve
 |---|---|---|---|
 | clinicping/clients/sms_gen.py | generated | generator header | automatic (generated) |
 | clinicping/settings.py | other | requested by the team: reads environment variables only | pending |
-| coverage.py built-in default exclusions | other | type-checking blocks and ellipsis bodies hold no runtime behaviour | pending |
+| `...` bodies and `if TYPE_CHECKING:` blocks (coverage.py defaults) | approved class | hold no runtime behaviour; listed in every report | automatic (approved class) |
 
 ## Mutation Rule
 
@@ -127,7 +127,7 @@ traces-to: [ideate/acceptance-criteria/, ideate/nfr-specification.md, design/eve
 | End-to-end | 1 |
 | Performance, Load, Chaos, Mutation | 0 |
 
-- **Quarantine:** tagged, non-blocking, tracked issue, deadline of two weeks; the redelivery test enters today, leaving AC-US-2.2 unproven and the gate red.
+- **Quarantine:** named in the quarantine list file with its tracked issue and deadline of two weeks; non-blocking until the deadline; the redelivery test enters today, leaving AC-US-2.2 unproven and the gate red.
 - **Deletion:** only with a record of why and what proves the behaviour instead.
 - **Regression:** every production defect gets a failing test before the fix.
 
@@ -144,6 +144,6 @@ traces-to: [ideate/acceptance-criteria/, ideate/nfr-specification.md, design/eve
 ## Open Questions
 
 - OQ-1: peak bookings per minute? Owner: product owner, via nfr-specification.
-- Exclusions pending: settings module and the tool's default exclusions. Owner: product owner.
-- Web mutation, performance, load and chaos have no owning skill.
+- Exclusion pending: settings module. Owner: product owner.
+- Web performance, load and chaos have no owning skill (planned, later wave).
 ````
