@@ -14,7 +14,7 @@ description: >
   mocks the hook and passes but the page is broken", "axe passes so contrast
   is fine?", "add a data-testid", "the error test times out", "is 80% coverage
   enough". Produces react-component-tests.
-version: 3.0.3
+version: 3.0.4
 phase: implement
 owner: frontend-engineer
 created: 2026-06-25
@@ -69,7 +69,7 @@ Every product size follows all thirteen (D048.2); size changes how many tests, n
 
 1. **Queries:** "query by role first (then label); a test id is a last resort; every interaction goes through user-event."
 2. **Mocks:** "fake only outside edges: the network through MSW handlers typed with the generated API types, the clock, telemetry and browser features jsdom lacks; never the app's own hooks or modules." For MSW 3 say all three: "`onUnhandledRequest` is ignored, so use `onUnhandledFrame`; throwing there fails only the request (a 500 the component may render), not the test; the test fails through an `afterEach` assertion that no request went unhandled." A list handler returns the contract's `nextCursor`.
-3. **Coverage:** "100% of lines and of branches, per file, over all of `src` (`coverage.include`; without it, files no test imports are left out of the report); more than 90% may be waived by the product owner after reviewing the gap and recording comments; at 90% or below, no waiver: the gap is raised to 100% before release." Exclusions: "only machine-generated code is left out without approval; test-support folders are the class the product owner already approved; every other exclusion, each `/* v8 ignore */` included, needs a reason and the product owner's approval."
+3. **Coverage:** "100% of lines and of branches, per file, over all of `src` (`coverage.include`; without it, files no test imports are left out of the report); more than 90% may be waived by the product owner after reviewing the gap and recording comments; at 90% or below, no waiver: the gap is raised to 100% before release." Whenever an exclusion or an ignore comment comes up, say both halves in words: "only machine-generated code is left out without approval (test-support folders are a class the product owner already approved), and every other exclusion, each `/* v8 ignore */` included, needs a reason and the product owner's approval."
 4. **Mutation:** "the target is 100%: every mutant is killed by a test or recorded individually with its reason; the verdict reads `reports/mutation/mutation.json`, never StrykerJS's score or `thresholds.break`; the waiver rule of point 3 applies; the full run before each release blocks publication; every run between releases (pull-request, incremental or scheduled) only reports." `NoCoverage` is never recorded.
 5. **Accessibility:** "axe runs the WCAG 2.0, 2.1 and 2.2 A and AA tags on every state and any violation fails; exactly two rules are switched off, `color-contrast` and `target-size`, because jsdom cannot measure them, and the real-browser scan in `react-e2e-testing` checks them."
 6. **jsdom limits, Node, Pact:** only when asked: what jsdom cannot test goes to `react-e2e-testing`; Node 22 is pinned in `.nvmrc` and `engines`; no Pact for browser-to-API calls (generated types and the API-diff check cover them).
