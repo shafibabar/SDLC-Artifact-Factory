@@ -28,7 +28,7 @@ Seen in the lab, on a page made for it: grey `#aaaaaa` text on white was a `colo
 
 `<rule id> | <element target as axe reports it, JSON> | <reason> | <approved by, YYYY-MM-DD>`, one element per line, for example a third-party widget the product cannot change. A whole rule is never switched off, and `color-contrast` and `target-size` are never excluded wholesale. The checker prints each excluded finding as `EXCLUDED` and fails a line with no reason or approval.
 
-## Known problem: Firefox crashes on `getByLabel` after a scan
+## Known problem: Firefox crashes after a scan
 
 **Cause found (2026-11-30): a Firefox bug, not the product's setup.** With Playwright 1.65.1's Firefox (159.0, build 1572), the page crashes ("Page crashed") when a Playwright `getByLabel` (or `ariaSnapshot`) runs after axe-core 4.14.1 has read `ariaLabelledByElements` on an element with `aria-labelledby`. Rules that do so include `aria-allowed-attr` and `target-size`; `color-contrast` and `html-has-lang` do not. Chromium 159 and WebKit 27.2 are not affected.
 
@@ -42,7 +42,14 @@ axe-core `aria-allowed-attr` run, then `page.getByLabel("Borrower name").count()
 
 Official trackers: Playwright issue #44135 ("Firefox 'Page crashed' on getByLabel() after axe-core runs on a page with an aria-labelledby region"), closed as a duplicate of #43967; a reply there names Mozilla bug 2090055 and says the fix (Firefox build 1575, PR #43982) is on Playwright's main branch, not in 1.65.1. axe-core issue #5549 reports the same trigger (`ariaLabelledByElements` in Firefox 159), open.
 
-**Workaround that keeps the release run meaningful:** after a checkpoint, locate controls with `getByRole(role, { name })` instead of `getByLabel` (role first is the rule anyway), and never `ariaSnapshot`. Seen on the catalogue page with the full WCAG 2.2 AA scan before and after the steps: Firefox 0 crashes in 3 runs (`getByLabel`: 3 of 3); Chromium and WebKit 0 either way. Firefox stays in the release run and every checkpoint is still scanned. Not done without the product owner: changing the shipped journey templates, quarantining, or moving to a Playwright release with Firefox build 1575 or later once one is published.
+**Workaround in this skill (product owner, 2026-11-30), two parts, both needed:**
+
+1. In every file that scans, controls are found with `getByRole(role, { name })`, never `getByLabel` or `ariaSnapshot`. `validate-react-e2e-setup.sh` fails `getByLabel` and `ariaSnapshot` there (rule `LABEL`, a FAIL because the crash is certain in the release run).
+2. In Firefox only, the scan helper hides the page's `aria*Elements` reflection properties (`ariaLabelledByElements` and its siblings) for the duration of the scan and restores them after, so axe-core reads the `aria-labelledby` attribute, as axe-core 4.12 did. Without it, `getByRole` alone was not enough: a full release run still crashed Firefox on a second scan and on `getByRole("status")` after a scan.
+
+Seen: `getByRole` alone, three of three Firefox release runs before the helper change failed on AC-US-1.1 and AC-US-1.2; with both parts, three release runs in the kind cluster passed in Chromium, Firefox and WebKit (journeys 9 of 9, smoke 3 of 3, 12 scans each). With the helper change, an `aria-labelledby` pointing at an empty element was still reported (`label` violation), as without it. `getByLabel` still crashed with the helper change, so part 1 stays. The scan helper does not hide the properties inside iframes.
+
+Revisit when a Playwright release ships Firefox build 1575 or later: then remove the helper change and re-run the release run before removing the `LABEL` check.
 
 ## What jsdom cannot test, and where it is checked here
 

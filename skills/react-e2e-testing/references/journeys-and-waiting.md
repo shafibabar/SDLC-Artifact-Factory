@@ -14,7 +14,7 @@ A journey proves what only the composed app in a real browser can: the shell loa
 
 1. Enter through the shell (`page.goto("/")` with the guarded base URL), never a remote's own address: a remote outside the shell has no session or context.
 2. Reach the remote through the shell's own link, so the real runtime load happens; a fresh `page.goto` to a deep path is a different journey.
-3. Act through roles and labels (`getByRole`, `getByLabel`); a test id only where nothing else exists, and then fix the markup.
+3. Act through roles and names (`getByRole(role, { name })`); never `getByLabel` or `ariaSnapshot` in a file that scans (Firefox crash: `./accessibility-scan.md`); a test id only where nothing else exists, and then fix the markup.
 4. After each step that shows a new state, assert what the user sees, then call `checkpoint("<name>")`.
 5. For a result that appears later (a projection updated by a Domain Event), wait with a web-first assertion that re-reads the page: `await expect(row).toContainText(...)`, or reload inside `expect(async () => { await page.reload(); await expect(row).toBeVisible(); }).toPass({ timeout: 15_000 })`. Never `expect.poll` on the page and never `waitForTimeout`.
 
@@ -30,8 +30,8 @@ A journey proves what only the composed app in a real browser can: the shell loa
 ## Forms
 
 - A native `<select>`: `selectOption("south")` or `selectOption({ label: "Tea shop" })`. It waits for the options and fires `input` and `change`; clicking an `<option>` is not the documented way.
-- `getByLabel("Puzzle")` matches labels **containing** the text, case-insensitively. Seen: it matched both the select and a form labelled "Borrow a puzzle" (strict-mode error). Use `{ exact: true }`.
-- A select wrapped in its `<label>` gets the options' text in its accessible name (seen: "Puzzle Mountain lakeTea shop"), so even an exact label match fails. Label it with `htmlFor` and an `id`; that is a fix to the product, found by the test.
+- Find inputs and selects by role and name: `getByRole("textbox", { name: "Borrower name" })`, `getByRole("combobox", { name: "Puzzle" })`. Not `getByLabel`: it matches labels **containing** the text (seen: it matched a form labelled "Borrow a puzzle" too), and in Playwright 1.65.1's Firefox it crashes the page after a scan.
+- A select wrapped in its `<label>` gets the options' text in its accessible name (seen: "Puzzle Mountain lakeTea shop"), so a name match fails. Label it with `htmlFor` and an `id`; that is a fix to the product, found by the test.
 
 ## Sign-in
 

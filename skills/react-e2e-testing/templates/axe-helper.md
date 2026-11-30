@@ -1,6 +1,6 @@
 # The Accessibility Scan Helper
 
-Self-contained. Copy unchanged when setting up the browser suite; read `../references/accessibility-scan.md` before changing it or adding an exclusion. It ran on 2026-11-30 with @axe-core/playwright 4.14.1 in Chromium and WebKit; in Firefox see the known problem in that reference.
+Self-contained. Copy unchanged when setting up the browser suite; read `../references/accessibility-scan.md` before changing it or adding an exclusion. It ran on 2026-11-30 with @axe-core/playwright 4.14.1 in Chromium, Firefox and WebKit (three green release runs in the kind cluster). In Firefox it hides the page's `aria*Elements` reflection during the scan; read the known problem in that reference before removing that.
 
 ### `e2e/support/axe.ts`
 
@@ -34,12 +34,42 @@ function readExclusions(): Exclusion[] {
     });
 }
 
+// Hides (hide = true) or restores the aria*Elements reflection properties in the page.
+function hideElementReflection(hide: boolean): void {
+  const props = ["ariaActiveDescendantElement", "ariaControlsElements", "ariaDescribedByElements", "ariaDetailsElements",
+    "ariaErrorMessageElements", "ariaFlowToElements", "ariaLabelledByElements", "ariaOwnsElements"];
+  const store = window as unknown as { __e2eReflection?: Record<string, PropertyDescriptor | undefined> };
+  if (hide) {
+    store.__e2eReflection = {};
+    for (const prop of props) {
+      store.__e2eReflection[prop] = Object.getOwnPropertyDescriptor(Element.prototype, prop);
+      Object.defineProperty(Element.prototype, prop, { configurable: true, get: () => null });
+    }
+  } else {
+    for (const prop of props) {
+      const saved = store.__e2eReflection?.[prop];
+      if (saved) Object.defineProperty(Element.prototype, prop, saved);
+      else delete (Element.prototype as unknown as Record<string, unknown>)[prop];
+    }
+    delete store.__e2eReflection;
+  }
+}
+
 export async function scan(page: Page, testInfo: TestInfo, checkpoint: string): Promise<void> {
   // Settle first: the caller has already asserted the visible outcome of the
   // step; fonts must be loaded too, or contrast is measured on fallback text.
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
+  // Firefox 159 (Playwright 1.65.1) crashes the page once ariaLabelledByElements has
+  // been read both by the page (axe-core 4.14 does) and by Playwright (Playwright
+  // #43967, Mozilla 2090055). For the scan only, axe reads the attribute instead,
+  // as axe-core 4.12 did; the browser's own reflection is restored afterwards.
+  const firefox = page.context().browser()?.browserType().name() === "firefox";
+  if (firefox) await page.evaluate(hideElementReflection, true);
   // One call that sets the tags; never .options() afterwards (it replaces them).
-  const results = await new AxeBuilder({ page }).withTags(WCAG22_AA_TAGS).analyze();
+  const results = await new AxeBuilder({ page })
+    .withTags(WCAG22_AA_TAGS)
+    .analyze()
+    .finally(() => (firefox ? page.evaluate(hideElementReflection, false) : undefined));
   const ran = new Set([...results.passes, ...results.violations, ...results.incomplete, ...results.inapplicable].map((r) => r.id));
   const excluded = readExclusions();
   const isExcluded = (rule: string, target: unknown) =>

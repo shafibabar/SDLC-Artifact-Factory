@@ -19,9 +19,10 @@ test("AC-US-1.1 a member borrows a puzzle in the catalogue and sees it in My loa
   await expect(page.getByRole("heading", { name: "Catalogue" })).toBeVisible();
   await checkpoint("catalogue");
 
-  await page.getByLabel("Borrower name").fill(runTag);
-  await page.getByLabel("Puzzle", { exact: true }).selectOption({ label: "Tea shop" });
-  await page.getByLabel("Branch").selectOption("south");
+  // After a checkpoint, find controls by role and name, never getByLabel (Firefox crash, see the Gotchas).
+  await page.getByRole("textbox", { name: "Borrower name" }).fill(runTag);
+  await page.getByRole("combobox", { name: "Puzzle" }).selectOption({ label: "Tea shop" });
+  await page.getByRole("combobox", { name: "Branch" }).selectOption("south");
   await page.getByRole("button", { name: "Borrow" }).click();
   await expect(page.getByRole("status")).toHaveText(`Borrowed for ${runTag}.`);
   const created = (await api.get(`/api/loans?borrower=${runTag}`)) as { items: { id: string }[] };
@@ -46,7 +47,7 @@ test("AC-US-1.2 the catalogue pages through every puzzle", async ({ page, checkp
 });
 ```
 
-What the shape proves: the journey enters through the shell, reaches the remote through the shell's own link (the real remote load), acts in the remote, and checks the effect in a part the shell owns. A native `<select>` is set with `selectOption`. The data carries the run tag and is removed by the `cleanup` fixture, also when the test fails. Each step that shows a new state ends with an assertion of what the user sees, then the scan.
+What the shape proves: the journey enters through the shell, reaches the remote through the shell's own link (the real remote load), acts in the remote, and checks the effect in a part the shell owns. Controls are found by role and name (`getByRole("combobox", { name: "Puzzle" })`), never with `getByLabel` or `ariaSnapshot` in a file that scans: in Playwright 1.65.1's Firefox, `getByLabel` after a scan crashes the page (`../references/accessibility-scan.md`). A native `<select>` is set with `selectOption`. The data carries the run tag and is removed by the `cleanup` fixture, also when the test fails. Each step that shows a new state ends with an assertion of what the user sees, then the scan.
 
 ### `e2e/journeys/remote-failure.spec.ts`
 

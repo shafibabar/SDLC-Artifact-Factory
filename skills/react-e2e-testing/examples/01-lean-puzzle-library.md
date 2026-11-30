@@ -20,7 +20,7 @@ This is the lab of this skill, run on 2026-11-30: Node 22.23.5, React 19.3.1, Vi
 |---|---|---|
 | Nightly (`e2e/e2e.conf` unchanged) | `journeys` 3 passed, 4 scans; `smoke` 1 passed; `visual` 1 passed; cluster deleted | PASS, exit 0 |
 | First run of the journeys | AC-US-1.1 failed in both attempts: `getByLabel("Packet")` (the lab's first wording) also matched the form's label "Borrow a packet", then a select inside its label was named after its options | FAIL; fixed in the spec (`exact`) and in the markup (`htmlFor`) |
-| Release (`E2E_RELEASE_RUN=1`, `--workers=3`), three times | Chromium and WebKit passed every journey; Firefox crashed the page after the scan on the catalogue in AC-US-1.1 and AC-US-1.2 | FAIL (correctly blocks). Cause: a Firefox bug (`getByLabel` after a scan; Playwright #44135, Mozilla 2090055), see `../references/accessibility-scan.md` |
+| Release (`E2E_RELEASE_RUN=1`, `--workers=3`), three times | Chromium and WebKit passed every journey; Firefox crashed the page after the scan on the catalogue in AC-US-1.1 and AC-US-1.2 | FAIL. Cause: a Firefox bug (Playwright #44135 → #43967, Mozilla 2090055). After the fix (`getByRole` after scans plus the scan helper's Firefox step), three release runs passed in Chromium, Firefox and WebKit: journeys 9/9, smoke 3/3; see `../references/accessibility-scan.md` |
 | A test failing only on its first attempt | `FAIL FLAKY ... passed only on its retry`; Playwright itself exited 1 (`failOnFlakyTests`), and 0 with the option off | FAIL |
 | The same test listed in `e2e/quarantine.txt` (deadline 2026-12-14) | Left out of `journeys` (PASS); `quarantine` printed `QUARANTINED-FLAKY ... proves nothing` | PASS, non-blocking |
 | The line's deadline set to 2026-11-29 | The configuration refused to start; `FAIL EXPIRED` | FAIL |
@@ -40,4 +40,4 @@ Everything installed went into the lab folder (Node from its official tarball wi
 
 ## Not run
 
-GitHub Actions (the workflow was only validated), Linux, a deployed environment for the smoke, and sharding across jobs. The release run with the `getByRole` workaround in the journey files was not run (only the workaround steps, outside the suite).
+GitHub Actions (the workflow was only validated), Linux, a deployed environment for the smoke, and sharding across jobs. The screenshot selection was not re-run after the Firefox fix (Chromium only, unaffected).

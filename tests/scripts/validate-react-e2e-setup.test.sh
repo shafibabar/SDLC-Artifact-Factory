@@ -88,6 +88,15 @@ expect "fixed wait" 1 "FAIL SLEEP"
 baseline; edit e2e/journeys/borrowing.spec.ts 's.replace("  await checkpoint(\"catalogue\");", "  await expect.poll(async () => page.getByRole(\"heading\").isVisible()).toBe(true);\n  await checkpoint(\"catalogue\");")'
 expect "expect.poll on the page" 1 "FAIL POLL"
 
+baseline; edit e2e/journeys/borrowing.spec.ts 's.replace("page.getByRole(\"textbox\", { name: \"Borrower name\" })", "page.getByLabel(\"Borrower name\")")'
+expect "getByLabel in a scanning spec" 1 "FAIL LABEL"
+
+baseline; edit e2e/journeys/remote-failure.spec.ts 's.replace("  await checkpoint(\"catalogue-unavailable\");", "  await page.locator(\"main\").ariaSnapshot();\n  await checkpoint(\"catalogue-unavailable\");")'
+expect "ariaSnapshot in a scanning spec" 1 "FAIL LABEL"
+
+baseline; printf 'import { test } from "@playwright/test";\ntest("x", async ({ page }) => { await page.getByLabel("Name").fill("a"); });\n' > "$P/e2e/journeys/no-scan.spec.ts"
+expect "getByLabel where nothing scans" 0 "0 FAIL"
+
 baseline; edit .gitignore 's.replace("e2e/.auth/\n", "")'
 expect "saved session not ignored" 1 "FAIL AUTH"
 

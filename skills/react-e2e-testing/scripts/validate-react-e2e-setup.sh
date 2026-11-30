@@ -21,7 +21,10 @@
 # committed -snapshots/ folder, --update-snapshots in a workflow), PRTRIGGER
 # (a workflow running the browser suite on pull_request), RELEASE (a
 # release: trigger as the gate, or a publishing job that does not need the
-# browser suite), PERMISSIONS, QUARANTINE (a malformed quarantine line).
+# browser suite), PERMISSIONS, QUARANTINE (a malformed quarantine line),
+# LABEL (getByLabel or ariaSnapshot in a spec that runs the accessibility scan:
+# Playwright 1.65.1's Firefox crashes the page on them after a scan, every time,
+# so the release run would fail; find controls with getByRole(role, { name })).
 # WARN rules: NODE (.nvmrc not 22), WORKERS (no workers setting), SELECTOR
 # (CSS, XPath or test id where a role or label would do).
 # Exit 0 = no FAIL (each WARN needs judgement); 1 = at least one FAIL;
@@ -171,6 +174,9 @@ for path in specs:
     if re.search(r"toHaveScreenshot\s*\(", text) and rel(path).startswith("e2e/visual/"):
         if not os.path.isdir(path + "-snapshots"):
             report("FAIL", "SCREENSHOT", path, 1, f"no committed {os.path.basename(path)}-snapshots/ folder with the approved images")
+    if re.search(r"\bcheckpoint\s*\(|\bscan\s*\(|AxeBuilder", text):
+        for m in re.finditer(r"\.(getByLabel|ariaSnapshot)\s*\(", text):
+            report("FAIL", "LABEL", path, line_of(text, m.start()), f"{m.group(1)} in a file that runs the accessibility scan: Playwright 1.65.1's Firefox crashes the page on it after a scan (Playwright #44135); use getByRole(role, {{ name }})")
     for m in re.finditer(r"locator\(\s*[\"'`](//|xpath=|\.|#|\[)|getByTestId\s*\(", text):
         report("WARN", "SELECTOR", path, line_of(text, m.start()), "a CSS, XPath or test-id selector; find elements by role or label")
 

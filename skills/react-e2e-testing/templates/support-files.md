@@ -245,4 +245,6 @@ setup("sign in once and keep the refresh cookie", async ({ page, context }) => {
 });
 ```
 
+No scan runs in the setup project, so `getByLabel` is safe here (a password field has no role to find it by).
+
 One real sign-in for the whole run, in a `setup` project the browser projects depend on (a project dependency gets fixtures, a trace and a report entry; `globalSetup` has no `page`). The app keeps its access token in memory, which `storageState` cannot save (it holds cookies, localStorage and, on request, IndexedDB; not sessionStorage, not memory). What is saved is the refresh cookie; each page asks for a fresh token with it on load. The same file serves Firefox and WebKit.
