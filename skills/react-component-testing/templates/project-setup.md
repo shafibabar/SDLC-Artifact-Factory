@@ -4,6 +4,7 @@ Self-contained. Copy when setting up component tests, coverage and mutation test
 
 - Every test tool is pinned to an exact version (no `^` or `~`): a minor release of Vitest, MSW or StrykerJS has changed behaviour these tests rely on.
 - `@vitest/coverage-v8` matches `vitest`; `@stryker-mutator/vitest-runner` matches `@stryker-mutator/core`; `axe-core` matches the exact version jest-axe 11.0.0 depends on (4.12.1).
+- TypeScript 6.0.3, exact (product owner, 2026-11-30): StrykerJS 10.1.1 stopped under TypeScript 7.0.2 in the lab; moving to 7 is a later decision, made once StrykerJS supports it.
 - Node 22 (product owner, 2026-11-29): `.nvmrc` and `engines`. Node 26 is the active LTS; moving is a later decision.
 - The scripts call the two checkers copied from `../scripts/` into the product's `scripts/`. `mutation:scheduled` reads the changed files from `MUTATE` (set by the workflow in `./workflows.md`).
 
@@ -45,7 +46,7 @@ Self-contained. Copy when setting up component tests, coverage and mutation test
     "jest-axe": "11.0.0",
     "jsdom": "31.0.1",
     "msw": "3.0.8",
-    "typescript": "7.0.2",
+    "typescript": "6.0.3",
     "vite": "8.4.0",
     "vitest": "5.1.2"
   }

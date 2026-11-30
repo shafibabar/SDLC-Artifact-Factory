@@ -8,7 +8,7 @@ Self-contained. Copy into the working notes and tick each line before answering 
 - [ ] `.nvmrc` and `engines.node` hold the app to Node 22
 - [ ] `vitest.config.ts`: jsdom, setup file, `include` of `src/**/*.test.{ts,tsx}` only, v8 coverage over all of `src`, `json` and `json-summary` reporters, 100% lines and branches `perFile`, test-support folders excluded
 - [ ] `src/test/`: setup (jest-dom, axe matcher, cleanup, act flag, MSW with a throwing `onUnhandledFrame` and the `afterEach` check), handlers typed from the generated API types, factories, render helper (fresh `QueryClient`, retries off), axe helper
-- [ ] `stryker.config.json` and `stryker.recheck.config.json` as templated (`break: null`, json reporter, no incremental, `tsconfigFile` for TypeScript 7)
+- [ ] `stryker.config.json` and `stryker.recheck.config.json` as templated (`break: null`, json reporter, no incremental); TypeScript pinned at 6.0.3
 - [ ] `coverage-exclusions.txt`, `mutation/exclusions.txt`, `mutation/mutant-record.txt` present; the two checkers in `scripts/`
 - [ ] Workflows: pull-request coverage job; mutation workflow with `workflow_call`, a monthly or more frequent schedule, no `release:` trigger; the publish job `needs` it
 - [ ] `validate-react-test-setup.sh` shows 0 FAIL; each WARN judged

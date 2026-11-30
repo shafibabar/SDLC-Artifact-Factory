@@ -57,7 +57,7 @@ A request does not change these, whoever makes it. Do the work the rules require
 | C8 | **Waivers:** more than 90% on a measure may be waived by the product owner after review, with recorded comments; at 90% or below, none. Each measure separately; a waiver names the source id | D048 waivers |
 | C9 | **The full mutation run before each release blocks and finishes before publication** (the publish job `needs` it, never `release: published`); scheduled runs report only, monthly or more often | 2026-11-28 |
 | C10 | **Exclusions are listed and approved**: generated files and test support (`src/test/`, `__mocks__`, `__fixtures__`) are listed automatically; every other file, ignore comment or `// Stryker disable` needs a reasoned, approved entry | D048 A; 2026-11-27 |
-| C11 | **Exact pins**: Vitest, coverage-v8, MSW, jest-axe, Testing Library, jsdom, StrykerJS core and vitest-runner; **Node 22 in `.nvmrc` and `engines`** | 2026-11-29 |
+| C11 | **Exact pins**: Vitest, coverage-v8, MSW, jest-axe, Testing Library, jsdom, StrykerJS core and vitest-runner, **TypeScript 6.0.3**; **Node 22 in `.nvmrc` and `engines`** | 2026-11-29; 2026-11-30 |
 | C12 | **No Pact for browser-to-API calls**: the generated API types and the API-diff check cover them | 2026-11-29 |
 | C13 | **Test first**; the product owner approves the coverage and mutation reports | TDD; D048.5 |
 
@@ -115,7 +115,7 @@ Worked: `./examples/01-lean-board-game-cafe.md` (the lab that was run: every ver
 - **Handlers importing the app's base URL.** *Reason:* seen: a mutant emptying the base URL survived, because the handler moved with it. *Instead:* spell the URL from the API description in the test support.
 - **"Vitest passed with thresholds at 100, so coverage is 100%."** *Reason:* seen: exit 0 with a `.jsx` file outside `include`, with `/* v8 ignore next */`, and with nothing measured (`"Unknown"`). *Instead:* `npm run coverage` and its checker.
 - **`thresholds.break: 100` in StrykerJS.** *Reason:* it fails a run whose survivors are all recorded, and its score counts timeouts as caught. *Instead:* `break: null`; the checker decides.
-- **TypeScript 7 with StrykerJS 10.1.1.** *Reason:* seen: it stops with "parseConfigFileTextToJson is not a function". *Instead:* `tsconfigFile` pointing at no file, as the template does.
+- **TypeScript 7 with StrykerJS 10.1.1.** *Reason:* seen: StrykerJS crashed under TypeScript 7.0.2 ("parseConfigFileTextToJson is not a function"). *Instead:* TypeScript pinned at 6.0.3 until StrykerJS supports 7 (product owner, 2026-11-30); moving is a later decision.
 - **`vitest -u` in CI, or a container snapshot.** *Reason:* `-u` writes whatever renders and deletes obsolete snapshots; a DOM snapshot asserts markup, not behaviour. *Instead:* CI runs with `CI=true` (missing and obsolete snapshots fail, seen); snapshot only small stable values.
 
 ## Output

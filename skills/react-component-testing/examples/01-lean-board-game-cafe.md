@@ -1,6 +1,6 @@
 # Example 1 (lean): Board-Game Café Loans, the Lab That Ran
 
-Self-contained. Read for the simplest real case end to end, and for what each verdict looks like in practice. Everything here was run on 2026-11-29 on macOS (arm64), Node 22.23.5 from the official tarball, Vitest 5.1.2, @vitest/coverage-v8 5.1.2, MSW 3.0.8, jest-axe 11.0.0 with axe-core 4.12.1, Testing Library (react 16.3.3, dom 10.4.2, user-event 14.6.13, jest-dom 8.0.0), jsdom 31.0.1, React 19.3.1, TanStack Query 5.108.4, TypeScript 7.0.2, StrykerJS core and vitest-runner 10.1.1. Not run: GitHub Actions, Linux.
+Self-contained. Read for the simplest real case end to end, and for what each verdict looks like in practice. Everything here was run on 2026-11-29 on macOS (arm64), Node 22.23.5 from the official tarball, Vitest 5.1.2, @vitest/coverage-v8 5.1.2, MSW 3.0.8, jest-axe 11.0.0 with axe-core 4.12.1, Testing Library (react 16.3.3, dom 10.4.2, user-event 14.6.13, jest-dom 8.0.0), jsdom 31.0.1, React 19.3.1, TanStack Query 5.108.4, StrykerJS core and vitest-runner 10.1.1. TypeScript was 7.0.2, under which StrykerJS crashed until a workaround was used; on 2026-11-30 the templates were rerun with TypeScript 6.0.3 (the pinned version) and no workaround: typecheck clean, 38 tests, coverage 75/75 and 37/37 PASS, mutation 137/137 PASS. Not run: GitHub Actions, Linux.
 
 ## Input
 

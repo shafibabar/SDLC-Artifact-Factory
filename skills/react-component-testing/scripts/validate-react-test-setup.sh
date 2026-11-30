@@ -7,7 +7,7 @@
 # vitest.config.*, stryker.config.json (or .mjs/.js), coverage-exclusions.txt,
 # mutation/exclusions.txt, .github/workflows/*.y*ml and every file under src/.
 # FAIL (exit 1):
-#   - a test tool not pinned to an exact version (vitest, @vitest/coverage-v8 at
+#   - typescript or a test tool not pinned to an exact version (vitest, @vitest/coverage-v8 at
 #     the same version, msw, jest-axe, @testing-library/react, /dom, /user-event,
 #     /jest-dom, jsdom, @stryker-mutator/core and /vitest-runner at the same
 #     version; axe-core when listed); one of them missing
@@ -27,9 +27,10 @@
 #     coverage-exclusions.txt
 #   - StrykerJS: testRunner not vitest; no json reporter; thresholds.break set (the
 #     score is not the verdict, and break fails a run whose survivors are all
-#     recorded); incremental on; mutate not covering src; TypeScript 7 or later
-#     without tsconfigFile pointing at no file (StrykerJS 10.1.1 calls the
-#     TypeScript 5/6 API and stops)
+#     recorded); incremental on; mutate not covering src; tsconfigFile naming a
+#     missing file (the old TypeScript 7 workaround)
+#   - typescript not pinned exactly, or pinned at 7 or later while StrykerJS is
+#     10.1.1 (it crashed under TypeScript 7.0.2; pin 6.0.3)
 #   - a workflow running mutation that is triggered by release (after publication),
 #     has no schedule, a schedule less often than monthly, or no workflow_call;
 #     a package script or workflow that updates snapshots (-u, --update) in CI
@@ -72,10 +73,10 @@ if pkg is None:
     pkg = {}
 deps = {**pkg.get("dependencies", {}), **pkg.get("devDependencies", {})}
 EXACT = re.compile(r"\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?")
-REQUIRED = ["vitest", "@vitest/coverage-v8", "msw", "jest-axe", "@testing-library/react", "@testing-library/dom",
+REQUIRED = ["typescript", "vitest", "@vitest/coverage-v8", "msw", "jest-axe", "@testing-library/react", "@testing-library/dom",
             "@testing-library/user-event", "@testing-library/jest-dom", "jsdom", "@stryker-mutator/core",
             "@stryker-mutator/vitest-runner"]
-for name in REQUIRED + [n for n in ("axe-core", "typescript") if n in deps]:
+for name in REQUIRED + [n for n in ("axe-core",) if n in deps]:
     v = deps.get(name)
     if v is None:
         fail("package.json", f"{name} is not a dependency")
@@ -242,11 +243,14 @@ else:
             warn(where, f"{key} hides mutants: list it as a `setting` exclusion for the product owner")
     if re.search(r"excludedMutations\W+\[\s*\"", raw):
         warn(where, "mutator.excludedMutations hides mutants: list it as a `setting` exclusion for the product owner")
-    ts = re.match(r"(\d+)", deps.get("typescript", "0"))
-    tsfile = (sk or {}).get("tsconfigFile") if sk is not None else None
-    if ts and int(ts.group(1)) >= 7 and (not tsfile or os.path.isfile(os.path.join(root, tsfile))):
-        fail(where, "TypeScript 7 or later: set tsconfigFile to a file that does not exist; StrykerJS 10.1.1 rewrites "
-                    "tsconfig.json with the TypeScript 5/6 API and stops (\"parseConfigFileTextToJson is not a function\")")
+    tsfile = (sk or {}).get("tsconfigFile") if sk is not None else (re.search(r"tsconfigFile\W+[\"']([^\"']+)", raw) or [None, None])[1]
+    if tsfile and not os.path.isfile(os.path.join(root, tsfile)):
+        fail(where, f"tsconfigFile \"{tsfile}\" names no file: that was the TypeScript 7 workaround; TypeScript is "
+                    "pinned at 6.0.3 instead (product owner, 2026-11-30), so remove the line")
+ts = re.match(r"(\d+)\.", deps.get("typescript", ""))
+if ts and int(ts.group(1)) >= 7 and deps.get("@stryker-mutator/core") == "10.1.1":
+    fail("package.json", f"typescript {deps['typescript']}: StrykerJS 10.1.1 crashed under TypeScript 7.0.2 "
+         "(\"parseConfigFileTextToJson is not a function\"); pin typescript 6.0.3 until StrykerJS supports 7")
 
 # --- workflows ----------------------------------------------------------------------------
 wdir = os.path.join(root, ".github", "workflows")

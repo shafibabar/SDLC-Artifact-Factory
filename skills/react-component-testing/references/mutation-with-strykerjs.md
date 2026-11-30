@@ -16,7 +16,7 @@ Self-contained. Use when setting up, running or judging mutation testing for a R
 | Fact | Seen or source |
 |---|---|
 | Works with Vitest 5.1.2 although its own tests use Vitest 4.1 | Seen: 137 mutants in about 20 s on an M-series Mac |
-| With TypeScript 7 it stops: "ts.parseConfigFileTextToJson is not a function" (it rewrites `tsconfig.json` with the TypeScript 5/6 API) | Seen. Remedy: `"tsconfigFile"` naming a file that does not exist, so the rewrite is skipped; no type checker plugin |
+| With TypeScript 7.0.2 it stops: "ts.parseConfigFileTextToJson is not a function" (it rewrites `tsconfig.json` with the TypeScript 5/6 JavaScript API) | Seen. TypeScript is pinned at 6.0.3 (product owner, 2026-11-30), where StrykerJS ran without any workaround (lab, 2026-11-30); moving to 7 is a later decision, once StrykerJS supports it |
 | Exits 0 with survivors when `thresholds.break` is `null` | Seen |
 | `// Stryker disable next-line <Mutator>: <reason>` turns mutants into `Ignored`, hidden from the score | Seen; the checker refuses it without an approved `lines` exclusion |
 | Files with no mutants (type-only) are absent from the report | Seen (`generated.ts`) |

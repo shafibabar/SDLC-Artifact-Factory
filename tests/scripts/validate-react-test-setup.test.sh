@@ -92,7 +92,10 @@ case_ "a v8 ignore comment without approval" src/components/GameList.tsx '"/* v8
 case_ "StrykerJS break set" stryker.config.json 's.replace("\"break\": null", "\"break\": 100")' 1 "thresholds.break must be null"
 case_ "StrykerJS incremental" stryker.config.json 's.replace("\"incremental\": false", "\"incremental\": true")' 1 "incremental must be off"
 case_ "StrykerJS without the json reporter" stryker.config.json 's.replace(",\n    \"json\"\n", "\n")' 1 "reporters must include json"
-case_ "TypeScript 7 without the tsconfigFile line" stryker.config.json 's.replace(",\n  \"tsconfigFile\": \"stryker-no-tsconfig.json\"", "")' 1 "TypeScript 7 or later"
+case_ "a TypeScript 7 pin with StrykerJS 10.1.1" package.json 's.replace("\"typescript\": \"6.0.3\"", "\"typescript\": \"7.0.2\"")' 1 "typescript 7.0.2: StrykerJS 10.1.1 crashed"
+case_ "a TypeScript range" package.json 's.replace("\"typescript\": \"6.0.3\"", "\"typescript\": \"^6.0.3\"")' 1 'typescript is "\^6.0.3"'
+case_ "TypeScript missing" package.json 's.replace("\"typescript\": \"6.0.3\",", "")' 1 "typescript is not a dependency"
+case_ "the old tsconfigFile workaround" stryker.config.json 's.replace("\"incremental\": false", "\"incremental\": false,\n  \"tsconfigFile\": \"stryker-no-tsconfig.json\"")' 1 "names no file: that was the TypeScript 7 workaround"
 case_ "ignoreStatic is a WARN" stryker.config.json 's.replace("\"incremental\": false", "\"incremental\": false, \"ignoreStatic\": true")' 0 "WARN stryker.config.json: ignoreStatic hides mutants"
 case_ "mutate not negating test support" stryker.config.json 's.replace("\"!src/test/**\",", "")' 1 "mutate must cover src"
 
