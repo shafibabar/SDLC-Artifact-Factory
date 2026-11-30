@@ -35,6 +35,7 @@ traces-to: [implement/test-strategy.md, [commit or run id]]
 ## Not Measured
 
 - Files under an approved exception: [each file, or "none"]. They are not part of any pass.
+- Test support (approved class, not measured): [copy the gate's `Test support` list exactly, or "none"]. Test code only; nothing that ships.
 - Alternatives inside one line (`a and b`, `x if c else y`, comprehension filters).
 - A loop or comprehension that runs zero times is not required separately.
 - A function whose body is only a docstring counts as run even if never called.

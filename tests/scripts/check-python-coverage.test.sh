@@ -5,8 +5,10 @@
 # is skipped with a message when they are absent (point PYTHON_WITH_PYTEST at an
 # interpreter that has pytest, pytest-asyncio and pytest-cov to run it).
 set -uo pipefail
+unset RUNNER_ENVIRONMENT RUNNER_NAME
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-S="$SCRIPT_DIR/../../skills/python-unit-test/scripts/check-python-coverage.sh"
+source "$SCRIPT_DIR/../lib/harness.sh"
+S="$REPO_ROOT/skills/python-unit-test/scripts/check-python-coverage.sh"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 export PYTHONDONTWRITEBYTECODE=1
@@ -61,6 +63,26 @@ run() { expect "$1" "$2" "$3" --python "$TMP/stub" "${@:4}" "$M"; }
 export STUB_REPORT; STUB_REPORT="$(report full 4 0 2 0)"
 run "complete run passes" 0 "PASS: every measured line and branch ran"
 run "counts are printed" 0 "Branch coverage: 2/2"
+# Test support (D048 B): every non-test .py under tests/ is listed, never measured, verdict unchanged.
+run "empty tests folder lists no test support" 0 "^Test support \(approved class, not measured\): none$"
+mkdir -p "$M/tests/unit/factories" "$M/tests/data" "$M/tests/__pycache__"
+for f in conftest.py fakes.py unit/__init__.py unit/factories/orders.py unit/test_a.py unit/a_test.py \
+         data/rows.json __pycache__/fakes.py; do : > "$M/tests/$f"; done
+OUT="$(bash "$S" --python "$TMP/stub" "$M" 2>&1)"; RC=$?
+WANT='Test support (approved class, not measured): 4 file(s) under tests/; test modules are not listed
+  tests/conftest.py
+  tests/fakes.py
+  tests/unit/__init__.py
+  tests/unit/factories/orders.py'
+if [ "$RC" -eq 0 ] && [ "$(grep -A4 '^Test support' <<<"$OUT")" = "$WANT" ] \
+   && ! grep -qE 'test_a\.py|a_test\.py|rows\.json|__pycache__' <<<"$OUT"; then
+  echo "PASS: test support listed (nested, sorted), test modules, data and caches not listed"
+else echo "FAIL: test support listing"; echo "$OUT"; FAILED=1; fi
+STUB_REPORT="$(report gap 4 1 2 0)"; run "a gap still fails with test support listed" 1 "tests/unit/factories/orders.py"
+STUB_REPORT="$(report full 4 0 2 0)"
+if grep -qE -- '--cov=.*tests' "$STUB_LOG"; then echo "FAIL: test support passed to --cov"; FAILED=1
+else echo "PASS: test support is not measured (no --cov on tests/)"; fi
+rm -rf "$M/tests"; mkdir "$M/tests"
 PYTEST_ADDOPTS="-k x" run "PYTEST_ADDOPTS is cleared" 0 "PASS"
 if [ "$(cat "$STUB_LOG.env")" = 0 ] && grep -qx 'addopts=' "$STUB_LOG" && grep -qx -- '--cov-branch' "$STUB_LOG" \
    && grep -q '^branch = True' "$STUB_LOG.rc"; then
@@ -124,6 +146,9 @@ else
   expect "real: uncovered branch fails despite omit and addopts" 1 "Branch coverage: 1/2" --python "$REAL" "$R"
   printf '\n\ndef test_zero() -> None:\n    assert a(0) == 0\n' >> "$R/tests/test_a.py"
   expect "real: full run passes" 0 "Branch coverage: 2/2" --python "$REAL" "$R"
+  printf 'import pytest\n\n\n@pytest.fixture\ndef one() -> int:\n    return 1\n' > "$R/tests/conftest.py"
+  expect "real: conftest is listed as test support" 0 "^  tests/conftest.py$" --python "$REAL" "$R"
+  rm "$R/tests/conftest.py"
   printf '\n\ndef hidden() -> int:  # pragma: no cover\n    return 1\n' >> "$R/src/p/a.py"
   expect "real: pragma blocks" 2 "unapproved exclusion" --python "$REAL" "$R"
   printf 'from typing import TYPE_CHECKING, Protocol\n\nif TYPE_CHECKING:\n    import os\nelse:\n    os = None\n\n\nclass P(Protocol):\n    def f(\n        self,\n    ) -> int: ...\n\n    def g(self) -> int:\n        """Doc."""\n        ...\n' > "$R/src/p/c.py"

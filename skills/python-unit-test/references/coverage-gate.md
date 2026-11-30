@@ -36,7 +36,7 @@ It runs the whole `tests/` folder and reads the JSON report it has just written,
 
 Any non-zero exit blocks the build. Skipped and expected-to-fail tests are counted and printed but do not change the exit code: read the line.
 
-It prints each file's approved-class lines on every run. It ignores the product's coverage settings (`omit`, `exclude_also`, `partial_branches`, `fail_under`) and clears `addopts` and `PYTEST_ADDOPTS`, so beyond generated code and the two classes the exclusion file is the only way to leave anything out.
+It prints each file's approved-class lines on every run, and a `Test support (approved class, not measured)` section: every `.py` file under `tests/`, in any subfolder, that is not a test module (`test_*.py`, `*_test.py`), so `conftest.py`, `__init__.py`, fakes, fixtures, factories and harnesses. Test modules are the tests themselves and are not listed; data files are not code; `__pycache__` is skipped. The list never changes the verdict. Test support is a class approved once by the product owner: it is never measured and needs no entry, and it holds test code only, never code that ships. It ignores the product's coverage settings (`omit`, `exclude_also`, `partial_branches`, `fail_under`) and clears `addopts` and `PYTEST_ADDOPTS`, so beyond generated code and the two classes the exclusion file is the only way to leave anything out.
 
 ## The old check is removed
 

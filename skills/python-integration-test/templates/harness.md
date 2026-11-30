@@ -38,7 +38,7 @@ Alembic: `alembic.ini` and `migrations/env.py` come from `python-migration`, who
 | Folder holding `alembic.ini`, if the harness moves | `ROOT` |
 | Name of Alembic's version table, if configured | `migrate` |
 
-The folder is test support outside the measured source, so the coverage gate needs no exclusion for it. List these files in the coverage report as test support. Nothing under `src/` may import `tests`.
+The folder is test support outside the measured source, so the coverage gate needs no exclusion for it. The gate lists these files as test support on every run; the report copies that list. Nothing under `src/` may import `tests`.
 
 ### `tests/integration/harness.py`
 

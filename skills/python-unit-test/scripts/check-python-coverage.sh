@@ -21,6 +21,13 @@
 # file ("# pragma: no cover", "# pragma: no branch", anything outside the two
 # classes); the fingerprint changes when those lines change.
 #
+# Test support is listed on every run, never measured and never part of the
+# verdict (a class approved once by the product owner): every .py file under
+# tests/, in any subfolder, that is not a test module (test_*.py or *_test.py),
+# e.g. conftest.py, __init__.py, fakes, fixtures, factories, harnesses. Test
+# modules are the tests themselves and are not listed; other files (data
+# fixtures) are not code and are not listed. __pycache__ is skipped.
+#
 # Any non-zero exit blocks the build.
 # Exit 0 = every line and branch ran; 1 = a gap; 2 = no result (usage, failed
 # or deselected tests, no tests, no report, unmeasured file, unapproved
@@ -232,6 +239,16 @@ for path in paths:
 
 for item in left_out:
     print(f"excluded {item}")
+support = []
+for base, dirs, names in os.walk(tests):
+    dirs[:] = [d for d in dirs if d != "__pycache__"]
+    support += [os.path.relpath(os.path.join(base, name), root) for name in names
+                if name.endswith(".py") and not (name.startswith("test_") or name.endswith("_test.py"))]
+support.sort()
+print("Test support (approved class, not measured): "
+      + (f"{len(support)} file(s) under tests/; test modules are not listed" if support else "none"))
+for item in support:
+    print(f"  {item}")
 print(f"tests: {ran} ran, {skipped} skipped or expected to fail (they prove nothing)"
       + (f"; suites not run: {', '.join(skips)}" if skips else ""))
 for item in gaps:

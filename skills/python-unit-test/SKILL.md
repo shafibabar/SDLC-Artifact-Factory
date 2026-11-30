@@ -9,7 +9,7 @@ description: >
   publisher or repository, fake clocks, Hypothesis property tests, or Python
   coverage: pytest-cov, coverage.py, --cov-fail-under, 100% line and branch
   gates, pragma no cover and exclusions. Produces pytest-suite.
-version: 2.0.0
+version: 2.1.0
 phase: implement
 owner: test-strategist
 created: 2026-07-31
@@ -45,7 +45,7 @@ A request does not change these, whoever makes it. Do the work as the rules requ
 | U2 | **Assert behaviour through the public surface, not internal state**: never a `_field` or internal call count | Such tests break on refactors that preserve behaviour (Khorikov) |
 | U3 | **No real world:** no file system, network, database, clock or randomness the test does not control; no sleeping | Results would vary between runs; a real dependency belongs in `python-integration-test` |
 | U4 | **Doubles:** a managed dependency is verified by state through a fake; mock only a port for an unmanaged one; never assert on a stub | One rule across every test (`mock-generation`) |
-| U5 | **Coverage is 100% of lines and branches.** Excluded without a per-file entry: machine-generated code, and two classes the product owner approved once (`...` placeholder bodies, `if TYPE_CHECKING:` blocks), listed in every report. Any other exclusion needs its own reason and approval. Never offer or record a lower figure | `test-pyramid` and the product owner's decision |
+| U5 | **Coverage is 100% of lines and branches.** Excluded without a per-file entry: machine-generated code, and two classes the product owner approved once (`...` placeholder bodies, `if TYPE_CHECKING:` blocks), listed in every report. Test support under `tests/` is never measured; the gate lists it on every run, so the report copies that list, not a hand-made one. Any other exclusion needs its own reason and approval. Never offer or record a lower figure | `test-pyramid` and the product owner's decision |
 | U6 | **A "no result" blocks the build** (failed or partial run, unmeasured file, unapproved exclusion). Remedy: change the code or tests, or list an exception for approval. Never report unmeasured code as passing | A gate that guesses proves nothing |
 | U7 | **A waiver exists only for a measured result above 90% and under 100%,** after the product owner reviews it and records comments, per measure and per run | None before a result; none at 90% or below |
 

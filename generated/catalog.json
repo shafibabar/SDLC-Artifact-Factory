@@ -8750,7 +8750,7 @@
           "redpanda",
           "testcontainers"
         ],
-        "version": "2.0.0"
+        "version": "2.1.0"
       },
       {
         "created": "2026-07-31",
@@ -9401,7 +9401,7 @@
           "tdd",
           "unit-test"
         ],
-        "version": "2.0.0"
+        "version": "2.1.0"
       },
       {
         "created": "2026-06-25",

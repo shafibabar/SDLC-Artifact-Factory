@@ -29,7 +29,7 @@ Copy and tick before hand-off.
 - [ ] `validate-python-integration-tests.sh` has no FAIL; each WARN judged
 - [ ] The full `pytest` run passes with Docker
 - [ ] Line and branch gate run on the full suite; counts and exit code recorded
-- [ ] Report lists the test support under `tests/`; nothing that ships is there or imports it
+- [ ] Report copies the gate's test-support list (every non-test `.py` under `tests/`); nothing that ships is there or imports it
 - [ ] Any gap is tested or a pending exclusion; none called passing
 - [ ] No container left running
 - [ ] Anything not run is called unverified
