@@ -268,7 +268,8 @@ the substance — read that skill before acting on the directive.
 - Component tests assert **behaviour, not implementation**, and are hermetic: **MSW** intercepts the
   network so no test reaches a real service. (`react-component-testing`)
 - **Playwright** covers the journey-level acceptance criteria that only a real browser can prove —
-  cross-fragment navigation and remote-load failure included. (`react-e2e-testing`)
+  cross-fragment navigation, remote-load failure and the WCAG 2.2 AA scan included — in the throwaway
+  kind cluster, nightly and before each release, never on pull requests. (`react-e2e-testing`)
 - The image is **multi-stage** — build stage discarded, minimal static-serving final stage — and runs
   **non-root** (`nginx-unprivileged`, uid 101, so no `USER` directive is needed) with a
   write-minimal filesystem. (`react-dockerfile`)
@@ -391,7 +392,9 @@ A frontend implementation is complete when all of the following hold:
 
 - [ ] `npm run ci` is green for the shell and every touched remote: typecheck under the strict config,
       lint including no-`any` (`typescript-types`) and the `eslint-plugin-boundaries` gate at zero
-      violations (`react-project-structure`), unit and e2e, bundle budget, API-client freshness.
+      violations (`react-project-structure`), unit and component tests, bundle budget, API-client freshness.
+      Browser e2e is not part of `npm run ci`: it runs nightly and before each release in the throwaway
+      kind cluster, and its verdict is green. (`react-e2e-testing`)
 - [ ] Every component file that is not exempt has a matching test file (the `tdd-gate` existence check).
 - [ ] Every fragment boundary matches a Bounded Context and passes the independent-deployability
       litmus test. (`microfrontend-architecture`)

@@ -9697,40 +9697,69 @@
         "has_assets": false,
         "has_contract_test": true,
         "has_evals": false,
-        "has_examples": false,
+        "has_examples": true,
         "has_references": true,
-        "has_resources": false,
-        "has_scripts": false,
+        "has_resources": true,
+        "has_scripts": true,
         "has_steps": false,
-        "has_templates": false,
+        "has_templates": true,
         "name": "react-e2e-testing",
         "owner": "frontend-engineer",
-        "phase": "implement",
+        "phase": "quality",
         "produces": [
           "react-e2e-test-suite"
         ],
         "related": [
+          "acceptance-criteria",
+          "bdd-feature-file",
+          "cd-pipeline",
+          "ci-pipeline",
+          "environment-config",
           "go-e2e-test",
           "microfrontend-architecture",
+          "python-e2e-test",
           "react-accessibility",
+          "react-api-client",
           "react-component-testing",
-          "react-routing"
+          "react-dockerfile",
+          "react-routing",
+          "sdlc-config-management",
+          "secrets-management",
+          "test-fixture-design",
+          "test-pyramid",
+          "uat-plan",
+          "user-journey-mapping"
         ],
-        "sources": [],
+        "sources": [
+          "research/devops-and-delivery/continuous-delivery-humble-farley.md",
+          "research/testing/agile-testing-crispin-gregory.md",
+          "research/testing/github-actions-e2e-official-docs.md",
+          "research/testing/jest-axe-axe-core-official-docs.md",
+          "research/testing/kind-official-docs.md",
+          "research/testing/playwright-official-docs.md",
+          "research/testing/react-component-testing-official-docs.md",
+          "research/testing/react-e2e-testing-official-docs.md",
+          "research/testing/unit-testing-khorikov.md",
+          "research/testing/wcag-22-official-docs.md"
+        ],
         "status": "stable",
         "tags": [
-          "cross-remote",
+          "axe",
           "e2e",
-          "flakiness",
           "frontend",
-          "implement",
+          "kind",
           "microfrontend",
+          "module-federation",
           "playwright",
+          "quality",
+          "quarantine",
           "react",
+          "smoke",
           "testing",
-          "user-journey"
+          "visual-regression",
+          "wcag-2-2"
         ],
-        "version": "2.0.0"
+        "version": "3.0.0"
       },
       {
         "created": "2026-06-25",
@@ -11566,8 +11595,8 @@
     "edges_agent_produces": 73,
     "edges_agent_skills": 189,
     "edges_skill_produces": 195,
-    "edges_skill_related": 1391,
-    "edges_skill_sources": 480,
+    "edges_skill_related": 1405,
+    "edges_skill_sources": 490,
     "hooks": 11,
     "orphan_skills": 0,
     "skills": 190,
@@ -11579,20 +11608,20 @@
     "agents_with_produces": 5,
     "agents_with_status": 5,
     "commands_with_test": 15,
-    "research_files_cited": 136,
+    "research_files_cited": 138,
     "skills_with_assets": 6,
     "skills_with_contract_test": 114,
     "skills_with_domain": 190,
     "skills_with_evals": 75,
-    "skills_with_examples": 75,
+    "skills_with_examples": 76,
     "skills_with_produces": 190,
     "skills_with_references": 186,
-    "skills_with_resources": 74,
-    "skills_with_scripts": 68,
-    "skills_with_sources": 76,
+    "skills_with_resources": 75,
+    "skills_with_scripts": 69,
+    "skills_with_sources": 77,
     "skills_with_status": 190,
     "skills_with_steps": 0,
-    "skills_with_templates": 73
+    "skills_with_templates": 74
   },
   "edges": {
     "agent_produces": [
@@ -17747,6 +17776,26 @@
         "skill": "react-dockerfile"
       },
       {
+        "related": "acceptance-criteria",
+        "skill": "react-e2e-testing"
+      },
+      {
+        "related": "bdd-feature-file",
+        "skill": "react-e2e-testing"
+      },
+      {
+        "related": "cd-pipeline",
+        "skill": "react-e2e-testing"
+      },
+      {
+        "related": "ci-pipeline",
+        "skill": "react-e2e-testing"
+      },
+      {
+        "related": "environment-config",
+        "skill": "react-e2e-testing"
+      },
+      {
         "related": "go-e2e-test",
         "skill": "react-e2e-testing"
       },
@@ -17755,7 +17804,15 @@
         "skill": "react-e2e-testing"
       },
       {
+        "related": "python-e2e-test",
+        "skill": "react-e2e-testing"
+      },
+      {
         "related": "react-accessibility",
+        "skill": "react-e2e-testing"
+      },
+      {
+        "related": "react-api-client",
         "skill": "react-e2e-testing"
       },
       {
@@ -17763,7 +17820,35 @@
         "skill": "react-e2e-testing"
       },
       {
+        "related": "react-dockerfile",
+        "skill": "react-e2e-testing"
+      },
+      {
         "related": "react-routing",
+        "skill": "react-e2e-testing"
+      },
+      {
+        "related": "sdlc-config-management",
+        "skill": "react-e2e-testing"
+      },
+      {
+        "related": "secrets-management",
+        "skill": "react-e2e-testing"
+      },
+      {
+        "related": "test-fixture-design",
+        "skill": "react-e2e-testing"
+      },
+      {
+        "related": "test-pyramid",
+        "skill": "react-e2e-testing"
+      },
+      {
+        "related": "uat-plan",
+        "skill": "react-e2e-testing"
+      },
+      {
+        "related": "user-journey-mapping",
         "skill": "react-e2e-testing"
       },
       {
@@ -20495,6 +20580,46 @@
       {
         "skill": "react-component-testing",
         "source": "research/testing/vitest-official-docs.md"
+      },
+      {
+        "skill": "react-e2e-testing",
+        "source": "research/devops-and-delivery/continuous-delivery-humble-farley.md"
+      },
+      {
+        "skill": "react-e2e-testing",
+        "source": "research/testing/agile-testing-crispin-gregory.md"
+      },
+      {
+        "skill": "react-e2e-testing",
+        "source": "research/testing/github-actions-e2e-official-docs.md"
+      },
+      {
+        "skill": "react-e2e-testing",
+        "source": "research/testing/jest-axe-axe-core-official-docs.md"
+      },
+      {
+        "skill": "react-e2e-testing",
+        "source": "research/testing/kind-official-docs.md"
+      },
+      {
+        "skill": "react-e2e-testing",
+        "source": "research/testing/playwright-official-docs.md"
+      },
+      {
+        "skill": "react-e2e-testing",
+        "source": "research/testing/react-component-testing-official-docs.md"
+      },
+      {
+        "skill": "react-e2e-testing",
+        "source": "research/testing/react-e2e-testing-official-docs.md"
+      },
+      {
+        "skill": "react-e2e-testing",
+        "source": "research/testing/unit-testing-khorikov.md"
+      },
+      {
+        "skill": "react-e2e-testing",
+        "source": "research/testing/wcag-22-official-docs.md"
       },
       {
         "skill": "read-model-design",

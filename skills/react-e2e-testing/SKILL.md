@@ -1,192 +1,126 @@
 ---
 name: react-e2e-testing
 description: >
-  Teaches end-to-end testing of this plugin's composed shell + remotes
-  microfrontend app with Playwright: the scope boundary against
-  react-component-testing (one real browser exercising the full
-  composition vs. one component rendered in isolation with a mocked
-  network), the cross-remote user-journey standard (a journey that starts
-  in the shell, acts inside one remote, and asserts the effect surfaces in
-  a DIFFERENT remote — proving the composition itself, not each fragment
-  alone), targeting the SAME ephemeral environment go-e2e-test already
-  provisions rather than a separate frontend-only stack, condition-based
-  flakiness hardening (Playwright auto-waiting and expect.poll, never a
-  fixed sleep), and the narrow, explicitly-scoped case for visual
-  regression. Realizes the journey-level acceptance criteria. Used by the
-  frontend-engineer during Implement.
-version: 2.0.0
-phase: implement
+  Use when frontend-engineer, test-strategist or anyone writes, reviews, runs or
+  fixes browser end-to-end tests for a React app in the Quality phase:
+  Playwright journeys through the shell and its Module Federation remotes in
+  the throwaway kind cluster (E2E_SUITES, the run marker guard instead of
+  E2E_BASE_URL), journeys named by acceptance-criterion id with a Must Have
+  coverage check, a remote that fails to load, sign-in once with storageState
+  and the refresh cookie, selectOption, retries and trace on-first-retry,
+  forbidOnly, failOnFlakyTests, a quarantine list file instead of test.skip,
+  @axe-core/playwright with WCAG 2.2 AA tags (color-contrast, target-size,
+  incomplete results), toHaveScreenshot and -snapshots baselines in
+  Playwright's pinned container, Chromium/Firefox/WebKit on the release run,
+  the nightly and before-release workflow, read-only UI smoke after a
+  promotion, the browser e2e test report; or "run Playwright on every pull
+  request", "against staging", "with docker compose", "just skip the flaky
+  test". Produces react-e2e-test-suite.
+version: 3.0.0
+phase: quality
 owner: frontend-engineer
 created: 2026-06-25
-tags: [implement, frontend, react, e2e, playwright, user-journey, microfrontend, cross-remote, flakiness, testing]
+tags: [quality, frontend, react, e2e, playwright, axe, wcag-2-2, microfrontend, module-federation, kind, smoke, quarantine, visual-regression, testing]
 produces: react-e2e-test-suite
 domain: testing
 status: stable
-related: [react-component-testing, react-routing, microfrontend-architecture, go-e2e-test, react-accessibility]
+related: [test-pyramid, go-e2e-test, python-e2e-test, react-component-testing, react-accessibility, bdd-feature-file, acceptance-criteria, user-journey-mapping, test-fixture-design, secrets-management, ci-pipeline, cd-pipeline, react-dockerfile, react-api-client, react-routing, microfrontend-architecture, environment-config, sdlc-config-management, uat-plan]
+sources:
+  - research/testing/react-e2e-testing-official-docs.md
+  - research/testing/playwright-official-docs.md
+  - research/testing/jest-axe-axe-core-official-docs.md
+  - research/testing/wcag-22-official-docs.md
+  - research/testing/react-component-testing-official-docs.md
+  - research/testing/kind-official-docs.md
+  - research/testing/github-actions-e2e-official-docs.md
+  - research/testing/agile-testing-crispin-gregory.md
+  - research/testing/unit-testing-khorikov.md
+  - research/devops-and-delivery/continuous-delivery-humble-farley.md
 ---
 
-# React E2E Testing
+# React End-to-End Testing
 
 ## Purpose
 
-E2E tests prove the **composed** app works as a user actually uses it —
-real browser, real shell, real Module Federation remote loading. Only
-this layer can prove a cross-fragment journey works: classifying a data
-asset in one independently-deployed remote surfaces in a different
-remote, through the real backend — invisible to single-fragment component
-tests, which each render only one component tree in isolation
-(`react-component-testing`'s scope, restated in Standard 1).
+This skill owns how a React app (a shell and its remotes) is tested in a real browser: a few Playwright journeys through the composed app, the accessibility scan component tests cannot do, the named-page screenshot comparison, and the read-only UI smoke after a promotion. `frontend-engineer` writes and runs them; `test-strategist` owns the journey strategy. The environment is `go-e2e-test`'s throwaway kind cluster, and this skill carries its own identical copy of that one script; retries, quarantine and suite selection are `test-pyramid`'s policy. Tool facts come from the official sources in `sources:` and a lab run on 2026-11-30 (Node 22.23.5, Playwright 1.65.1, @axe-core/playwright 4.14.1, Module Federation runtime 2.9.4, kind v0.33.0, Helm v4.3.2); the shape of the top layer comes from Crispin and Gregory and Khorikov.
 
-E2E sits at the **top** of the test pyramid (`test-pyramid`): few,
-high-value, full-composition — never a second, slower copy of the
-component suite. Full worked examples: `references/cross-remote-journey-
-standard.md` and `references/flakiness-and-visual-regression-standard.md`.
+## Fixed rules
 
----
+A request does not change these, whoever makes it. Do the work as the rules require, say where it differs from what was asked and why, and never offer to switch a rule off.
 
-## Standard 1 — Scope Boundary: E2E vs. Component Testing
-
-`react-component-testing` renders "one component in isolation" via RTL +
-jsdom, mocking only "the network... never a component's own hooks or
-modules." E2E is everything that boundary cannot reach:
-
-| | Component test | E2E test |
+| # | Rule | Reason |
 |---|---|---|
-| Renders | One component, isolated, jsdom | Composed shell + remotes app, real browser |
-| Routing | Not exercised | Real Module Federation loading + navigation |
-| Network | MSW-mocked, always | Mocked-edge or real backend (Standard 2) |
-| Proves | This component given props/mock | This journey across real fragment boundaries |
-| Cannot prove | Anything crossing a fragment boundary | — |
+| R1 | **Few journeys, each starting with its acceptance-criterion id (`AC-US-n.m`)**, entering through the shell; every Must Have criterion assigned to the browser has a passing test or the run fails | The slowest layer proves only what needs the composed app; `bdd-feature-file` assigns the coverage check here |
+| R2 | **Only in the throwaway kind cluster its run creates, at every product size, lean included.** Never Docker Compose, never a shared, staging, production or tenant environment | Journeys write and delete (decision of 2026-11-28) |
+| R3 | **The target comes from the run marker**, read through the run's kubeconfig, never from `E2E_BASE_URL` or any address variable; the runner and the configuration both refuse anything else | One wrong variable would aim writes at a real environment |
+| R4 | **Nightly and before each release, never on a pull request.** The release run finishes before publication: the publishing job `needs` it | Component tests guard pull requests; `release: published` fires after the release |
+| R5 | **Chromium on every run; Chromium, Firefox and WebKit on the release run** | Product owner, 2026-11-30 |
+| R6 | **`retries: 1` with `trace: "on-first-retry"`, `forbidOnly`, `failOnFlakyTests`**; a pass on the retry is flaky and fails; quarantine only in `e2e/quarantine.txt` with an issue and a deadline, red after it; never `test.skip` or `fixme` | `test-pyramid`; Playwright exits 0 for a flaky test without the option (lab) |
+| R7 | **axe at every journey checkpoint with `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa`**, colour contrast and target size included; any violation blocks; exclusions are per element, listed and approved; `incomplete` is reviewed by hand | WCAG 2.2 AA; jsdom cannot measure these (`react-component-testing`) |
+| R8 | **Screenshot comparison off by default**; only on pages the product names, with fixed data, in Playwright's container pinned to the package version; approved images committed in `-snapshots/`; every update reviewed | Rendering differs by machine; an unreviewed update proves nothing |
+| R9 | **One real sign-in per run, saving the refresh cookie** with `storageState` (git-ignored); each record carries the run tag and is removed by the test that made it | `storageState` cannot hold an in-memory token; parallel browsers share one API |
+| R10 | **Read-only UI smoke after each promotion**: `https` only, smoke selection only, every non-GET request refused before it is sent | It runs against real data |
+| R11 | **A failed test prints a trace id the API received**; evidence is uploaded; the verdict is `check-react-e2e-run.sh`, never Playwright's exit status | A red run nobody can diagnose gets re-run, not fixed |
+| R12 | **A test report the product owner approves**, under `artifacts/<product>/quality/test-reports/` | D048.5 |
 
-A handful of cross-remote journeys plus the P1 single-fragment journeys
-(`user-journey-mapping`) give most of the confidence; pushing
-component-level permutations (`react-component-testing`'s "Cover Every
-State and Interaction") into e2e inverts the pyramid for no new coverage.
+## What every answer states
 
----
+**Stay within the length the user sets; when asked to keep it short, stay under 300 words: one short paragraph per point raised, the fewest lines of code, nothing the question did not ask about.** State each rule that bears on the question in words; when a rule has two halves, say both.
 
-## Standard 2 — Tool, Environment, and Network Strategy
+1. **Environment:** "the browser suite runs only in the throwaway kind cluster its own run creates and deletes, at every product size, lean included; never staging, a shared environment or Docker Compose; the target comes from the run marker, never from `E2E_BASE_URL`."
+2. **When:** "nightly and before each release, never on pull requests; the release run blocks publication because the publishing job `needs` it."
+3. **Browsers:** "Chromium on every run; Chromium, Firefox and WebKit on the release run."
+4. **Flaky:** "one retry, with a trace of the retry; a test that passes only on the retry is flaky and fails the run, unless it is in the quarantine list file with an issue and a deadline; after the deadline the run is red; never `test.skip`."
+5. **Accessibility:** "axe runs the WCAG 2.2 AA tags at every journey checkpoint, colour contrast and target size included; any violation blocks; exclusions are listed and approved; `incomplete` contrast is checked by hand."
+6. **Screenshots:** "only on pages the product names, with fixed data, in Playwright's pinned container; the approved images are committed and every update is reviewed."
+7. **Sign-in:** "one real sign-in per run, saving the refresh cookie; `storageState` cannot hold a token kept in memory."
+8. **Smoke:** "a read-only UI smoke runs after each promotion and refuses every request that could change data."
+9. **Report:** "the test report is an artifact the product owner approves."
+10. **One line on what was run**; anything not run (GitHub Actions, Linux, a deployed smoke) is unverified.
 
-**Tool: Playwright, retained.** Prior content already committed fully to
-Playwright (config, `AxeBuilder`, role-based locators) with no Cypress
-anywhere in this codebase — kept rather than reopened. Built-in
-multi-page/multi-context support and auto-waiting suit a shell+remotes
-journey that may cross separately-served origins during local/dev remote
-loading. Tests live in `tests/e2e/`.
+## Procedure
 
-**Environment: the same stack `go-e2e-test` provisions.** Its strategy
-spins up "API + Postgres + Redpanda **(+ UI)**" as one ephemeral stack
-(Testcontainers/docker-compose) for CI/local, plus a small seeded-staging
-smoke suite in CD. A frontend e2e test's real-backend tier targets **that
-same environment** — never a separate frontend-only mock stack — since
-Standard 3's cross-remote journey proves the real backend connects two
-remotes.
+1. Read the test strategy (journeys, smoke subset), the feature files and Must Have stories, the deployment plan and charts, `sdlc-config.json`, and any existing `e2e/`.
+2. Choose the journeys: `./references/journeys-and-waiting.md`. Push down whatever one component can prove alone.
+3. Set up from `./templates/project-setup.md`, `./templates/support-files.md` and `./templates/axe-helper.md`; copy `./scripts/run-e2e-environment.sh`, `./scripts/run-react-e2e-suite.sh` and `./scripts/check-react-e2e-run.sh` into `e2e/` unchanged.
+4. Fill `e2e/e2e.conf`, the values files and `e2e/web-config.txt` from `./templates/environment-config.md` (a product with Go or Python services adds lines to their `e2e.conf`). Read `./references/environment-and-addresses.md` and `./references/guards-and-smoke.md` first.
+5. Write the journeys, the smoke tests and any named screenshot page from `./templates/journey-specs.md`; accessibility: `./references/accessibility-scan.md`; screenshots: `./references/screenshots.md`.
+6. Add the workflow and the release job from `./templates/workflows.md`; read `./references/ci-and-release.md`.
+7. Run `./scripts/validate-react-e2e-setup.sh <app root>`; fix every FAIL, judge each WARN, run it again until clean.
+8. Run `./e2e/run-e2e-environment.sh --config e2e/e2e.conf` (`make e2e`). See each new journey fail once for the expected reason, then pass; confirm the cluster is gone.
+9. A flaky or quarantined test: `./references/retries-and-quarantine.md`.
+10. Fill `./templates/test-report.md` from `e2e-evidence/` into `artifacts/<product>/quality/test-reports/`; put it to the product owner.
+11. Tick `./resources/checklist.md`; after any change go back to step 7 and loop until the validator is clean and every verdict is PASS.
 
-**Network, split by mode:**
+Worked: `./examples/01-lean-puzzle-library.md` (the lab that ran: every verdict, the guards, the screenshot page, the Firefox crash), `./examples/02-standard-community-radio.md` (two remotes, an eventually consistent result, sharding), `./examples/03-enterprise-heritage-tours.md` (tenants, a quarantined test, the release gate, smoke on promotion).
 
-| Mode | How | Use for |
-|---|---|---|
-| **Mocked edge** | Playwright `route()`, contract-shaped fixtures | Fast, deterministic single-fragment journeys; runs standalone against a dev server |
-| **Real backend** | The ephemeral stack above | The cross-remote smoke suite — mocking here hides the integration under test |
+## Gotchas
 
-Fixtures use the OpenAPI-contract shapes (no drift). Full config and
-fixture code: `references/cross-remote-journey-standard.md`.
+- **`baseURL: process.env.E2E_BASE_URL ?? "http://localhost:5173"`.** *Reason:* one wrong value points the journeys at a real environment. *Instead:* `resolveRunTarget()`.
+- **`trace: "on-first-retry"` with no `retries`.** *Reason:* there is no retry, so nothing is recorded. *Instead:* `retries: 1`.
+- **"Playwright passed, so the run is green."** *Reason:* seen: exit 0 with a flaky test when `failOnFlakyTests` is off; a skip, a scan without `target-size` or an uncovered criterion pass too. *Instead:* `check-react-e2e-run.sh`.
+- **`new AxeBuilder({ page }).analyze()` or `withTags(["wcag22aa"])` alone.** *Reason:* the first never runs `target-size`; the second runs only it. *Instead:* the five tags; seen: `target-size` ran and caught two 8 px buttons.
+- **`expect(results.violations).toEqual([])` as the whole check.** *Reason:* unmeasured contrast is in `incomplete` (seen on a gradient). *Instead:* the helper's record and `NEEDS-REVIEW`.
+- **`getByLabel("Puzzle")` for a select.** *Reason:* seen: it matched a form labelled "Borrow a puzzle" too; a select inside its label is named after its options. *Instead:* `{ exact: true }` and `htmlFor`.
+- **`storageState` after signing in, then "the token is lost".** *Reason:* memory is not saved. *Instead:* save the refresh cookie; the page gets a token on load.
+- **`expect.poll(() => locator.isVisible())`.** *Reason:* web-first assertions already retry. *Instead:* `toBeVisible()`; `toPass` around a reload.
+- **Remote and API addresses in the values file.** *Reason:* ports change every run. *Instead:* `e2e/web-config.txt`.
+- **`npx playwright test -u` in CI.** *Reason:* it approves whatever renders. *Instead:* a reviewed update in the pinned container.
 
----
+## Output
 
-## Standard 3 — Cross-Remote User-Journey Standard
+| File | When to open it |
+|---|---|
+| `./references/environment-and-addresses.md` | The cluster, runtime configuration, remotes, CORS; a run failing before a test |
+| `./references/guards-and-smoke.md` | Anything deciding where requests go; smoke after promotion |
+| `./references/journeys-and-waiting.md` | Choosing or writing a journey; waits, forms, sign-in, data, trace ids, sharding |
+| `./references/retries-and-quarantine.md` | A flaky test; the verdict table |
+| `./references/accessibility-scan.md` | The scan, exclusions, `incomplete`, jsdom's hand-over list, the Firefox crash |
+| `./references/screenshots.md` | Naming a page, a screenshot failure, updating an image |
+| `./references/ci-and-release.md` | Triggers, browsers, the release gate, evidence |
+| `./templates/*.md` | Setup, support files, scan helper, specs, environment, workflows, report |
+| `./scripts/run-e2e-environment.sh`, `./scripts/run-react-e2e-suite.sh`, `./scripts/check-react-e2e-run.sh` | Copied to `e2e/`; the run, a selection, the verdict |
+| `./scripts/validate-react-e2e-setup.sh` | Before hand-off, after every edit |
+| `./resources/checklist.md` | Before answering or handing off |
 
-The highest-value thing an e2e journey proves: an action in one
-independently-deployed remote surfaces its effect in a **different**
-remote, via the real backend (a Domain Event + projection — never a
-cross-fragment client store, which `microfrontend-architecture` forbids).
-Shape of every such journey:
-
-1. Enter through the **shell** (`react-routing`'s Standard 1) — never a
-   remote's dev URL directly.
-2. Act inside the first remote using role/label locators.
-3. Navigate via a **shell-owned link** — the real remote-load path, not a
-   fresh `page.goto` that would skip it.
-4. Assert the second remote reflects the action — **polling**, since the
-   projection is eventually consistent, exactly as `go-e2e-test`'s own
-   `awaitGapReportReflects` polls on the backend.
-
-Full worked test (classify in data-assets, observe in
-compliance-dashboard): `references/cross-remote-journey-standard.md`.
-
----
-
-## Standard 4 — Authentication and Accessibility In-Flow
-
-Authenticate **once**, reuse `storageState` — a remote never keeps
-independent auth state (`react-routing`), so one shell sign-in covers a
-journey crossing any number of remotes; real-backend runs mint a
-test-only JWT, never a production credential (`secrets-management`). Run
-an axe scan (`@axe-core/playwright`) at journey checkpoints, including
-right after a cross-remote navigation — role/label locators throughout
-double as an accessibility check. Setup code:
-`references/cross-remote-journey-standard.md`.
-
----
-
-## Standard 5 — Flakiness Hardening
-
-Rely on Playwright's auto-waiting (`expect(locator).toBeVisible()`) and
-`expect.poll()` for non-DOM conditions — never `page.waitForTimeout()`,
-identical to `go-e2e-test`'s own rule ("wait for a condition, not a
-duration"): one flakiness standard governs both surfaces of its "Two
-Surfaces, One Journey" split. A flaky spec is quarantined with an issue
-and a deadline, never buried under retry-to-green — `go-e2e-test`'s
-quarantine policy applies unchanged. Full shapes:
-`references/flakiness-and-visual-regression-standard.md`.
-
----
-
-## Standard 6 — Visual Regression: Narrow, Deferred by Default
-
-Deferred for the general suite — expensive to maintain, prone to false
-positives from font-rendering drift across CI runners. In scope only for
-pages that are both high-consequence when visually broken (the
-compliance gap-report view, whose exported PDF an auditor receives) and
-visually stable. Uses Playwright's built-in `toHaveScreenshot()` — no
-paid visual-regression service, per CLAUDE.md § Budget and Frugality.
-Full reasoning: `references/flakiness-and-visual-regression-standard.md`.
-
----
-
-## Quality Criteria
-
-| Criterion | Pass | Fail |
-|---|---|---|
-| Pyramid-appropriate; scope respected | Few high-value journeys; permutations stay in component tests | E2E duplicating `react-component-testing`'s coverage |
-| Cross-remote journeys covered | P1 journeys crossing a fragment boundary tested end to end | Fragments tested only in isolation; composition unverified |
-| Journey shape correct | Shell entry; real remote-load navigation; poll for consistency | Direct remote URL; `page.goto` skipping shell nav; immediate assert |
-| Role/label locators; fast auth | `getByRole`/`getByLabel`; reused storage state; test-only tokens | testid/CSS selectors; UI login per test; production creds |
-| Environment reuse; a11y in-flow | Real-backend tier targets `go-e2e-test`'s stack; axe scans incl. post-cross-remote nav | Separate frontend-only mock backend; no in-flow a11y checks |
-| No arbitrary sleeps; flakiness governed | Auto-waiting/`expect.poll`; quarantine with issue+deadline | `waitForTimeout`; retry-to-green as policy |
-| Visual regression scoped | Only named critical, stable pages, pinned browser | Full-suite screenshot diffs across the matrix |
-
----
-
-## Anti-Patterns
-
-- **The inverted pyramid** — re-testing permutations `react-component-testing` already covers.
-- **Direct remote URL entry / a fresh `page.goto` standing in for cross-remote navigation** — bypasses shell auth context and the real remote-load path the journey exists to prove.
-- **Asserting immediately after a cross-remote action** — the second remote's data is an eventually-consistent projection; use `expect.poll`.
-- **`page.waitForTimeout(3000)` / CSS/XPath/testid archaeology** — a sleep is a guess and a brittle selector breaks on any restyle; await a visible outcome via role/label locators instead.
-- **UI login per test / retry-to-green** — reuse one `storageState`; quarantine a flaky spec, don't retry it to green.
-- **Full-suite visual regression across the whole browser matrix** — the exact false-positive source this standard avoids.
-
----
-
-## Output Format
-
-Produces Playwright specs and e2e infrastructure:
-
-```
-tests/e2e/*.spec.ts                (single-fragment + cross-remote journey tests)
-tests/e2e/global-setup.ts          (auth storage state)
-playwright.config.ts
-tests/e2e/fixtures/*.ts            (contract-aligned route fixtures)
-tests/e2e/*.png                    (visual-regression baselines, narrowly scoped — Standard 6)
-```
+In the product: `playwright.config.ts`, `e2e/` (support, setup, journeys, smoke, visual and its `-snapshots/`, the lists, `e2e.conf`, values, `web-config.txt`, the scripts), `.github/workflows/react-e2e.yml`, the release job's `needs`, and one report per evidenced run.
