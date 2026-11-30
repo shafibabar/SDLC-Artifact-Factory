@@ -28,9 +28,21 @@ Seen in the lab, on a page made for it: grey `#aaaaaa` text on white was a `colo
 
 `<rule id> | <element target as axe reports it, JSON> | <reason> | <approved by, YYYY-MM-DD>`, one element per line, for example a third-party widget the product cannot change. A whole rule is never switched off, and `color-contrast` and `target-size` are never excluded wholesale. The checker prints each excluded finding as `EXCLUDED` and fails a line with no reason or approval.
 
-## Known problem: Firefox crashed after a scan
+## Known problem: Firefox crashes on `getByLabel` after a scan
 
-In the lab, Firefox (Playwright 1.65.1's build, macOS arm64) crashed the page ("Page crashed") during or right after the axe scan on the page where the remote was loaded through the shell, in both attempts of two tests, on every release run tried (3 runs). The same scans passed in Chromium and WebKit; Firefox passed the remote-failure journey and, without a scan, the same steps. Isolating it did not converge: a reduced page or a single rule crashed in some attempts and not in others. The release run therefore failed on Firefox, which is the correct outcome until the cause is found; whether it reproduces on Linux was not run. Treat it as an open issue: a quarantine line per affected test with an issue and a deadline is allowed, dropping Firefox or the scan is not.
+**Cause found (2026-11-30): a Firefox bug, not the product's setup.** With Playwright 1.65.1's Firefox (159.0, build 1572), the page crashes ("Page crashed") when a Playwright `getByLabel` (or `ariaSnapshot`) runs after axe-core 4.14.1 has read `ariaLabelledByElements` on an element with `aria-labelledby`. Rules that do so include `aria-allowed-attr` and `target-size`; `color-contrast` and `html-has-lang` do not. Chromium 159 and WebKit 27.2 are not affected.
+
+Narrowed one change at a time, without the cluster (the app served locally): crashed with one worker, Firefox alone, direct URL or through the shell, after `networkidle`, after the list had loaded, after a reload before the scan, with `disableRules` for `target-size` or `color-contrast`, with `include("section")`, in legacy mode, and with raw `axe.run` (no `@axe-core/playwright`). Did not crash: no scan; a scan of `html-has-lang` only; `axe.teardown()` did not help. A static copy of the page crashed too, so Module Federation, CORS and React are not involved. Minimal case (3 of 3 crashes):
+
+```html
+<section aria-labelledby="h"><h1 id="h">C</h1><input aria-label="Borrower name"></section>
+```
+
+axe-core `aria-allowed-attr` run, then `page.getByLabel("Borrower name").count()`. Without the scan, after `page.reload()`, or with `getByRole("textbox", { name: "Borrower name" })`, `getByText` or a CSS locator: no crash.
+
+Official trackers: Playwright issue #44135 ("Firefox 'Page crashed' on getByLabel() after axe-core runs on a page with an aria-labelledby region"), closed as a duplicate of #43967; a reply there names Mozilla bug 2090055 and says the fix (Firefox build 1575, PR #43982) is on Playwright's main branch, not in 1.65.1. axe-core issue #5549 reports the same trigger (`ariaLabelledByElements` in Firefox 159), open.
+
+**Workaround that keeps the release run meaningful:** after a checkpoint, locate controls with `getByRole(role, { name })` instead of `getByLabel` (role first is the rule anyway), and never `ariaSnapshot`. Seen on the catalogue page with the full WCAG 2.2 AA scan before and after the steps: Firefox 0 crashes in 3 runs (`getByLabel`: 3 of 3); Chromium and WebKit 0 either way. Firefox stays in the release run and every checkpoint is still scanned. Not done without the product owner: changing the shipped journey templates, quarantining, or moving to a Playwright release with Firefox build 1575 or later once one is published.
 
 ## What jsdom cannot test, and where it is checked here
 

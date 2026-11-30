@@ -105,6 +105,7 @@ Worked: `./examples/01-lean-puzzle-library.md` (the lab that ran: every verdict,
 - **`storageState` after signing in, then "the token is lost".** *Reason:* memory is not saved. *Instead:* save the refresh cookie; the page gets a token on load.
 - **`expect.poll(() => locator.isVisible())`.** *Reason:* web-first assertions already retry. *Instead:* `toBeVisible()`; `toPass` around a reload.
 - **Remote and API addresses in the values file.** *Reason:* ports change every run. *Instead:* `e2e/web-config.txt`.
+- **`getByLabel` (or `ariaSnapshot`) after a scan in Firefox.** *Reason:* seen: Playwright 1.65.1's Firefox (159.0, build 1572) crashes the page when `getByLabel` runs after axe has read `ariaLabelledByElements` on an `aria-labelledby` element, in every run; Chromium and WebKit do not. A known Firefox bug (Playwright #44135, duplicate of #43967; Mozilla bug 2090055), fixed in Firefox build 1575, which no stable Playwright ships yet. *Instead:* after a checkpoint, find controls with `getByRole(role, { name })` (seen: 0 crashes in 3 runs), keep Firefox and the scan in the release run; the product owner decides on the templates and on moving to the Playwright release with the fix.
 - **`npx playwright test -u` in CI.** *Reason:* it approves whatever renders. *Instead:* a reviewed update in the pinned container.
 
 ## Output
