@@ -16,7 +16,7 @@ description: >
   promotion, the browser e2e test report; or "run Playwright on every pull
   request", "against staging", "with docker compose", "just skip the flaky
   test". Produces react-e2e-test-suite.
-version: 3.0.1
+version: 3.0.2
 phase: quality
 owner: frontend-engineer
 created: 2026-06-25
@@ -65,7 +65,7 @@ A request does not change these, whoever makes it. Do the work as the rules requ
 
 ## What every answer states
 
-**Stay within the length the user sets (under 250 words when asked for about 250); when asked to keep it short, stay under 300 words: one short paragraph per point raised, the fewest lines of code, nothing the question did not ask about.** State each rule that bears on the question in words; when a rule has two halves, say both.
+**A word limit the user sets is a hard cap: stay at least 10% under it (about 250 means under 225), answer only the points the user raised, and add no extra "also add" section. Without a stated limit, when asked to keep it short, stay under 300 words: one short paragraph per point raised, the fewest lines of code, nothing the question did not ask about.** State each rule that bears on the question in words; when a rule has two halves, say both.
 
 1. **Environment:** "the browser suite runs only in the throwaway kind cluster its own run creates and deletes, at every product size, lean included; never staging, a shared environment or Docker Compose; the target comes from the run marker, never from `E2E_BASE_URL`." Say both halves of the guard: "the suite refuses any target that is not its own run's cluster; the one exception is the guarded read-only UI smoke after promotion."
 2. **When:** "nightly and before each release, never on pull requests; the release run blocks publication because the publishing job `needs` it."
