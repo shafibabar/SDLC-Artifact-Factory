@@ -17,7 +17,7 @@
 #     autoUpdate on; json or json-summary reporter missing; test-support folders
 #     (src/test, __mocks__, __fixtures__) not excluded from coverage
 #   - axe called without the WCAG 2.0/2.1/2.2 A and AA tags, or without
-#     color-contrast, link-in-text-block and target-size switched off in the same
+#     color-contrast and target-size switched off in the same
 #     call (runOnly tags switch them back on, and jsdom gives wrong answers)
 #   - MSW: onUnhandledRequest anywhere (MSW 3 ignores it); a listen() whose
 #     onUnhandledFrame is missing, "warn" or "bypass", or a callback that does not
@@ -155,7 +155,7 @@ def approvals(path):
     return out
 mut_ok, cov_ok = approvals("mutation/exclusions.txt"), approvals("coverage-exclusions.txt")
 TAGS = ("wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa")
-BROWSER = ("color-contrast", "link-in-text-block", "target-size")
+BROWSER = ("color-contrast", "target-size")
 setup_seen = False
 for f in files:
     r, body = rel(f), text(f) or ""

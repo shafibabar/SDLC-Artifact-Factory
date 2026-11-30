@@ -169,7 +169,7 @@ export const WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"
  * back on, so they are switched off in the same call; the real-browser scan in
  * react-e2e-testing checks them.
  */
-export const BROWSER_ONLY_RULES = ["color-contrast", "color-contrast-enhanced", "link-in-text-block", "target-size"];
+export const BROWSER_ONLY_RULES = ["color-contrast", "target-size"];
 
 export function checkA11y(container: Element) {
   return axe(container, {

@@ -10,7 +10,7 @@ axe runs on the WCAG 2.0, 2.1 and 2.2 level A and AA rules for **every state** o
 
 ```ts
 export const WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
-export const BROWSER_ONLY_RULES = ["color-contrast", "color-contrast-enhanced", "link-in-text-block", "target-size"];
+export const BROWSER_ONLY_RULES = ["color-contrast", "target-size"];
 
 axe(container, {
   runOnly: { type: "tag", values: WCAG_TAGS },
@@ -29,7 +29,7 @@ What the lab saw on one page (8 px button, low-contrast text, an image without `
 | `runOnly` tags only | **incomplete** | inapplicable | **pass for an 8 px button** | violation |
 | The template's call | not run | not run | not run | violation |
 
-So with tags alone, contrast comes back "incomplete", which `toHaveNoViolations` ignores, and target size passes what a browser would fail. Both are wrong answers, so they are off here and on in the browser scan.
+So with tags alone, contrast comes back "incomplete", which `toHaveNoViolations` ignores, and target size passes what a browser would fail. Both are wrong answers, so exactly these two are off here and on in the browser scan, as the product owner decided. `link-in-text-block` came back "inapplicable" in jsdom and `color-contrast-enhanced` is AAA (outside the tags), so neither is switched off. (The lab's template call also switched those two off; the narrower list is a 2026-11-30 change and was not re-run.)
 
 ## Registering the matcher under Vitest
 
