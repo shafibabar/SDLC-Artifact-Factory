@@ -12,7 +12,7 @@ Self-contained input and output. Settings: `pyproject.toml` as in `../templates/
 |---|---|---|
 | `Booking` | Domain logic | Decision table (late x premium x waitlisted = 8 rules, none collapsed); each event refused after each finishing event; both sides of the check-in limit. Not tried: longer event sequences |
 | `cancel_booking` | Use case | One test per way it can end, with a fake and a mock |
-| `tests/fakes.py` | Test support | Outside the measured source; keep it honest with the shared behaviour suite of `mock-generation` (not shown) |
+| `tests/fakes.py` | Test support | Outside the measured source; the gate lists it as test support; keep it honest with the shared behaviour suite of `mock-generation` (not shown) |
 
 Refused: a repository mock and "`save` was called once". The repository is ours, so the test reads the stored booking and the stored event. The text message leaves the application, so its gateway gets a mock and an awaited-call assertion. `create_autospec` on the Protocol makes its `async` method awaitable and rejects a wrong argument list; a mock that no test asserts verifies nothing.
 
@@ -365,6 +365,12 @@ The ports have `...` bodies. coverage.py leaves them out; they belong to a class
 
 ```text
 excluded src/flexfit/service_layer/commands.py: approved class, "..." placeholder bodies: lines 10, 12, 16, 17, 19, 24, 28
+Test support (approved class, not measured): 5 file(s) under tests/; test modules are not listed
+  tests/__init__.py
+  tests/fakes.py
+  tests/unit/__init__.py
+  tests/unit/domain/__init__.py
+  tests/unit/service_layer/__init__.py
 tests: 18 ran, 0 skipped or expected to fail (they prove nothing)
 Line coverage: 76/76 statements
 Branch coverage: 12/12 branches
@@ -380,6 +386,12 @@ def audit_label(booking_id: str) -> str:  # pragma: no cover
 
 ```text
 excluded src/flexfit/service_layer/commands.py: approved class, "..." placeholder bodies: lines 10, 12, 16, 17, 19, 24, 28
+Test support (approved class, not measured): 5 file(s) under tests/; test modules are not listed
+  tests/__init__.py
+  tests/fakes.py
+  tests/unit/__init__.py
+  tests/unit/domain/__init__.py
+  tests/unit/service_layer/__init__.py
 tests: 18 ran, 0 skipped or expected to fail (they prove nothing)
 Line coverage: 76/76 statements
 Branch coverage: 12/12 branches

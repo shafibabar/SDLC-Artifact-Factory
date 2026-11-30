@@ -12,7 +12,7 @@ description: >
   Idempotency-Key replay, rate limit 429, Retry-After, Deprecation header,
   documented error responses, multi-call workflows. Produces
   python-integration-test.
-version: 2.0.0
+version: 2.1.0
 phase: implement
 owner: test-strategist
 created: 2026-07-31
@@ -67,7 +67,7 @@ Every product size follows all nine. **Lean** means fewer tests and only the con
 5. **Code shown:** names declared or their origin named; each test asserts what its name claims; what a helper does unseen (`db` never commits; `scoped` fails on a cleanup error). **Any async fixture shown works as written:** show `asyncio_mode = "auto"` beside it, or decorate it `@pytest_asyncio.fixture` (and mark its tests).
 6. **Event loops:** `asyncio_default_fixture_loop_scope` affects async fixtures only, never synchronous ones; `asyncio_default_test_loop_scope` affects tests. A loop mismatch has two valid remedies: run the tests on the session loop **too**, or share no async resource across loops (the harness's choice).
 7. **Slow tests:** `-m "not integration"` on the command line for the fast loop (deselected, proving nothing; exit 5 if none remain) **and** `make ci` still runs everything.
-8. **Coverage, whenever it comes up**, even in one line: **coverage flags (`--cov...`, `--cov-fail-under`) belong on the full gate command the `make` target runs, never in `addopts` or shared config, because subset runs then fail.** Only if coverage is the question: 100% lines and branches; the harness under `tests/` needs no exclusion, is listed in the report as test support, and shipped code never moves there or imports it.
+8. **Coverage, whenever it comes up**, even in one line: **coverage flags (`--cov...`, `--cov-fail-under`) belong on the full gate command the `make` target runs, never in `addopts` or shared config, because subset runs then fail.** Only if coverage is the question: 100% lines and branches; the harness under `tests/` needs no exclusion, the gate lists it as test support for the report, and shipped code never moves there or imports it.
 9. **Only where they arise:** what lean changes; **decisions for the product owner** (exclusions, waivers; an undecided tenancy model, inventing no `tenant_id`; a promised limit with no value; a production change for testability).
 10. **Code not executed** is called unverified, in one line.
 
