@@ -69,7 +69,7 @@ cover: ## test, plus the 100% statement and branch coverage gates (any non-zero 
 
 .PHONY: bench
 bench: ## Single-run benchmark with allocation reporting (dev-time; see references/coverage-and-benchmark-standard.md)
-	$(GO) test -run=^$$ -bench=. -benchmem $(PKG)
+	$(GO) test -tags perf -run=^$$ -bench=. -benchmem $(PKG)
 
 ## ---- Container (local convenience only — CI builds via docker/build-push-action, not this target) ----
 .PHONY: docker
@@ -84,9 +84,9 @@ ci: tidy generate vet lint arch vuln cover ## Everything CI runs — the one com
 
 `bench` and `docker` are deliberately **absent from `ci`**. `bench` is a single, unreplicated run —
 useful for a developer iterating on a hot path (`go-performance-optimization`'s domain), but not
-statistically valid evidence of a regression; the CI-gated, `benchstat`-compared version of this
-same measurement is `go-performance-test`'s dedicated job, run separately from `make ci` because
-a `-count=10` benchmark sweep is too slow for the PR-loop fast-feedback budget. `docker` is a
+statistically valid evidence of a regression; the side-by-side, `benchstat`-judged comparison of
+old and new code is `go-performance-test`'s own workflow, run separately from `make ci` because
+many rounds on two builds are too slow for the PR-loop fast-feedback budget. `docker` is a
 local convenience; the platform's CI image step (`ci-pipeline`) calls `docker/build-push-action`
 directly for registry-aware layer caching and digest output, not this target — the two build the
 same `Dockerfile` (`go-dockerfile`'s domain) through different front doors for different reasons

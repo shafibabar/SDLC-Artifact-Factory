@@ -7,7 +7,7 @@ description: >
   with a FakeUnitOfWork twin, asyncio.TaskGroup for parallel query fan-out
   (cancels siblings on failure, like errgroup), and contextvars for
   tenant/trace propagation. The Python analog of go-service-layer.
-version: 1.1.0
+version: 1.2.0
 phase: implement
 owner: backend-engineer
 created: 2026-07-31

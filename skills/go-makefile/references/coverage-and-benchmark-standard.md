@@ -56,7 +56,7 @@ because `gobco`'s own counters are unsynchronised; it measures only and never re
 
 ## The Benchmark Target: Dev-Time Signal, Not a CI Gate
 
-`make bench` runs `go test -run=^$ -bench=. -benchmem ./...` — a **single, unreplicated pass**.
+`make bench` runs `go test -tags perf -run=^$ -bench=. -benchmem ./...` — a **single, unreplicated pass**.
 It never runs under `-race`: the race detector's instrumentation overhead (commonly cited in the
 2-20x range) makes any timing or allocation number it produces meaningless as a performance
 measurement, and race-safety is already verified separately by `test`/`cover`, both of which do
@@ -67,14 +67,16 @@ developer is actively optimizing a hot path — "did the allocation count I just
 This is `go-performance-optimization`'s use of the *same underlying mechanism*
 (`testing.B`, `-benchmem`) for a different purpose than the paragraph below.
 
-**What a single run is never used for:** gating a merge. Run-to-run variance on any shared or
-even dedicated CI runner exceeds most real regressions — a "+8%" from one `bench` invocation
-proves nothing statistically. `go-performance-test` owns the statistically valid version of this
-same measurement: `go test -bench=. -benchmem -count=10 ./...` piped through `benchstat` against
-a committed baseline, reading the `p=` significance value (not just the raw percentage), run as
-its **own dedicated CI job** — deliberately *not* wired into `make ci`, because a `-count=10`
-sweep across every tracked operation is too slow for the PR-loop fast-feedback budget `ci-pipeline`
-holds every other `make ci` gate to. `go-makefile` emits the single-run `bench` target only;
-`go-performance-test` owns the baseline file, the `benchstat` comparison, and the regression-gate
-CI job. Do not re-implement `benchstat` comparison logic inside this Makefile — that ownership
-boundary is deliberate, not an oversight to "complete."
+**What a single run is never used for:** gating a merge or a release. Run-to-run variance on any
+shared or even dedicated CI runner exceeds most real regressions — a "+8%" from one `bench`
+invocation proves nothing statistically. `go-performance-test` owns the statistically valid
+comparison: the old and the new code benchmarked side by side in the same job, on the same machine,
+alternating round by round (benchmarks live in `//go:build perf` files), judged by `benchstat`
+against the product's allowed slowdown. That comparison alone decides; a stored results file is a
+trend only. It runs in its **own workflow** (report-only on pull requests, blocking before a
+release), deliberately *not* wired into `make ci`, because many rounds on two builds are too slow
+for the PR-loop fast-feedback budget `ci-pipeline` holds every other `make ci` gate to.
+`go-makefile` emits the single-run `bench` target only; `go-performance-test` owns the settings,
+the comparison, the verdict and the `perf-*` make targets. Do not re-implement `benchstat`
+comparison logic inside this Makefile — that ownership boundary is deliberate, not an oversight to
+"complete."

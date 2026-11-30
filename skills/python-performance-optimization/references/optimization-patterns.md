@@ -28,22 +28,22 @@ print(f"best of 7: {min(n)/100*1e6:.1f} µs/call")
 Report the **minimum** of `repeat`, not the mean — the minimum is the run least
 disturbed by GC pauses and OS scheduling, i.e. the closest to the true cost.
 
-**`pytest-benchmark` for a comparison table checked into the PR**:
+**`pytest-benchmark` for a benchmark the PR is judged on.** It lives in
+`tests/performance/`, is marked `performance`, and fixes its rounds and iterations:
 
 ```python
-def test_normalize_perf(benchmark, rows):
-    result = benchmark(normalize_batch, rows)
+import pytest
+
+pytestmark = pytest.mark.performance
+
+def test_normalize_batch(benchmark, rows):
+    result = benchmark.pedantic(normalize_batch, args=(rows,), rounds=20, iterations=100, warmup_rounds=2)
     assert len(result) == len(rows)
 ```
 
-```
------------------------------------------------- benchmark ------------------------------------------------
-Name (time in us)          Min       Max      Mean    StdDev    Median
------------------------------------------------------------------------
-normalize_batch (before)  841.2   1,209.4    902.7     51.3     889.0
-normalize_batch (after)   402.8     577.1    431.6     22.9     428.4
------------------------------------------------------------------------
-```
+One benchmark table is not evidence. `python-performance-test` owns the method: old
+and new code benchmarked side by side on the same machine, alternating, and a slowdown
+or speed-up judged by a significance test (its template and scripts give the verdict).
 
 ### Honest divergence from Go's benchmark model
 
@@ -52,7 +52,7 @@ reports allocation count as a first-class number in the same run. Python has no
 equivalent auto-scaling or built-in alloc count in `pytest-benchmark` — allocation
 evidence comes *separately*, from tracemalloc (`profiling-toolkit.md`). So a
 Python optimization PR carries **two** artifacts where Go carries one: a timing
-comparison (timeit/pytest-benchmark) and, when the change targets allocation, a
+comparison (the side-by-side run above) and, when the change targets allocation, a
 tracemalloc before/after. There is no single command that does both.
 
 ---

@@ -1,6 +1,6 @@
 # Saturation Metrics a Load Test Reads from a FastAPI Service
 
-Self-contained. Copy when a Python service under load test does not yet export its database-pool use and its event-loop lag. These are measurements for observing a run, not part of the test: the module belongs to the service (its lifespan is `python-service-skeleton`'s, its metric names are `prometheus-metrics-design`'s), and this page only holds what the load test needs it to expose. `db_pool_in_use` and `db_pool_max` are the names `prometheus-metrics-design` already uses; `event_loop_lag_seconds` is new and is proposed to it.
+Self-contained. Copy when a Python service under load test does not yet export its database-pool use and its event-loop lag. These are measurements for observing a run, not part of the test: the module belongs to the service (its lifespan is `python-service-skeleton`'s, its metric names are `prometheus-metrics-design`'s), and this page only holds what the load test needs it to expose. `db_pool_in_use` and `db_pool_max` are the names `prometheus-metrics-design` already uses; `event_loop_lag_seconds` is listed there too.
 
 Run on 2026-11-28 (Python 3.15.2, FastAPI 0.165.0, uvicorn 0.54.0, asyncpg 0.32.0, prometheus-client 0.26.0, PostgreSQL 17.12 in a throwaway container, macOS arm64): the file below was extracted from this page, started from a lab service's lifespan, and read through `/metrics` during load, with one process and with four workers in multiprocess mode.
 

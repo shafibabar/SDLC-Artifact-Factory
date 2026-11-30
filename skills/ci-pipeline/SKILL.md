@@ -8,7 +8,7 @@ description: >
   the Pipeline of Pipelines composition, dependency caching, PR/main/nightly
   trigger split, concurrency groups, and least-privilege GITHUB_TOKEN
   permissions. Used by the platform-engineer during Deploy.
-version: 1.3.0
+version: 1.3.1
 phase: deploy
 owner: platform-engineer
 created: 2026-07-20
@@ -72,26 +72,7 @@ Source: *Continuous Delivery* Ch. 7 — "keep the commit stage in single-digit m
 
 Every successful push to `main` emits a deployment-frequency event. This is how `dora-metrics` computes Deployment Frequency without a separate data-collection step.
 
-Add this step to the `image` job in `reusable-go-ci.yml` and `reusable-react-ci.yml`, after a successful push:
-
-```yaml
-- name: Emit deployment-frequency event
-  if: success()
-  uses: actions/github-script@v7 # pin by SHA: replace with the full commit SHA of the release used, version in this comment
-  with:
-    script: |
-      await github.rest.repos.createRelease({
-        owner: context.repo.owner,
-        repo: context.repo.repo,
-        tag_name: `deploy-freq-${{ inputs.service }}-${Date.now()}`,
-        name: `[deploy-freq] ${{ inputs.service }} @ ${{ github.sha.substring(0,7) }}`,
-        body: `service=${{ inputs.service }} sha=${{ github.sha }} ts=${new Date().toISOString()}`,
-        draft: false,
-        prerelease: true
-      });
-```
-
-GitHub Release events are queryable via the API and carry a timestamp, service name, and SHA — exactly the data `dora-metrics` needs. Alternative: post to a lightweight counter endpoint (`curl -sf -X POST $DEPLOY_FREQ_ENDPOINT`) if a release-event-per-deploy volume is a concern.
+The `image` job in `reusable-go-ci.yml` and `reusable-react-ci.yml` adds that event as a step after a successful push, creating a GitHub release that carries timestamp, service name and SHA. The step, why a release, and the alternative to it: `./references/gate-specifications.md`.
 
 ---
 

@@ -7,7 +7,7 @@ description: >
   the image, run migrations, local-up), the check-freshness pattern for
   generated artifacts, and the single-entrypoint-for-common-tasks
   discipline. The Python analog of go-makefile.
-version: 2.0.0
+version: 2.1.0
 phase: implement
 owner: backend-engineer
 created: 2026-07-31
@@ -82,7 +82,7 @@ Full annotated Makefile with every target body: `references/makefile-targets.md`
 | `install` | `uv sync --frozen` | Deterministic install from `uv.lock`; `--frozen` fails if the lock is stale |
 | `format` | `ruff format . && ruff check --fix .` | The only target that *writes* — never in `ci` |
 | `lint` | `ruff format --check . && ruff check .` | Read-only; the CI form of `format` |
-| `typecheck` | `mypy app tests` | The gate Go's compiler gives for free — mandatory, not optional |
+| `typecheck` | `mypy src/<pkg> tests` | The gate Go's compiler gives for free — mandatory, not optional |
 | `test` | `scripts/check-python-coverage.sh` (runs `pytest`) | 100% line and branch gate over the full run (`python-unit-test`) |
 | `migrate` | `alembic upgrade head` | Applies `python-migration`'s revisions; forward-only in production |
 | `build` | `docker build` | Thin local wrapper over `python-dockerfile`'s `Dockerfile` |
@@ -118,7 +118,7 @@ CI-parity keeps out of the merge gate. Full reasoning per target: `references/ma
 
 ## `typecheck`: The Gate Go Gets For Free
 
-`mypy app tests` is **mandatory in `ci`, not an optional nicety**. Python's type hints are
+`mypy src/<pkg> tests` is **mandatory in `ci`, not an optional nicety**. Python's type hints are
 runtime-erased — they check nothing unless `mypy` (or `pyright`) runs and its failures break the
 build. FastAPI's Pydantic validation covers only the request/response *boundary*; internal domain
 code's hints are unchecked without this gate. Skipping it ships a materially weaker static-safety

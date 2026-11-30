@@ -12,7 +12,7 @@ description: >
   tech-stack fact (api_framework, primary_database, graph_database,
   optional_database, deployment_model), by the /sdlc-start command that writes
   it, and by hooks checking an artifact matches the product's real config.
-version: 4.0.0
+version: 4.0.1
 phase: cross-cutting
 owner: factory-governance
 created: 2026-07-20

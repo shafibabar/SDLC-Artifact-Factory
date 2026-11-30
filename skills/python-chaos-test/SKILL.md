@@ -14,7 +14,7 @@ description: >
   report; or "kill the broker container with testcontainers", "run chaos on
   staging", "is one fast failure proof the breaker works". Produces
   chaos-experiment-suite.
-version: 2.0.0
+version: 2.1.0
 phase: quality
 owner: test-strategist
 created: 2026-07-31

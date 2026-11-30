@@ -133,7 +133,7 @@
 
 | Term | Definition |
 |---|---|
-| **Blast Radius** | The explicit, deliberately narrow scope of a chaos experiment or risky operation — e.g. one canary pod or one tenant's traffic, never the whole fleet on a first attempt — decided and stated before the experiment runs, not discovered by how far the damage actually spreads. Running any experiment's first attempt with an unbounded blast radius converts a test into an incident. See `go-chaos-test`. |
+| **Blast Radius** | The explicit, deliberately narrow scope of a chaos experiment or risky operation — e.g. one proxy's calls or one pod in one namespace of the run's own throwaway Kubernetes cluster (created for the run and deleted after it); never a shared, staging, production or tenant environment without the product owner's signed chaos statement — decided and stated before the experiment runs, not discovered by how far the damage actually spreads. Running any experiment's first attempt with an unbounded blast radius converts a test into an incident. See `go-chaos-test`. |
 | **Burn Rate** | The speed at which an Error Budget is being consumed, normalized as `observed error ratio / budget fraction`; a burn rate of 1 exhausts the budget exactly at the SLO window's end. `alerting-rules-design`'s multiwindow multi-burn-rate alerts fire on this quantity. |
 | **Business Continuity** | The capability of an organisation to maintain essential functions during and after a disaster or disruption. |
 | **Capacity Planning** | The process of determining the computing resources required to meet current and future demand at acceptable performance levels. |

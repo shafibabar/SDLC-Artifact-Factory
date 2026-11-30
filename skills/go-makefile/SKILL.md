@@ -16,7 +16,7 @@ description: >
   references/quality-gate-targets.md; coverage/benchmark mechanics in
   references/coverage-and-benchmark-standard.md. Used by the backend-engineer
   during Implement.
-version: 3.1.0
+version: 3.2.0
 phase: implement
 owner: backend-engineer
 created: 2026-06-25
@@ -156,14 +156,14 @@ replaces the other. `vuln` gates here in `make ci`, on every commit; `trivy imag
 
 ## Benchmarks: Dev-Time Here, CI Gate Elsewhere
 
-`bench` runs a single, unreplicated `go test -bench=. -benchmem` pass — never under `-race`
+`bench` runs a single, unreplicated `go test -tags perf -bench=. -benchmem` pass — never under `-race`
 (instrumentation overhead makes timing/allocation numbers meaningless, and race-safety is already
 verified by `test`/`cover`). A single run is directionally useful while actively optimizing
 (`go-performance-optimization`'s use of it) and **never sufficient evidence to gate a merge** —
 run-to-run variance exceeds most real regressions. The statistically valid, CI-gated version
-(`benchstat` over `-count=10` against a committed baseline, its own dedicated CI job, deliberately
-not part of `make ci`) is `go-performance-test`'s domain. `go-makefile` does not re-implement that
-comparison; it emits only the single-run target `go-performance-test`'s job builds on top of.
+(old and new code benchmarked side by side in one job and judged by `benchstat`, report-only on pull
+requests and blocking before a release, deliberately not part of `make ci`) is
+`go-performance-test`'s domain; `go-makefile` emits only the single-run `bench` target.
 Full boundary: `references/coverage-and-benchmark-standard.md`.
 
 ---

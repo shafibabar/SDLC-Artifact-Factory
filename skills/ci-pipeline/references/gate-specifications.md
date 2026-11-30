@@ -309,6 +309,12 @@ The product's three Go services (estate-scanner, entity-extractor, compliance-en
 
 ---
 
+## Deployment Frequency Event
+
+The `Emit deployment-frequency event` step in the `image` job of both reusable workflows above runs after a successful push. GitHub Release events are queryable via the API and carry a timestamp, service name, and SHA — exactly the data `dora-metrics` needs. Alternative: post to a lightweight counter endpoint (`curl -sf -X POST $DEPLOY_FREQ_ENDPOINT`) if a release-event-per-deploy volume is a concern.
+
+---
+
 ## Deployment Frequency Query
 
 The GitHub Releases API surfaces deploy-freq events for DORA computation:

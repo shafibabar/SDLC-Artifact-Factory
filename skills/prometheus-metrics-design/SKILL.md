@@ -12,7 +12,7 @@ description: >
   the per-tenant scrape plus central federation topology. Consumed by
   platform-engineer during Deploy; feeds slo-definition and
   alerting-rules-design.
-version: 2.1.0
+version: 2.2.0
 phase: deploy
 owner: platform-engineer
 created: 2026-07-20
@@ -55,7 +55,7 @@ Two complementary instrumentation frameworks, aligned with the SRE Four Golden S
 - **RED — Rate, Errors, Duration** — for every request-serving *interface*: HTTP endpoints, gRPC methods, event consumers. Answers "how is the work going?" (traffic + errors + latency).
 - **USE — Utilization, Saturation, Errors** — for every finite *resource*: connection pools, worker pools, queues, consumer groups. Answers "is a resource running out?" (saturation).
 
-Instrument every interface with RED and every constrained resource with USE; the two do not overlap. Health probes are not metrics — liveness/readiness belong to `health-check-design`. Full instrumentation catalogues for this repo's services (estate-scanner, entity-extractor, compliance-engine) are in `references/cardinality-and-histograms.md`.
+A Python asyncio service's event loop is such a resource: `event_loop_lag_seconds` (histogram of how late a probe's fixed sleep woke up). Instrument every interface with RED and every constrained resource with USE; the two do not overlap. Health probes are not metrics — liveness/readiness belong to `health-check-design`. Full instrumentation catalogues for this repo's services (estate-scanner, entity-extractor, compliance-engine) are in `references/cardinality-and-histograms.md`.
 
 ---
 

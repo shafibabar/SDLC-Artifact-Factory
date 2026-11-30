@@ -5,7 +5,7 @@ Livelock, and Starvation" section. Self-contained — reads without the parent b
 already in context. Grounded in Cox-Buday's *Concurrency in Go* (the
 deadlock/livelock/starvation taxonomy and the tooling-blind-spot caveat) and this
 repo's own `go-performance-optimization` (pprof) and `go-chaos-test`
-(hypothesis-driven experiments).
+(the lock-order experiment).
 
 Three distinct failure modes, each different from a goroutine **leak** (an
 unbounded goroutine with no exit — see the Goroutine Lifecycle Standard) and a
@@ -88,10 +88,9 @@ names the exact primitive:
 
 For a **partial deadlock**, you are looking for two (or more) goroutines whose
 stacks are each `semacquire` on a lock the other one's stack shows it currently
-holding — the classic lock-ordering cycle. `go-chaos-test`'s partial-deadlock
-experiment deliberately induces exactly this shape (two workers acquiring two
-shared locks in opposite order under contention) to prove the fix holds, rather
-than waiting to observe it once in production.
+holding — the classic lock-ordering cycle. A "lock order" unit test on the shipped
+code (Step 6) proves the fix holds, rather than waiting to observe it once in
+production.
 
 ---
 
@@ -124,14 +123,15 @@ resource it's waiting on, even though nothing is technically deadlocked.
 
 A single production incident, diagnosed once from one goroutine dump, is a
 hypothesis — not a proof, and not something the fix can be validated against
-later. Confirm the diagnosis, and prove a fix holds, with a hypothesis-driven chaos
-experiment (`go-chaos-test`'s partial-deadlock/livelock row): state the steady
-state, inject the specific contention pattern suspected (two goroutines racing for
-two shared locks in opposite order; a retry loop under sustained contention), and
-watch for the same goroutine-count/CPU signature under controlled conditions. This
-is the only place in the toolchain that turns "we think we saw a partial deadlock
-once" into "we proved this fix prevents it," since neither `-race` nor the runtime
-detector will ever confirm it directly.
+later. Confirm the diagnosis, and prove a fix holds, with a "lock order" unit test
+on the **shipped** code: several goroutines call the real operation in opposite
+directions at once, many rounds each, and every call must complete within a stated
+time; on a stall the test fails with the goroutine count and a goroutine dump. Never
+test locks the test itself invents. See the test fail once against an inverted lock
+order. `go-chaos-test` has a lock-order experiment that runs the shipped code under
+contention with a stall detector and a goroutine dump; it has no livelock
+experiment. Neither `-race` nor the runtime detector will ever confirm a partial
+deadlock directly.
 
 ---
 

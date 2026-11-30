@@ -3707,7 +3707,7 @@
           "trivy",
           "trunk-based-development"
         ],
-        "version": "1.3.0"
+        "version": "1.3.1"
       },
       {
         "created": "2026-06-25",
@@ -5348,7 +5348,7 @@
           "governance",
           "ubiquitous-language"
         ],
-        "version": "1.20.0"
+        "version": "1.20.1"
       },
       {
         "created": "2026-07-31",
@@ -5496,7 +5496,7 @@
           "steady-state",
           "toxiproxy"
         ],
-        "version": "3.1.0"
+        "version": "3.2.0"
       },
       {
         "created": "2026-06-25",
@@ -5588,7 +5588,7 @@
           "implement",
           "worker-pool"
         ],
-        "version": "3.0.0"
+        "version": "3.0.1"
       },
       {
         "created": "2026-06-25",
@@ -6162,7 +6162,7 @@
           "makefile",
           "race-detector"
         ],
-        "version": "3.1.0"
+        "version": "3.2.0"
       },
       {
         "created": "2026-06-25",
@@ -6428,7 +6428,7 @@
           "pprof",
           "sync-pool"
         ],
-        "version": "2.0.0"
+        "version": "2.1.0"
       },
       {
         "created": "2026-06-25",
@@ -7643,6 +7643,7 @@
           "methodology-review",
           "okr-authoring",
           "platform-engineering-design",
+          "python-load-test",
           "requirements-analysis",
           "slo-definition"
         ],
@@ -7666,7 +7667,7 @@
           "trade-off",
           "utility-tree"
         ],
-        "version": "3.0.0"
+        "version": "3.0.1"
       },
       {
         "created": "2026-06-24",
@@ -8041,7 +8042,7 @@
           "red-method",
           "use-method"
         ],
-        "version": "2.1.0"
+        "version": "2.2.0"
       },
       {
         "created": "2026-07-31",
@@ -8239,7 +8240,7 @@
           "steady-state",
           "toxiproxy"
         ],
-        "version": "2.0.0"
+        "version": "2.1.0"
       },
       {
         "created": "2026-07-31",
@@ -8312,7 +8313,7 @@
           "quality",
           "respx"
         ],
-        "version": "2.0.0"
+        "version": "2.0.1"
       },
       {
         "created": "2026-07-31",
@@ -8818,7 +8819,7 @@
           "thresholds",
           "uvicorn"
         ],
-        "version": "2.0.0"
+        "version": "2.0.1"
       },
       {
         "created": "2026-07-31",
@@ -8864,7 +8865,7 @@
           "taskfile",
           "uv"
         ],
-        "version": "2.0.0"
+        "version": "2.1.0"
       },
       {
         "created": "2026-07-31",
@@ -8904,7 +8905,7 @@
           "rate-limit",
           "starlette"
         ],
-        "version": "1.0.0"
+        "version": "1.0.1"
       },
       {
         "created": "2026-07-31",
@@ -9076,7 +9077,7 @@
           "python",
           "starlette"
         ],
-        "version": "1.0.1"
+        "version": "1.1.0"
       },
       {
         "created": "2026-07-31",
@@ -9100,6 +9101,7 @@
         "related": [
           "go-performance-optimization",
           "python-async-concurrency",
+          "python-performance-test",
           "python-service-layer"
         ],
         "sources": [],
@@ -9119,7 +9121,7 @@
           "scalene",
           "tracemalloc"
         ],
-        "version": "1.0.0"
+        "version": "1.1.0"
       },
       {
         "created": "2026-07-31",
@@ -9301,7 +9303,7 @@
           "taskgroup",
           "unit-of-work"
         ],
-        "version": "1.1.0"
+        "version": "1.2.0"
       },
       {
         "created": "2026-07-31",
@@ -10321,7 +10323,7 @@
           "sdlc-config",
           "tech-stack"
         ],
-        "version": "4.0.0"
+        "version": "4.0.1"
       },
       {
         "created": "2026-06-25",
@@ -10513,7 +10515,8 @@
           "dora-metrics",
           "go-load-test",
           "nfr-specification",
-          "prometheus-metrics-design"
+          "prometheus-metrics-design",
+          "python-load-test"
         ],
         "sources": [],
         "status": "stable",
@@ -10528,7 +10531,7 @@
           "sli",
           "slo"
         ],
-        "version": "1.2.1"
+        "version": "1.3.0"
       },
       {
         "created": "2026-06-24",
@@ -11595,7 +11598,7 @@
     "edges_agent_produces": 73,
     "edges_agent_skills": 189,
     "edges_skill_produces": 195,
-    "edges_skill_related": 1405,
+    "edges_skill_related": 1408,
     "edges_skill_sources": 490,
     "hooks": 11,
     "orphan_skills": 0,
@@ -16636,6 +16639,10 @@
         "skill": "nfr-specification"
       },
       {
+        "related": "python-load-test",
+        "skill": "nfr-specification"
+      },
+      {
         "related": "requirements-analysis",
         "skill": "nfr-specification"
       },
@@ -17409,6 +17416,10 @@
       },
       {
         "related": "python-async-concurrency",
+        "skill": "python-performance-optimization"
+      },
+      {
+        "related": "python-performance-test",
         "skill": "python-performance-optimization"
       },
       {
@@ -18293,6 +18304,10 @@
       },
       {
         "related": "prometheus-metrics-design",
+        "skill": "slo-definition"
+      },
+      {
+        "related": "python-load-test",
         "skill": "slo-definition"
       },
       {
