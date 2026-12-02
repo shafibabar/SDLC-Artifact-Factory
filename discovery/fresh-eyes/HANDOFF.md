@@ -1,6 +1,6 @@
 # Cold start: Fresh-Eyes Wave 3 (testing), at close-out 2026-12-02
 
-All 24 testing skills are rebuilt and merged into branch `fresh-eyes/wave-3-testing`. The close-out (#1503, PR #1532, merged into the wave branch 2026-12-02) applied every cross-skill follow-up and re-ran the evals; the PR from the wave branch to `main` is with the product owner for review. Follow-ups: #1533, #1534. **No Wave 3 work is on `main` until the wave branch is merged.**
+All 24 testing skills are rebuilt and merged into branch `fresh-eyes/wave-3-testing`. The close-out (#1503, PR #1532, merged into the wave branch 2026-12-02) applied every cross-skill follow-up and re-ran the evals; the PR from the wave branch to `main` is with the product owner for review. Follow-ups #1533 and #1534 are done and merged into the wave branch (2026-12-02). **No Wave 3 work is on `main` until the wave branch is merged.**
 
 ## Where the work is
 
@@ -19,17 +19,16 @@ All 24 testing skills are rebuilt and merged into branch `fresh-eyes/wave-3-test
 
 - **Done:** 24 skills rebuilt (sub-issues #1456 to #1502 and follow-ups #1507, #1510, #1512, #1514, #1518); close-out batches 1 to 4 (test-pyramid, pipelines and deployment, chaos/makefiles/config/performance/NFR/SLO/Python build skills, WCAG 2.2 and the small fixes); catalog and gate green.
 - **Eval re-runs after the close-out edits (#1503):** pass: bdd-feature-file, go-chaos-test, go-e2e-test, go-unit-test, mock-generation, nfr-specification, python-chaos-test, python-contract-test, python-e2e-test, python-load-test, react-e2e-testing, uat-plan.
-- **Decided 2026-12-02 (option A for both) and logged as follow-ups under #1450:** #1533 `python-unit-test` (new, harder frozen cases) and #1534 `test-pyramid` (trim the brittle case `lean-plotkeeper-skip-the-heavy-testing` to five criteria). Both are merged as they are, with the facts below:
-  - `python-unit-test`: all cases pass but the mean delta is about 0. The no-plugin arm answers two cases correctly because the prompts name each misconception. It needs new, harder cases, not a skill change.
-  - `test-pyramid`: `lean-plotkeeper-skip-the-heavy-testing` still fails (0 of 3) after skill 3.2.2 and three grader fixes; the other two cases pass. Seven all-or-nothing criteria make it brittle.
+- **Follow-ups done 2026-12-02 (option A for both), merged into the wave branch:**
+  - #1533 `python-unit-test` (PR #1536): two give-away cases replaced by harder ones written by a fresh subagent, frozen `e8b8abc`; evals pass 3/3, delta +0.89 (was about 0). Skill unchanged. Also fixed the eval runner on stock macOS (BSD `mktemp`).
+  - #1534 `test-pyramid` (PR #1537): `lean-plotkeeper-skip-the-heavy-testing` trimmed from 7 to 5 criteria (logged grader change); skill 3.2.3 adds the full exclusion rule and front-end 100% to the lines every answer states; evals pass 3/3, delta +1.00.
 - **Grader changes after freeze** (each logged on #1503): go-unit-test criterion 2, mock-generation criterion 5, three test-pyramid criteria and one more (all: the approved test-support class, or gobco used strictly, per D048).
 - **Deferred by decision:** circuit breaker, bulkhead and retry in the Go and Python build skills; front-end performance, load and chaos testing (later wave); new pipeline jobs and make targets (with the pipeline skills' rebuild); the agent pass after `main`; the #1477 Python build-skill leftovers; go-e2e ports reaching Helm values; TypeScript 7.
 
 ## Next steps
 
-1. Work #1533 and #1534 (each is self-contained: scope, budget, context to read).
-2. The PR `fresh-eyes/wave-3-testing` to `main` is open for the product owner's review; it is never auto-merged.
-3. After `main`: the agent pass, then the Fresh-Eyes synthesis decides whether the paused Architecture Review campaign continues.
+1. The PR `fresh-eyes/wave-3-testing` to `main` is open for the product owner's review; it is never auto-merged.
+2. After `main`: the agent pass, then the Fresh-Eyes synthesis decides whether the paused Architecture Review campaign continues.
 
 ## How the work is run (product owner's working preferences)
 
