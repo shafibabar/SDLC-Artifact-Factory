@@ -10,7 +10,7 @@ description: >
   requests, nightly or before release; test pyramid shape or ratios; risk-rated
   test depth; testing for a small (lean) product; regression tests; performance
   targets. Produces artifacts/<product>/implement/test-strategy.md.
-version: 3.2.0
+version: 3.2.1
 phase: implement
 owner: test-strategist
 created: 2026-06-25
@@ -66,7 +66,7 @@ The 100% target is the product owner's decision. Coverage proves only that code 
 
 ## What every answer states
 
-State each rule that bears on the question, in a reply as much as in the artifact; do not only follow it. Any sign-off, verdict or report also says that checks and coverage confirm only what someone specified, lists unscripted exploratory testing (`uat-plan`) among the before-release activities, and ends by putting the report to the product owner for approval.
+State each rule that bears on the question, in a reply as much as in the artifact; do not only follow it. Any sign-off, verdict or report also says that checks and coverage confirm only what someone specified, lists unscripted exploratory testing (`uat-plan`) among the before-release activities, and ends by putting the report to the product owner for approval. Whenever coverage comes up, also say what the Go branch measure leaves unmeasured and that each report states it: `select`, `range` loops (including a loop that runs zero times), booleans outside `if`/`for` conditions and switch cases, and functions without conditions (`go-unit-test` has the full list).
 
 ## Layers
 
