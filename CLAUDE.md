@@ -16,7 +16,7 @@ This file is read on every session. It encodes the non-negotiable rules every ag
 2. Check the build checklist in `.sdlc-memory/tree/self/` (migrated out of `sdlc-context.json` — see Context File Maintenance) — find the first incomplete item. That is where work continues.
 3. If Shafi has not said "go" on the next chunk — do not build. Discuss the plan, get approval, then build.
 
-**Resume here (2026-11-27 →):** Fresh-Eyes **Wave 3 is in progress on branch `fresh-eyes/wave-3-testing`, not on `main`**. Read `discovery/fresh-eyes/HANDOFF.md` first.
+**Resume here (2026-12-02 →):** Fresh-Eyes **Wave 3 is at close-out (#1503, draft PR #1532 into `fresh-eyes/wave-3-testing`), not on `main`**. Read `discovery/fresh-eyes/HANDOFF.md` first.
 
 **Active campaign (2026-10-11 →):** the **Fresh-Eyes Refactor** — every skill augmented with the `research/` library where it applies and restructured to the folder spec in § Skill Authoring. Cold-start pointer: `discovery/fresh-eyes/README.md` (branch `discovery/fresh-eyes`), then the GitHub Project board. Phase A (standard + tooling, parent #1224) builds what the per-skill waves are validated against. **The Architecture Review campaign is PAUSED at P5 (5/15), not abandoned** — the Fresh-Eyes synthesis decides whether P5–P9 continue, change or drop.
 
