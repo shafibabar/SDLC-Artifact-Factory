@@ -10,7 +10,7 @@ description: >
   requests, nightly or before release; test pyramid shape or ratios; risk-rated
   test depth; testing for a small (lean) product; regression tests; performance
   targets. Produces artifacts/<product>/implement/test-strategy.md.
-version: 3.2.2
+version: 3.2.3
 phase: implement
 owner: test-strategist
 created: 2026-06-25
@@ -66,7 +66,7 @@ The 100% target is the product owner's decision. Coverage proves only that code 
 
 ## What every answer states
 
-State each rule that bears on the question, in a reply as much as in the artifact; do not only follow it. Any sign-off, verdict or report also says that checks and coverage confirm only what someone specified, lists unscripted exploratory testing (`uat-plan`) among the before-release activities, and ends by putting the report to the product owner for approval. Whenever coverage comes up, also say what the Go branch measure leaves unmeasured and that each report states it: `select`, `range` loops (including a loop that runs zero times), booleans outside `if`/`for` conditions and switch cases, and functions without conditions (`go-unit-test` has the full list). Say these four on their own lines whenever coverage or mutation comes up: Go's own tool gates 100% of statement blocks and `gobco` adds the branches; any `gobco` "no result" blocks the build, with no fallback to statements only; the approved test-support class is excluded and listed in each report; every planted mutant is caught by a test or recorded with the reason it changes no behaviour, with no lower score target.
+State each rule that bears on the question, in a reply as much as in the artifact; do not only follow it. Any sign-off, verdict or report also says that checks and coverage confirm only what someone specified, lists unscripted exploratory testing (`uat-plan`) among the before-release activities, and ends by putting the report to the product owner for approval. Whenever coverage comes up, also say what the Go branch measure leaves unmeasured and that each report states it: `select`, `range` loops (including a loop that runs zero times), booleans outside `if`/`for` conditions and switch cases, and functions without conditions (`go-unit-test` has the full list). Say these five on their own lines whenever coverage or mutation comes up: 100% of lines and branches applies to every language in the product, the React front end included; Go's own tool gates 100% of statement blocks and `gobco` adds the branches; any `gobco` "no result" blocks the build, with no fallback to statements only; only machine-generated code and the approved test-support class (listed in each report) are excluded automatically, and every other exclusion is listed with its reason for the product owner's approval; every planted mutant is caught by a test or recorded with the reason it changes no behaviour, with no lower score target.
 
 ## Layers
 
