@@ -18,7 +18,7 @@ description: >
   standard or enterprise profile. Used by the requirements-analyst agent first
   in Customer Validation (/sdlc-validate), before uat-scenario and
   acceptance-sign-off; written to customer-validation/uat-plan.md.
-version: 3.0.0
+version: 3.0.1
 phase: customer-validation
 owner: requirements-analyst
 created: 2026-07-20

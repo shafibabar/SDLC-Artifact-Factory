@@ -68,7 +68,7 @@ to assistive technology, arguably worse than no ARIA at all:
 |---|---|---|
 | 1.3.1 Info and Relationships | A | Structure and relationships conveyed visually (a label next to a field, a heading over a section) are also conveyed programmatically — the reason `<label htmlFor>`, `<fieldset><legend>`, and heading hierarchy matter, not just `<div>`s styled to look the part |
 | 4.1.2 Name, Role, Value | A | Every UI component has a programmatically determinable name, role, and (where applicable) state/value, and changes to these are exposed to assistive technology — the SC a `role="button"`-without-a-name violates directly |
-| 2.5.3 Label in Name | AA | A component's accessible name contains the visible label text verbatim — an icon button labelled `aria-label="Close"` next to visible text "Dismiss" fails this; keep the visible text and the accessible name in sync |
+| 2.5.3 Label in Name | A | A component's accessible name contains the visible label text verbatim — an icon button labelled `aria-label="Close"` next to visible text "Dismiss" fails this; keep the visible text and the accessible name in sync |
 
 ## 5. Verification
 
@@ -76,10 +76,10 @@ to assistive technology, arguably worse than no ARIA at all:
   attribute/role combinations, and several 4.1.2 violations
   automatically — see `react-component-testing` for the assertion
   pattern.
-- **`getByRole(role, { name })`** in a Testing Library query is a
-  direct proof of 4.1.2: if the query can find the element, the
-  element has a computed role and accessible name; if it can't, neither
-  can a screen reader, regardless of what the DOM visually renders.
+- **`getByRole(role, { name })`** in a Testing Library query shows the
+  element has that role and accessible name. That is only part of 4.1.2,
+  which also covers states, values and the exposure of their changes
+  (assert those separately), and a role adds no keyboard behaviour.
 - **Manual**: turn on a screen reader (VoiceOver, NVDA) and confirm
   each custom widget announces its role, state, and any change to that
   state (`aria-expanded` toggling, `aria-selected` moving) — automated

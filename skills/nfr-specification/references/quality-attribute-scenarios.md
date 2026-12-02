@@ -34,7 +34,7 @@ The scenario says *what* is measured under *what* conditions; Planguage says *ho
 | Keyword | Meaning | Profile |
 |---|---|---|
 | **Scale** | The unit (ms at P95; minutes of downtime per incident; % of tasks completed unaided) | All |
-| **Meter** | How it is measured (load test on staging with production-sized data; failover drill; moderated usability test with 5 users) | All, as the Verification column |
+| **Meter** | How it is measured (load test in the designated performance environment with production-sized data; any other system needs the product owner's signed impact statement; failover drill; moderated usability test with 5 users) | All, as the Verification column |
 | **Must** | The minimum acceptable. Below it, the release fails | lean, standard, enterprise |
 | **Plan** | The target the design aims at | standard, enterprise |
 | **Stretch** | The ambition if it is cheap to reach; never a release gate | enterprise |

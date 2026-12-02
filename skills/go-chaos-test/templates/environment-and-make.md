@@ -1,8 +1,8 @@
 # Suite Lines, the Release Lines, Make Targets and the Workflow
 
-Self-contained. Add these when the experiments are set up. `go-e2e-test` owns the throwaway cluster and its script (`tests/e2e/run-e2e-environment.sh`), which installs every line of `E2E_RELEASES` into **one namespace** (`E2E_NAMESPACE`, created by Helm without labels), runs each line of `E2E_SUITES` with `E2E_RUN_ID`, `E2E_KUBECONFIG`, `E2E_RESULTS_DIR` and `E2E_ADDR_<NAME>`, and always deletes the cluster. Chaos uses that script unchanged, through its own configuration, so a chaos run gets its own cluster and never shares one with the journeys.
+Self-contained. Add these when the experiments are set up. `go-e2e-test` owns the throwaway cluster and its script (`tests/e2e/run-e2e-environment.sh`), which installs every line of `E2E_RELEASES` into **one namespace** (`E2E_NAMESPACE`, which the script creates and labels with the Pod Security Standard in `E2E_POD_SECURITY`, default `baseline`), runs each line of `E2E_SUITES` with `E2E_RUN_ID`, `E2E_KUBECONFIG`, `E2E_RESULTS_DIR` and `E2E_ADDR_<NAME>`, and always deletes the cluster. Chaos uses that script unchanged, through its own configuration, so a chaos run gets its own cluster and never shares one with the journeys.
 
-How Chaos Mesh fits that contract (run 2026-11-28): it is one more release line, installed into the same namespace as the product. Its daemon needs a namespace that admits privileged pods: kind applies no Pod Security labels, so the namespace the script creates admits it (seen: the namespace's only labels were `kubernetes.io/metadata.name` and `name`). On a cluster whose admission defaults to Baseline or Restricted the release would be rejected, and this script cannot label the namespace; that cluster is not a place for Chaos Mesh anyway. The chart's own CRDs are installed with it on the fresh cluster. The containerd settings are in `chaos-mesh-values.yaml` (`./chaos-mesh-manifests.md`).
+How Chaos Mesh fits that contract (run 2026-11-28): it is one more release line, installed into the same namespace as the product. Its daemon needs a namespace that admits privileged pods, so `chaos-e2e.conf` sets `E2E_POD_SECURITY="privileged"` after sourcing `e2e.conf`; that applies to the chaos run's own throwaway cluster only, never to the journeys' run or any other cluster. The run on 2026-11-28 predates the label; a run with it is unverified. The chart's own CRDs are installed with it on the fresh cluster. The containerd settings are in `chaos-mesh-values.yaml` (`./chaos-mesh-manifests.md`).
 
 ### `tests/chaos/chaos-e2e.conf`
 
@@ -10,6 +10,8 @@ How Chaos Mesh fits that contract (run 2026-11-28): it is one more release line,
 # tests/chaos/chaos-e2e.conf: the chaos run. Same throwaway cluster as `make e2e`, with Toxiproxy
 # between the product and the tide tables, and Chaos Mesh 2.8.8 installed into this cluster only.
 . tests/e2e/e2e.conf
+# Chaos Mesh's daemon is privileged: this namespace, in the run's throwaway cluster only, admits it.
+E2E_POD_SECURITY="privileged"
 E2E_RELEASES="
 tides|deploy/harbour|tests/chaos/values/tides.yaml
 toxiproxy|tests/chaos/charts/toxiproxy|tests/chaos/charts/toxiproxy/values.yaml

@@ -20,7 +20,7 @@ is plain HTML, JS, and CSS; nginx needs nothing from `node_modules` to
 serve those files. The multi-stage build (`multi-stage-build-standard.md`)
 is what guarantees this split — `COPY --from=build /app/dist ...` copies
 only the build stage's output, never its `node_modules`, into the
-runtime stage. A single-stage image (`FROM node:20-alpine` straight
+runtime stage. A single-stage image (`FROM node:22-alpine` straight
 through to `CMD`) ships the entire builder tree — toolchain, dev
 dependencies, and source — alongside the three folders of static files
 actually being served, multiplying both image size and attack surface for

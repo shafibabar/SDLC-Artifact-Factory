@@ -22,11 +22,12 @@ CI-Parity Principle real rather than aspirational.
 # ---- Configuration -----------------------------------------------------------
 SHELL       := bash
 .SHELLFLAGS := -eu -o pipefail -c
-PKG         := app                 # the importable application package
+PKG         := src/classification  # the application package, measured by test (python-project-structure)
 TESTS       := tests
 IMAGE       := dataasset-service
 TAG         ?= dev
 KIND_CLUSTER := dataasset-local
+KIND_KUBECONFIG := .kube/$(KIND_CLUSTER).yaml
 
 # All task targets are phony — none names a file on disk. A source file that
 # happened to be named `test` or `build` would otherwise silently shadow the
@@ -70,11 +71,10 @@ typecheck: ## Static type check (mypy --strict, config in pyproject.toml)
 # is skipped here; unit and integration tests can never be skipped. NO
 # race-detector flag exists or belongs here: under the GIL pure-Python code has
 # no shared-memory data race to detect.
-SOURCE     := src/classification   # measured package (python-project-structure)
 EXCEPTIONS := coverage-exceptions.txt
 test: ## Run the test suite with the line and branch coverage gate
-	uv run bash scripts/check-python-coverage.sh --source $(SOURCE) --skip-suite e2e \
-		--skip-suite chaos --skip-suite performance --skip-suite load \
+	uv run bash scripts/check-python-coverage.sh --source $(PKG) --skip-suite e2e \
+		--skip-suite chaos --skip-suite performance \
 		$(if $(wildcard $(EXCEPTIONS)),--exclusions $(EXCEPTIONS))
 
 # ---- migrate: apply Alembic revisions ---------------------------------------
@@ -94,14 +94,16 @@ build: ## Build the service container image locally
 
 # ---- local-up / local-down: the local dev stack -----------------------------
 # A kind cluster running Postgres, Redpanda, and the service — the same
-# manifests kubernetes-manifest owns, applied to a throwaway local cluster.
+# manifests kubernetes-manifest owns, applied to a throwaway local cluster. Every
+# command names the cluster's own kubeconfig file (git-ignored): without
+# --kubeconfig, kind writes the developer's own file and switches its context.
 local-up: build ## Create a local kind cluster and deploy the full stack
-	kind create cluster --name $(KIND_CLUSTER) || true
+	kind create cluster --name $(KIND_CLUSTER) --kubeconfig $(KIND_KUBECONFIG) || true
 	kind load docker-image $(IMAGE):$(TAG) --name $(KIND_CLUSTER)
-	kubectl apply -k deploy/local
+	kubectl --kubeconfig $(KIND_KUBECONFIG) apply -k deploy/local
 
 local-down: ## Tear down the local kind cluster
-	kind delete cluster --name $(KIND_CLUSTER)
+	kind delete cluster --name $(KIND_CLUSTER) --kubeconfig $(KIND_KUBECONFIG)
 
 # ---- freshness: generated artifacts must be committed and current -----------
 # Regenerate everything derived, then fail on any diff. A stale uv.lock or a
@@ -109,7 +111,7 @@ local-down: ## Tear down the local kind cluster
 # regenerate produces a surprise diff they didn't author (check-generate).
 freshness: ## Fail if any generated artifact or the lockfile is out of date
 	uv lock                       # recompute uv.lock from pyproject.toml
-	uv run python -m app.codegen  # regen the OpenAPI client / models
+	uv run python -m classification.codegen  # regen the OpenAPI client / models
 	git diff --exit-code
 
 # ---- ci: the one command that gates a merge ---------------------------------
@@ -126,7 +128,7 @@ ci: install lint typecheck test freshness ## Everything CI runs — gates the me
 | `install` | `uv sync --frozen --all-extras` | `uv.lock` resolves and installs cleanly | The lock is stale relative to `pyproject.toml` (`--frozen` refuses to update it) |
 | `format` | `ruff format .` then `ruff check --fix .` | Always (it mutates to conform) | Only on an internal tool error — never on a style finding, because it fixes them |
 | `lint` | `ruff format --check .` then `ruff check .` | Tree is already formatted and lint-clean | Any file unformatted or any lint rule violated |
-| `typecheck` | `mypy app tests` | No type error under `strict` | Any type error not covered by a recorded per-module opt-out |
+| `typecheck` | `mypy src/classification tests` | No type error under `strict` | Any type error not covered by a recorded per-module opt-out |
 | `test` | `check-python-coverage.sh` | All tests pass and every line and branch ran | A test fails, a line or branch is not run, or the run gives no result |
 | `migrate` | `alembic upgrade head` | Every pending revision applies | A revision errors or the DB is unreachable |
 | `build` | `docker build -t $(IMAGE):$(TAG) .` | The image builds | The `Dockerfile` (python-dockerfile's) fails |

@@ -51,6 +51,7 @@ stray label added in code cannot silently explode the series count.
 | `pipeline_dlq_depth` | gauge | `service`, `topic` |
 | `db_pool_in_use` | gauge | `service` |
 | `db_pool_max` | gauge | `service` |
+| `event_loop_lag_seconds` (Python asyncio services) | histogram | `service` |
 
 ### Worst-case series arithmetic
 
@@ -171,6 +172,7 @@ workload on the instance.
 |---|---|---|---|---|
 | all | pgx pool | `db_pool_in_use / db_pool_max` | in-use approaching max; wait count | `db_pool_acquire_errors_total` |
 | entity-extractor | consumer group | throughput | `pipeline_consumer_lag` (trend via `deriv`) | `pipeline_dlq_depth` |
+| Python asyncio services | event loop | — | `event_loop_lag_seconds`: how late a fixed sleep woke up, time the process's loop could run nothing else | — |
 | all | worker pool | active/total workers | queue depth trending up | task rejection counter |
 
 **Saturation as a trend, not a snapshot.** The fourth Golden Signal is best expressed as time to
@@ -185,6 +187,12 @@ deriv(service:pipeline_consumer_lag:max[15m]) > 0 and service:pipeline_consumer_
 # DB pool saturation trending toward the ceiling
 service:db_pool_utilization:ratio > 0.8 and deriv(service:db_pool_utilization:ratio[15m]) > 0
 ```
+
+`event_loop_lag_seconds` is the saturation probe of a Python asyncio service, which has no
+standard metric for it: a task in each process sleeps a fixed interval (50 ms) and records how
+late it woke, in buckets `0.001, 0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1.0, 2.5` seconds
+(the probe's code: `python-load-test`; read by `python-load-test` and `python-chaos-test`).
+With several worker processes it needs prometheus_client's multiprocess mode.
 
 This turns the `db_pool_in_use / db_pool_max` query from a dashboard-only view into a ticket-tier
 saturation alert (`alerting-rules-design`), giving the Four Golden Signals their fourth pillar for

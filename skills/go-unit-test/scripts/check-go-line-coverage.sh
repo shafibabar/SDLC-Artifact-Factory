@@ -16,8 +16,10 @@
 # imports that folder, or a file in it is package main. Not detected: imports from
 # nested modules, and shipped logic copied into the folder that nothing imports.
 # Any non-zero exit blocks the build.
-# Exit 0 = every block ran; 1 = at least one did not; 2 = no result (usage,
-# failed tests, unreadable or empty profile, unmeasured files): nothing to waive.
+# Exit 0 = every block ran; 1 = a gap at 90% or below (no waiver), or shipped
+# code reaches into test support; 2 = no result (usage, failed tests, unreadable
+# or empty profile, unmeasured files): nothing to waive; 3 = WAIVER-NEEDED: a gap
+# above 90% that blocks until the product owner reviews it.
 set -uo pipefail
 exec python3 -I - "$@" <<'PY'
 import datetime, os, re, shutil, subprocess, sys, tempfile
@@ -224,7 +226,7 @@ if gaps:
     print("FAIL: the gate is 100% of statement blocks. "
           + ("Above 90%: the product owner may waive this result after review."
              if waivable else "90% or below: no waiver."))
-    sys.exit(1)
+    sys.exit(3 if waivable else 1)
 print("PASS: every measured statement block ran (statement blocks only; branches are a separate gate)"
       + (f". NOT measured, by approved exception: {', '.join(sorted(approved))}" if approved else ""))
 PY

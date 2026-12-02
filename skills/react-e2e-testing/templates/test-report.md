@@ -5,7 +5,7 @@ phase: quality
 owner: frontend-engineer
 created: [YYYY-MM-DD]
 summary: [One sentence, ≤ 200 chars: which browser journeys of the product ran against which commit, in which browsers, and the verdict]
-traces-to: [implement/test-strategy.md, quality/features/, [commit or run id]]
+traces-to: [implement/test-strategy.md, implement/features/, [commit or run id]]
 ---
 
 # Browser End-to-End Test Report: [product], [YYYY-MM-DD]

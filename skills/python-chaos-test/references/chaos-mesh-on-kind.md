@@ -9,7 +9,7 @@ Self-contained. Read before installing Chaos Mesh, writing a manifest, or when a
 - **containerd:** kind's nodes run containerd: `chaosDaemon.runtime: containerd`, `chaosDaemon.socketPath: /run/containerd/containerd.sock` (the chart's default is Docker's socket).
 - **Images** (controller and daemon `v2.8.8`) are pulled by the kind node from `ghcr.io`, not preloaded. The dashboard and the DNS server are off (`dashboard.create: false`, `dnsServer.create: false`): nothing here uses them, and each is one more privileged or exposed component. DNSChaos therefore is not available in this setup.
 - **CRDs** come with the chart into a fresh cluster. (`helm upgrade` does not update CRDs; that never arises in a cluster that lives for one run.)
-- **Pod Security:** the daemon needs the privileged level. kind applies no Pod Security labels; **seen:** the namespace's labels were only `kubernetes.io/metadata.name` and `name`, and the daemon started. On a cluster that enforces Baseline it would be rejected.
+- **Pod Security:** the daemon needs the privileged level. The environment script labels the product namespace with the Pod Security Standard it enforces (`E2E_POD_SECURITY`, default `baseline`), so the chaos configuration (`tests/chaos/chaos-e2e.conf`) sets `E2E_POD_SECURITY="privileged"`; the journeys' own configuration keeps its level. Under `baseline` the daemon is rejected. The runs marked **seen** predate the label (the namespace carried none); a run with the label set to `privileged` is unverified.
 - **Never** `install.sh` (the quick-start script is "for quick trials only"), never `helm install` by hand, never into any cluster but the run's own.
 
 ## Cluster-scoped, inside a cluster of one run

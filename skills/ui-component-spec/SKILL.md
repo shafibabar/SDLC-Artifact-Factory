@@ -13,7 +13,7 @@ description: >
   discipline a Shared component's spec needs. Component specs are the
   primary input to the frontend-engineer's React+TypeScript implementation.
   Produced by the ux-architect agent during the Design phase.
-version: 2.2.0
+version: 2.3.0
 phase: design
 owner: ux-architect
 created: 2026-06-25
@@ -21,6 +21,8 @@ tags: [design, ux, ui-components, react, typescript, accessibility, component-sp
 produces: ui-component-spec
 domain: ux
 status: stable
+sources:
+  - research/testing/wcag-22-official-docs.md
 ---
 
 # UI Component Specification
@@ -91,7 +93,7 @@ the full table formats in practice.
 
 ### Accessibility Requirements
 
-Every component must meet WCAG 2.1 AA. Document component-specific
+Every component must meet WCAG 2.2 AA. Document component-specific
 requirements — each row cites its specific success criterion, never
 "must be accessible" with no testable statement. Full baseline table
 (the applicable-rows-vary-by-component checklist every spec draws from):
@@ -160,7 +162,7 @@ needs it first.
 | Shared components justified | Promoted only when domain-agnostic, needed identically by 2+ fragments, stable | A component promoted "just in case" |
 | Shared contract versioned | Semver in the header; breaking changes coordinated | Shared prop shape changed with no version bump |
 | All states specified | Every component has all states documented | Components with only "happy state" |
-| Accessibility documented | Every component has WCAG 2.1 AA requirements, criterion cited | Components with no accessibility spec, or "must be accessible" with no criterion |
+| Accessibility documented | Every component has WCAG 2.2 AA requirements, criterion cited | Components with no accessibility spec, or "must be accessible" with no criterion |
 | TypeScript types | All props have TypeScript types | Props with `any` or no type |
 | Domain language | Component props and labels use Ubiquitous Language | Props named with technical or informal terms |
 
@@ -220,6 +222,6 @@ owner: ux-architect
 |---|---|---|
 
 ### Accessibility
-| Requirement | WCAG 2.1 AA criterion | Implementation |
+| Requirement | WCAG 2.2 AA criterion | Implementation |
 |---|---|---|
 ```

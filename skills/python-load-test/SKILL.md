@@ -15,7 +15,7 @@ description: >
   designation record and signed impact statement, the load-test report, or
   "can we load test staging / production / on every pull request", "replace
   locust", "does it meet the p95 target". Produces load-test-suite.
-version: 2.0.0
+version: 2.0.1
 phase: quality
 owner: test-strategist
 created: 2026-07-31

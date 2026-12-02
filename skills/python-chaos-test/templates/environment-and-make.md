@@ -1,6 +1,6 @@
 # Suite Lines, the Release Lines, Make Targets and the Workflow (Python)
 
-Self-contained. Add these when the experiments are set up. `go-e2e-test` owns the throwaway cluster and its script for every stack (`python-e2e-test` keeps the same program as `tests/e2e/run-e2e-environment.sh`); the script installs every line of `E2E_RELEASES` into one namespace, runs each line of `E2E_SUITES` with `E2E_RUN_ID`, `E2E_KUBECONFIG`, `E2E_RESULTS_DIR` and `E2E_ADDR_<NAME>`, and always deletes the cluster. Chaos uses that script unchanged, through its own configuration, so a chaos run gets its own cluster. How Chaos Mesh fits that contract (one more release line, privileged daemon, containerd settings): `./chaos-mesh-manifests.md` and `../references/chaos-mesh-on-kind.md`.
+Self-contained. Add these when the experiments are set up. `go-e2e-test` owns the throwaway cluster and its script for every stack (`python-e2e-test` keeps the same program as `tests/e2e/run-e2e-environment.sh`); the script installs every line of `E2E_RELEASES` into one namespace, runs each line of `E2E_SUITES` with `E2E_RUN_ID`, `E2E_KUBECONFIG`, `E2E_RESULTS_DIR` and `E2E_ADDR_<NAME>`, and always deletes the cluster. Chaos uses that script unchanged, through its own configuration, so a chaos run gets its own cluster. How Chaos Mesh fits that contract (one more release line, a privileged daemon, so `chaos-e2e.conf` sets `E2E_POD_SECURITY="privileged"`; containerd settings): `./chaos-mesh-manifests.md` and `../references/chaos-mesh-on-kind.md`.
 
 **What was run for Python, and what was not.** The runner's `pytest` and `toxiproxy` tools were run end to end on 2026-11-28 against the lab product and a real Toxiproxy v2.13.0 on loopback, with the run marker served by a stand-in `kubectl` (`../examples/02-standard-bike-share-docks.md`). The kind cluster, the release lines and Chaos Mesh were run by `go-chaos-test` with this same script and runner; **a kind run with a Python image, the Python suite line and a Chaos Mesh fault was not run for this skill (unverified)**.
 
@@ -24,6 +24,8 @@ No new dependency: the suite uses pytest, pytest-asyncio and httpx, which the pr
 # tests/chaos/chaos-e2e.conf: the chaos run. Same throwaway cluster as `make e2e`, with Toxiproxy
 # between the docks service and the stations service, and Chaos Mesh 2.8.8 installed into this cluster only.
 . tests/e2e/e2e.conf
+# Chaos Mesh's daemon is privileged: this namespace, in the run's throwaway cluster only, admits it.
+E2E_POD_SECURITY="privileged"
 E2E_RELEASES="
 stations|charts/stations|tests/chaos/values/stations.yaml
 toxiproxy|tests/chaos/charts/toxiproxy|tests/chaos/charts/toxiproxy/values.yaml
@@ -104,7 +106,7 @@ jobs:
       E2E_EVIDENCE_DIR: chaos-evidence
     steps:
       - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v4
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
       - run: uv sync --frozen
       - uses: azure/setup-helm@v4
         with:

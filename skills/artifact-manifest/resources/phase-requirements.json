@@ -285,7 +285,7 @@
         "note": "lean: stories carry a provisional priority, finalised by a closing Must / Won't-this-time block in the backlog (the MoSCoW artifact is skipped); the backlog is also the functional requirements."
       },
       {
-        "artifact": "acceptance-criteria",
+        "artifact": "acceptance-criteria-document",
         "paths": [
           "ideate/acceptance-criteria/*.md"
         ],
@@ -945,7 +945,7 @@
           "standard": "required",
           "enterprise": "required"
         },
-        "note": "The family of test reports (load, performance budgets, mutation, resilience), one file each, with the artifact frontmatter; at least one required."
+        "note": "The family of test reports (load, performance budgets, mutation, resilience and chaos, end-to-end, contract, coverage), one file each, with the artifact frontmatter; at least one required."
       },
       {
         "artifact": "compliance-verification-report",

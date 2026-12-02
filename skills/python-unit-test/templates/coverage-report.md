@@ -23,10 +23,10 @@ traces-to: [implement/test-strategy.md, [commit or run id]]
 
 | Measure | Covered | Total | Verdict |
 |---|---|---|---|
-| Lines (statements) | [count] | [count] | [pass / fail / no result] |
-| Branches | [count] | [count] | [pass / fail / no result] |
+| Lines (statements) | [count] | [count] | [pass / waiver needed / fail / no result] |
+| Branches | [count] | [count] | [pass / waiver needed / fail / no result] |
 
-**Exit code:** [0 / 1 / 2]
+**Exit code:** [0 / 1 / 2 / 3]
 
 **Gaps:** [each file, line or branch not taken, with the behaviour case that will cover it; or "none"]
 

@@ -1,6 +1,6 @@
 # Example 3 (enterprise): Multi-tenant Customs Filing
 
-Self-contained input and output. The points: tenant isolation and region failover get depth, a failed branch-coverage trial goes back to the product owner, timeouts are checked one by one.
+Self-contained input and output. The points: tenant isolation and region failover get depth, gobco's "no result" blocks the branch gate, timeouts are checked one by one.
 
 ## Input
 
@@ -11,8 +11,8 @@ Self-contained input and output. The points: tenant isolation and region failove
 
 ## What is declined, and why
 
-- A waiver for the Go branch gate: the trial failed, so there is no measured result to waive.
-- Statements only: a failed trial returns to the product owner with options; the branch gate shows as not met until decided.
+- A waiver for the Go branch gate: gobco gave no result on the platform-specific files, so there is nothing measured to waive.
+- Statements only: a "no result" blocks the build. The remedy is to change those files so gobco can measure them, or an exception listed for the product owner's approval; the branch gate shows as not met until then.
 - Timeouts as kills: each is checked and recorded with a one-line reason first.
 
 ## Output
@@ -25,7 +25,7 @@ version: 2.0.0
 phase: implement
 owner: test-strategist
 created: 2026-11-25
-summary: Eight layers across three Go services, a classifier and a web app; isolation and failover first; Go branch gate unmet after a failed trial; one Python waiver.
+summary: Eight layers across three Go services, a classifier and a web app; isolation and failover first; Go branch gate blocked by gobco's no result; one Python waiver.
 traces-to: [ideate/nfr-specification.md, design/architecture/container-diagram.md, design/event-schemas.md]
 ---
 
@@ -50,12 +50,12 @@ traces-to: [ideate/nfr-specification.md, design/architecture/container-diagram.m
 |---|---|---|---|---|---|
 | Unit | Duty and filing rules, classifier rules, screens | go-unit-test, python-unit-test, react-component-testing | backend-engineer, frontend-engineer | pull request | default |
 | Integration | Storage, broker, isolation, repeat submission, rate limit per tenant | go-integration-test, python-integration-test | backend-engineer | pull request | default |
-| Contract | HTTP specs, event versions, shell to remotes | go-contract-test, python-contract-test, react-component-testing | test-strategist, frontend-engineer | pull request | tag and marker contract |
-| End-to-end | File, amend, release, for two tenants | go-e2e-test, react-e2e-testing | test-strategist, frontend-engineer | mocked journeys per pull request; full nightly and before release | tag e2e |
-| Performance | Duty calculation and submit path not slower | go-performance-test, python-performance-test | test-strategist | when that code changes and before release | tag perf |
-| Load | Submit target, with many tenant identities | go-load-test, python-load-test | test-strategist | before release | separate job |
+| Contract | HTTP specs, event versions, shell to remotes | go-contract-test, python-contract-test, react-component-testing | test-strategist, frontend-engineer | description and schema checks per pull request; Pact daily, can-i-deploy before each deployment | default; Pact in its own daily job |
+| End-to-end | File, amend, release, for two tenants | go-e2e-test, react-e2e-testing | test-strategist, frontend-engineer | nightly and before release in the throwaway kind cluster; never on a pull request | Go e2e build tag, Playwright suite |
+| Performance | Duty calculation and submit path not slower | go-performance-test, python-performance-test | test-strategist | reported on every pull request; blocking at release | Go perf build tag, Python performance marker |
+| Load | Submit target, with many tenant identities | go-load-test, python-load-test | test-strategist | indicative check nightly in the throwaway cluster; verdict before release in a designated environment | load runner (k6) |
 | Chaos | Region loss, broker partition, tariff timeout | go-chaos-test, python-chaos-test | test-strategist | before release and the owning skill's cadence | tag chaos |
-| Mutation | All product code | go-mutation-test, python-mutation-test; no owning skill (StrykerJS) | test-strategist, frontend-engineer | monthly and before release | separate job |
+| Mutation | All product code | go-mutation-test, python-mutation-test, react-component-testing (StrykerJS) | test-strategist, frontend-engineer | monthly and before release | separate job |
 
 ## Acceptance and Journeys
 
@@ -84,11 +84,11 @@ traces-to: [ideate/nfr-specification.md, design/architecture/container-diagram.m
 
 ## Coverage Gate
 
-**Rule:** 100% of lines and branches. Only machine-generated code is excluded automatically, plus Go test support under `internal/test/` (approved class, listed in every report, never shipped).
+**Rule:** 100% of lines and branches. Only machine-generated code is excluded automatically, plus test support (approved class, listed in every report, never shipped): Go `internal/test/`, Python `tests/`, React `src/test/`, `__mocks__`, `__fixtures__`.
 
 | Language | Line gate | Branch gate | Not measured (stated in each report) |
 |---|---|---|---|
-| go | 100% of statement blocks, no zero-count block | gobco after a trial: trial failed on platform-specific files, gate not met | select, range and zero-iteration loops; boolean expressions outside conditions |
+| go | 100% of statement blocks, no zero-count block | gobco per package, kept strictly: no result on platform-specific files blocks, gate not met | select, range and zero-iteration loops; boolean expressions outside conditions |
 | python | missing lines zero on the full run | branch measurement on, fail under 100 | alternatives inside one line |
 | typescript | coverage.include covers all source; lines 100% per file | branches 100% per file | browser journey runs |
 
@@ -99,7 +99,7 @@ traces-to: [ideate/nfr-specification.md, design/architecture/container-diagram.m
 | Path or pattern | Kind | Reason | Approval |
 |---|---|---|---|
 | gen/**/*.pb.go | generated | protocol compiler output with the marker | automatic (generated) |
-| coverage.py built-in default exclusions | other | type-checking blocks hold no runtime behaviour | approved 2026-11-20 |
+| `...` bodies and `if TYPE_CHECKING:` blocks (coverage.py defaults) | approved class | hold no runtime behaviour; listed in every report | automatic (approved class) |
 
 ## Mutation Rule
 
@@ -131,7 +131,7 @@ traces-to: [ideate/nfr-specification.md, design/architecture/container-diagram.m
 | End-to-end | 1 |
 | Performance, Load, Chaos, Mutation | 0 |
 
-- **Quarantine:** tagged, non-blocking, tracked issue, deadline of two weeks, owner named; a growing list triggers an environment review.
+- **Quarantine:** named in the quarantine list file with its tracked issue and deadline of two weeks; non-blocking until the deadline, owner named; a growing list triggers an environment review.
 - **Deletion:** only with a record of why and what proves the behaviour instead.
 - **Regression:** every production defect gets a failing test before the fix.
 
@@ -147,6 +147,6 @@ traces-to: [ideate/nfr-specification.md, design/architecture/container-diagram.m
 
 ## Open Questions
 
-- Go branch coverage: the trial failed. Options to decide: another tool, restructuring the platform-specific files, or another measure. Owner: product owner.
-- Web mutation, performance, load and chaos have no owning skill.
+- Go branch coverage: gobco gives no result on the platform-specific files, which blocks. Options: change those files so gobco can measure them, or an exception for the product owner's approval; never statements only. Owner: product owner.
+- Web performance, load and chaos have no owning skill (planned, later wave).
 ````

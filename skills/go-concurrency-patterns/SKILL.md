@@ -22,7 +22,7 @@ description: >
   standard for writing a test that reliably exercises a race rather than
   hoping `-race` catches one incidentally (references/testing-race-conditions.md).
   Used by the backend-engineer during Implement.
-version: 3.0.0
+version: 3.0.1
 phase: implement
 owner: backend-engineer
 created: 2026-06-25
@@ -79,7 +79,7 @@ Rules: the **sender closes**, never the receiver, and only once, when no further
 | `sync.RWMutex` | Read-heavy state, rare writes, and the critical section is genuinely read-dominated | Write-heavy or roughly-even read/write state (plain `Mutex` is simpler and often faster) | `health-check-design`'s `Readiness.ready` flag — `references/sync-primitives-decision-table.md` |
 | `sync.WaitGroup` | Waiting on a known set of goroutines with no result/error to collect | Anything where an error must propagate (use `errgroup` instead) | Fan-in's merge goroutine — `references/worked-example.md` |
 | `sync.Once` | Exactly-once lazy initialisation (a cache, a compiled regexp, a singleton config load) | Repeated or conditional init (`Once` fires exactly once, ever) | `references/sync-primitives-decision-table.md` |
-| `sync/atomic` | A single-word lock-free counter or flag under high contention | Any state larger than one field — not a `Mutex` substitute at that size | `go-event-consumer`'s `lastLoopPulse`/`lastTickerPulse` heartbeat; `go-chaos-test`'s `failNext atomic.Bool` |
+| `sync/atomic` | A single-word lock-free counter or flag under high contention | Any state larger than one field — not a `Mutex` substitute at that size | `go-event-consumer`'s `lastLoopPulse`/`lastTickerPulse` heartbeat |
 | `errgroup` | Parallel stages needing coordinated cancellation and first-error propagation | A single goroutine with nothing to coordinate | `go-service-layer`'s parallel query fan-out (ad hoc confinement, no mutex needed) |
 
 The sharper heuristic behind the table (Cox-Buday): are you transferring *ownership* of data, coordinating independent logic, or signalling an occurrence? → channel. Are you guarding a struct's own internal state in a small critical section? → `Mutex`/`RWMutex`, or `atomic` if that state is one field. Full table with every worked example expanded: `references/sync-primitives-decision-table.md`.
@@ -112,7 +112,7 @@ A goroutine's stack starts at ~2KB and grows on demand — cheap relative to an 
 
 ## Deadlock, Livelock, and Starvation
 
-Three distinct failure modes, each different from a goroutine leak (unbounded, no exit) and a data race (unsynchronized concurrent access): **deadlock** — goroutines each wait on a resource the other holds; **livelock** — goroutines actively run and yield to each other with no real progress; **starvation** — a goroutine that could proceed is perpetually denied its needed resource. **The critical caveat: Go's runtime deadlock detector only catches a *full* deadlock — every goroutine blocked at once.** A partial deadlock (one corner stuck, the rest of the process fine) and a livelock (actively scheduled, not blocked) are both silent to it, and silent to `go test -race` too, which proves only the absence of data races. Neither is found by a crash — both are found only by behavioral/load testing and a `pprof` goroutine dump. Full step-by-step incident-response runbook, what to check first, and how to read a goroutine-dump stack trace: `references/deadlock-livelock-starvation-runbook.md`. Confirmed with a hypothesis-driven chaos experiment, not inferred from one snapshot: `go-chaos-test`'s partial-deadlock/livelock row.
+Three distinct failure modes, each different from a goroutine leak (unbounded, no exit) and a data race (unsynchronized concurrent access): **deadlock** — goroutines each wait on a resource the other holds; **livelock** — goroutines actively run and yield to each other with no real progress; **starvation** — a goroutine that could proceed is perpetually denied its needed resource. **The critical caveat: Go's runtime deadlock detector only catches a *full* deadlock — every goroutine blocked at once.** A partial deadlock (one corner stuck, the rest of the process fine) and a livelock (actively scheduled, not blocked) are both silent to it, and silent to `go test -race` too, which proves only the absence of data races. Neither is found by a crash — both are found only by behavioral/load testing and a `pprof` goroutine dump. Full step-by-step incident-response runbook, what to check first, and how to read a goroutine-dump stack trace: `references/deadlock-livelock-starvation-runbook.md`. Confirmed with a "lock order" unit test on the shipped code, not inferred from one snapshot; `go-chaos-test`'s lock-order experiment runs the same code under contention.
 
 ---
 
@@ -145,7 +145,7 @@ Three distinct failure modes, each different from a goroutine leak (unbounded, n
 | Channel discipline | Sender closes once; buffer size is a measured, stated bound | Receiver closes; an arbitrary huge buffer |
 | Memory-aware fan-out | Worker count derived from CPU-bound vs I/O-bound formula, validated by load test | "Big enough" worker count picked by feel |
 | Race-free, repeatedly | `go test -race -count=N` clean, not just a single green run | One clean `-race` run trusted as proof |
-| Deadlock/livelock awareness | Diagnosed via the runbook + a chaos experiment, not inferred from a hunch | Assuming `-race` or the runtime detector would have caught a stuck/spinning goroutine |
+| Deadlock/livelock awareness | Diagnosed via the runbook + a lock-order test on the shipped code, not inferred from a hunch | Assuming `-race` or the runtime detector would have caught a stuck/spinning goroutine |
 
 ---
 

@@ -15,7 +15,7 @@ description: >
   documented error response, retiring an endpoint after its sunset, buf
   breaking for gRPC, or a Consumer-Driven Contract with a partner. Produces
   python-contract-test.
-version: 2.0.0
+version: 2.0.1
 phase: implement
 owner: test-strategist
 created: 2026-07-31

@@ -84,15 +84,18 @@ class AsyncpgUnitOfWork:
     """Owns exactly one asyncpg transaction. Rollback is the default.
     Construct one per use-case call: it is not safe to share between coroutines."""
 
-    def __init__(self, pool: asyncpg.Pool) -> None:
+    def __init__(self, pool: asyncpg.Pool, *, acquire_timeout: float = 5.0) -> None:
+        # Without a timeout acquire() waits forever, so a too-small pool shows only as
+        # latency. 5 s is an example: set it from the service's latency target.
         self._pool = pool
+        self._acquire_timeout = acquire_timeout
         self._commit_requested = False
         self._events: list[DomainEvent] = []
 
     async def __aenter__(self) -> "AsyncpgUnitOfWork":
         self._commit_requested = False
         self._events = []
-        self._conn = await self._pool.acquire()
+        self._conn = await self._pool.acquire(timeout=self._acquire_timeout)  # TimeoutError
         try:
             self._tx = self._conn.transaction()
             await self._tx.start()

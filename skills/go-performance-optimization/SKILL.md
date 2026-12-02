@@ -23,7 +23,7 @@ description: >
   references/benchmark-writing-standard.md). Used by the backend-engineer
   during Implement whenever code is being optimized for allocation count, GC
   pressure, or execution time.
-version: 2.0.0
+version: 2.1.0
 phase: implement
 owner: backend-engineer
 created: 2026-06-25
@@ -46,7 +46,7 @@ The governing rule, ahead of every technique below: **measure first.** A profile
 
 ## Boundary With Sibling Skills — Read Before Reaching for a Reference
 
-This skill owns the **optimization workflow methodology**: profiling, algorithmic-complexity reasoning, which allocation technique to apply and when, and proving a change helped. Three adjacent skills own non-overlapping pieces this skill cites, not restates: `go-concurrency-patterns` owns concurrency-*specific* memory costs (goroutine stack cost, worker-pool sizing, channel-buffer tradeoffs) and goroutine-dump stack-trace interpretation for a live incident; `go-makefile` owns the single-run, dev-time `bench` target (quick, noisy, directional only — never evidence for the gate below); `go-performance-test` owns the CI-gated, statistically-valid `benchstat`-vs-baseline regression gate on every subsequent change, where this skill's benchmarks prove one specific PR helped.
+This skill owns the **optimization workflow methodology**: profiling, algorithmic-complexity reasoning, which allocation technique to apply and when, and proving a change helped. Three adjacent skills own non-overlapping pieces this skill cites, not restates: `go-concurrency-patterns` owns concurrency-*specific* memory costs (goroutine stack cost, worker-pool sizing, channel-buffer tradeoffs) and goroutine-dump stack-trace interpretation for a live incident; `go-makefile` owns the single-run, dev-time `bench` target (quick, noisy, directional only — never evidence for the gate below); `go-performance-test` owns the side-by-side comparison of old and new code and its verdict on later changes (report-only on pull requests, blocking before a release), where this skill's benchmarks prove one specific PR helped.
 
 ---
 
@@ -83,7 +83,7 @@ Full standard, the generalized-rule reasoning, and every worked example: `refere
 
 ## Benchmark-Writing Standard
 
-Every performance-critical function gets a `func BenchmarkX(b *testing.B)` with setup outside the timed loop, `b.ResetTimer()` immediately after, and **`b.ReportAllocs()` always on** — allocation count is often a better signal than wall time, since it drives GC pressure. Compare before/after with `benchstat old.txt new.txt` over `-count=10` runs; read the `p=` value, and treat a `~`-marked delta as no change, not a win. Full conventions and the precise, non-duplicating boundary with `go-makefile`'s single-run target and `go-performance-test`'s CI gate: `references/benchmark-writing-standard.md`.
+Every performance-critical function gets a `func BenchmarkX(b *testing.B)` in a `//go:build perf` file, with setup before a `for b.Loop()` loop and **`b.ReportAllocs()` always on** — allocation count is often a better signal than wall time, since it drives GC pressure. Compare before/after with `benchstat old.txt new.txt` over `-count=10` runs; read the `p=` value, and treat a `~`-marked delta as no change, not a win. Full conventions and the precise, non-duplicating boundary with `go-makefile`'s single-run target and `go-performance-test`'s comparison: `references/benchmark-writing-standard.md`.
 
 ---
 
@@ -104,7 +104,7 @@ Every performance-critical function gets a `func BenchmarkX(b *testing.B)` with 
 | `sync.Pool` correctness | Reset on get/before put; never retained after put; profile-justified | Stale state leaking across reuses; retained references; cargo-cult pooling |
 | Interface boxing avoided on hot paths | Concretely-typed hot-path signatures | `fmt`/`any`-boxing in a tight loop |
 | `strings.Builder` used | Loop-built strings use `Builder`, `Grow` when estimable | `+=`/`fmt.Sprintf` concatenation in a loop |
-| Benchmark hygiene | `ReportAllocs`, `ResetTimer` after setup, deterministic, result not elided | Setup timed; nondeterministic; result silently optimized away |
+| Benchmark hygiene | `perf` build tag, `b.Loop`, `ReportAllocs`, setup before the loop, deterministic | Setup timed; nondeterministic; result silently optimized away |
 | `unsafe` gated | Benchmarked, reviewed, commented | `unsafe` for unproven micro-gains |
 
 ---

@@ -8,7 +8,7 @@ description: >
   multiwindow policy that alerting builds on, and the review cadence that keeps
   targets honest. Turns the NFR specification into measurable, enforceable
   operational targets. Used by the platform-engineer during Deploy.
-version: 1.2.1
+version: 1.3.0
 phase: deploy
 owner: platform-engineer
 created: 2026-07-20
@@ -16,7 +16,7 @@ tags: [deploy, observability, slo, sli, error-budget, burn-rate, reliability, do
 produces: [service-slo-record, platform-slo-record]
 domain: observability
 status: stable
-related: [dora-metrics, nfr-specification, prometheus-metrics-design, alerting-rules-design, go-load-test]
+related: [dora-metrics, nfr-specification, prometheus-metrics-design, alerting-rules-design, go-load-test, python-load-test]
 ---
 
 # SLO Definition
@@ -33,7 +33,7 @@ Three terms, used exactly (canonical glossary):
 - **Service Level Objective (SLO)** — a target value or range for an SLI. SLOs are the internal target.
 - **Service Level Agreement (SLA)** — the formal external contract with a customer, with penalties for breach. The SLA is always *looser* than the SLO, so the internal target trips first and there is room to react before money is owed.
 
-The chain through the factory: `nfr-specification` (Ideate) states the reliability requirements as availability and latency quality-attribute scenarios → this skill formalises them as SLIs and SLOs → `prometheus-metrics-design` computes the SLIs as recorded series → `alerting-rules-design` pages on budget burn → `go-load-test` verifies the targets hold under peak load before release.
+The chain through the factory: `nfr-specification` (Ideate) states the reliability requirements as availability and latency quality-attribute scenarios → this skill formalises them as SLIs and SLOs → `prometheus-metrics-design` computes the SLIs as recorded series → `alerting-rules-design` pages on budget burn → `go-load-test` or `python-load-test` verifies the targets hold under peak load before release, with a verdict run in the product's designated performance environment.
 
 ---
 
@@ -79,7 +79,7 @@ The freshness SLI is measured from the Domain Event timestamps the pipeline alre
 The method, in order:
 
 1. **Start from the user journey.** What does a compliance officer actually tolerate? A dashboard whose classifications are 15 minutes stale is fine; 4 hours stale undermines an audit. The `nfr-specification` captures this — the SLO formalises it.
-2. **Measure current performance first.** Run the service under realistic load (`go-load-test`) and take the achieved baseline. An SLO set above what the architecture can deliver is a standing false alarm.
+2. **Measure current performance first.** Run the service under realistic load (`go-load-test`, `python-load-test`) and take the achieved baseline from a verdict run in the designated performance environment (any other system needs the product owner's signed impact statement). The run in the throwaway cluster is indicative only and gives no baseline for a target; until an environment is approved, record the baseline as not yet measured. An SLO set above what the architecture can deliver is a standing false alarm.
 3. **Set the target just tight enough to protect the journey.** Each extra nine roughly multiplies cost and constrains change: 99.5% allows ~3.4 h/month of bad minutes; 99.99% allows ~4 minutes — the latter demands multi-zone redundancy the frugal posture and a B2B SaaS audience do not justify at MVP.
 4. **Derive the SLA from the SLO, looser.** Internal 99.5% might back an external 99.0% commitment.
 5. **Treat the remaining budget as fuel for change.** Budget left over is spent on deploys, migrations, and Canary Deployment experiments — not banked.
@@ -196,7 +196,7 @@ An SLO nobody reviews decays into either a false comfort (always green, protecti
 | Budget arithmetic | Budget computed in time and requests; spend policy written | Target with no stated consequence when exhausted |
 | SLO vs SLA | SLA looser than SLO; both documented | Terms used interchangeably; SLA equals SLO |
 | Measurability | Each SLI is a recorded Prometheus series (`prometheus-metrics-design`) | SLI that no existing metric can compute |
-| Enforcement chain | Burn-rate windows declared; wired to `alerting-rules-design`; verified by `go-load-test` | SLO document disconnected from alerts and tests |
+| Enforcement chain | Burn-rate windows declared; wired to `alerting-rules-design`; verified by a `go-load-test` or `python-load-test` verdict run (the indicative tier verifies no target) | SLO document disconnected from alerts and tests |
 | Review | Cadence with owner and dates | Set-and-forget targets |
 | Delivery performance | DORA four metrics present alongside reliability SLOs; instrumentation sources named | Service SLO document with no delivery-performance section |
 | Platform SLOs | CI P95, pipeline availability, environment provisioning targets defined in platform record | Platform capabilities with no SLO |
@@ -218,6 +218,4 @@ An SLO nobody reviews decays into either a false comfort (always green, protecti
 
 ## Output Format
 
-Produces two artifacts per product: a **service SLO record** (one per product, covering every service) and a **platform SLO record** (one per platform, covering CI, CD, and environment provisioning). Each service also records its DORA delivery-performance targets in the service SLO record under a separate section.
-
-For the full document templates, field-by-field guidance, and a worked example showing both records together, see `references/slo-output-template.md`.
+Produces two artifacts per product: a **service SLO record** (one per product, covering every service) and a **platform SLO record** (one per platform, covering CI, CD, and environment provisioning). Each service also records its DORA delivery-performance targets in the service SLO record under a separate section. For the full document templates, field-by-field guidance, and a worked example showing both records together, see `references/slo-output-template.md`.

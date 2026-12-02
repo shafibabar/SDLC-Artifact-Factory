@@ -29,9 +29,11 @@
 # fixtures) are not code and are not listed. __pycache__ is skipped.
 #
 # Any non-zero exit blocks the build.
-# Exit 0 = every line and branch ran; 1 = a gap; 2 = no result (usage, failed
-# or deselected tests, no tests, no report, unmeasured file, unapproved
-# exclusion): nothing to waive.
+# Exit 0 = every line and branch ran; 1 = a gap with a failing measure at 90% or
+# below (no waiver); 2 = no result (usage, failed or deselected tests, no tests,
+# no report, unmeasured file, unapproved exclusion): nothing to waive; 3 =
+# WAIVER-NEEDED: every failing measure is above 90%; blocks until the product
+# owner reviews it.
 set -uo pipefail
 exec python3 -I - "$@" <<'PY'
 import ast, datetime, hashlib, json, os, re, shutil, subprocess, sys, tempfile
@@ -265,16 +267,17 @@ if unapproved:
     die("lines are left out without the product owner's approval. The counts above are not a verdict.")
 if st == 0:
     die("no statements left to measure")
-failed = False
+failed = refused = False
 for name, covered, total in (("line", sc, st), ("branch", bc, bt)):
     if covered < total:
         failed = True
         waivable = covered * 10 > total * 9
+        refused = refused or not waivable
         print(f"FAIL ({name}): the gate is 100%. "
               + ("Above 90%: the product owner may waive this result after review."
                  if waivable else "90% or below: no waiver."))
 if failed:
-    sys.exit(1)
+    sys.exit(1 if refused else 3)
 print("PASS: every measured line and branch ran"
       + (f". NOT measured, by approved exception: {', '.join(sorted(approved_files))}" if approved_files else ""))
 PY

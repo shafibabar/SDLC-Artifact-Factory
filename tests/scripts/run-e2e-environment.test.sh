@@ -69,6 +69,7 @@ cat > "$TMP/bin/kubectl" <<'FAKE'
 #!/bin/bash
 echo "kubectl $*" >> "$FAKE/calls"
 case " $* " in
+  *" get namespace "*) [ -f "$FAKE/namespace-exists" ] && exit 0; exit 1 ;;
   *" get deployment "*" -o name "*) echo "deployment.apps/app" ;;
   *" get pods "*" -o name "*) echo "pod/app-1" ;;
   *" version "*) echo "Client Version: v1.37.0 fake" ;;
@@ -144,6 +145,11 @@ echo "v3.22.1" > "$FAKE/helm-version"
 run_script 2 "Helm 3 on the machine"
 said "names the Helm version" "Helm v3.22.1 found; this script needs Helm 4"
 refuse "nothing was created under Helm 3" "create cluster" "$FAKE/calls"
+scenario badpss "true"
+echo 'E2E_POD_SECURITY="none"' >> "$FAKE/product/tests/e2e/e2e.conf"
+run_script 2 "an unknown Pod Security Standard"
+said "names the allowed levels" "E2E_POD_SECURITY must be baseline, restricted or privileged"
+refuse "nothing was created for an unknown level" "create cluster" "$FAKE/calls"
 scenario badid "true"
 RUN_ID="Bad_ID" run_script 2 "a run id that is not a valid cluster name"
 
@@ -159,6 +165,7 @@ calls = open(sys.argv[1]).read().splitlines()
 def first(text):
     return next(i for i, c in enumerate(calls) if text in c)
 order = [first("kind create cluster"), first("kind load docker-image orders:e2e web-shell:e2e"),
+         first("create namespace shop"), first("label --overwrite namespace shop"),
          first("upgrade --install postgres"), first("upgrade --install orders"),
          first("create configmap e2e-run-marker"), first("kind delete cluster")]
 sys.exit(0 if order == sorted(order) else 1)
@@ -170,6 +177,8 @@ expect "kind delete names cluster and kubeconfig" "^kind delete cluster --name e
 refuse "the kubeconfig is not under the home folder" "--kubeconfig $FAKE/home" "$FAKE/calls"
 refuse "nothing switches a context" "use-context|set-context" "$FAKE/calls"
 expect "Helm waits explicitly" "upgrade --install orders charts/orders -n shop --create-namespace -f tests/e2e/values/orders.yaml --wait=watcher --wait-for-jobs --timeout 180s" "$FAKE/calls"
+expect "the namespace is created before the releases" "^kubectl --kubeconfig [^ ]* --context kind-e2e-t1 create namespace shop$" "$FAKE/calls"
+expect "the namespace enforces the baseline Pod Security Standard by default" "label --overwrite namespace shop pod-security.kubernetes.io/enforce=baseline$" "$FAKE/calls"
 refuse "no rollback that would remove the evidence" "rollback-on-failure|atomic" "$FAKE/calls"
 expect "each workload's rollout is awaited" "rollout status deployment.apps/app -n shop --timeout 180s" "$FAKE/calls"
 expect "ports are published on loopback only" 'listenAddress: "127.0.0.1"' "$FAKE/kind-config.yaml"
@@ -186,6 +195,14 @@ expect "the run record lists the suites" "suite passed" "$FAKE/evidence/run.txt"
 refuse "the cluster is gone" "e2e-t1" "$FAKE/clusters"
 refuse "no evidence is collected on success" "logs " "$FAKE/calls"
 if [[ ! -e "$FAKE/home/.kube" ]]; then echo "PASS: nothing written under the home folder"; else echo "FAIL: ~/.kube was created"; FAILURES=$((FAILURES + 1)); fi
+
+# ------------------------------------------------------ Pod Security level
+scenario restricted "true"
+echo 'E2E_POD_SECURITY="restricted"' >> "$FAKE/product/tests/e2e/e2e.conf"
+touch "$FAKE/namespace-exists"
+run_script 0 "a configured level on a namespace that already exists"
+expect "the configured level is enforced" "label --overwrite namespace shop pod-security.kubernetes.io/enforce=restricted$" "$FAKE/calls"
+refuse "an existing namespace is not created again" "create namespace" "$FAKE/calls"
 
 # ----------------------------------------------------------- failing suite
 scenario suite-fails 'exit 1

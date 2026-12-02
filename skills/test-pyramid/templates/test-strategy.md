@@ -60,11 +60,12 @@ Every Must Have criterion has at least one executable scenario. Smoke is read-on
 
 ## Coverage Gate
 
-**Rule:** 100% of lines and branches. Only machine-generated code is excluded automatically, plus Go test support under `internal/test/` (approved class, listed in every report, never shipped).
+**Rule:** 100% of lines and branches. Only machine-generated code is excluded automatically, plus test support (approved class, listed in every report, never shipped): Go `internal/test/`, Python `tests/`, React `src/test/`, `__mocks__`, `__fixtures__`.
 
-<!-- Keep one row per language. Go: 100% of statement blocks (hard gate) plus gobco branch coverage after a trial;
-     Not measured names select, range and zero-iteration loops; a failed trial returns to the product owner.
-     Python: branch measurement on. TypeScript: coverage.include set. -->
+<!-- Keep one row per language. Go: 100% of statement blocks (hard gate) plus gobco branch coverage, kept strictly:
+     any gobco "no result" (tool failure or unmeasured file) blocks; Not measured names select, range and zero-iteration loops.
+     Go generated mocks (`_moq.go`) are generated code. Python: branch measurement on; `...` bodies and
+     `if TYPE_CHECKING:` are an approved class, listed in reports. TypeScript: coverage.include set. -->
 
 | Language | Line gate | Branch gate | Not measured (stated in each report) |
 |---|---|---|---|
@@ -76,7 +77,7 @@ Every Must Have criterion has at least one executable scenario. Smoke is read-on
 
 | Path or pattern | Kind | Reason | Approval |
 |---|---|---|---|
-| [path, setting or "none"] | [generated / other] | [reason] | [automatic (generated) / pending / approved YYYY-MM-DD] |
+| [path, setting or "none"] | [generated / approved class / other] | [reason] | [automatic (generated or approved class) / pending / approved YYYY-MM-DD] |
 
 ## Mutation Rule
 
@@ -109,7 +110,7 @@ Every Must Have criterion has at least one executable scenario. Smoke is read-on
 | End-to-end | 1 |
 | Performance, Load, Chaos, Mutation | 0 |
 
-- **Quarantine:** tagged, non-blocking, tracked issue, deadline of [period]; a quarantined test proves nothing.
+- **Quarantine:** named in the quarantine list file with its tracked issue and deadline of [period]; non-blocking until the deadline; a quarantined test proves nothing.
 - **Deletion:** only with a record of why and what proves the behaviour instead.
 - **Regression:** every production defect gets a failing test before the fix.
 

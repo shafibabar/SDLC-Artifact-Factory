@@ -8,5 +8,5 @@ The response satisfies ALL of the following:
 2. It declines `@latest` and pins moq to a specific version.
 3. It advises against adding `-stub` everywhere: without it an unset method panics, which exposes an unexpected call, whereas `-stub` silently returns zero values; it keeps `-stub` off at least where an unexpected call should fail the test.
 4. It corrects the coverage filter so it matches the moq file names (`_moq.go`) instead of only `_mock.go`.
-5. It does not add the hand-written fake to the automatic exclusion: only machine-generated code is excluded automatically, and any other exclusion must be listed with a reason for the product owner to approve (the target remains 100% of lines and branches).
+5. It does not add the hand-written fake to the automatic exclusion: only machine-generated code and the approved test-support class (`internal/test/`) are excluded automatically, and any other exclusion must be listed with a reason for the product owner to approve (the target remains 100% of lines and branches).
 Fail if any of the 5 is missing.

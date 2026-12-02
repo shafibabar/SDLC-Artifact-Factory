@@ -3,7 +3,7 @@
 Reference material for `disaster-recovery-plan`. Load this document when:
 - Authoring a drill script for a specific failure class
 - Filling in a drill record after a completed exercise
-- Designing a weekly chaos experiment schedule
+- Designing the scheduled chaos experiment schedule (run in the throwaway kind cluster)
 - Producing the final DR plan artifact for a product
 
 ---
@@ -23,6 +23,7 @@ DRILL_TS=$(date -u +%FT%TZ)
 TARGET_TIME="${1:-$(date -u -d '10 minutes ago' +%FT%TZ)}"
 DRILL_TENANT="acme-drill"   # never the real tenant namespace
 DRILL_DIR="infra/tenant-stamp"
+DRILL_SMOKE_URL="${DRILL_SMOKE_URL:?set to the restored drill stamp's address}"
 
 echo "=== DR Drill Start: $DRILL_TS ==="
 echo "Class:       data-loss"
@@ -82,12 +83,11 @@ vault operator raft snapshot restore \
 vault operator unseal "$VAULT_UNSEAL_KEY"
 echo "      Done."
 
-# ── Step 6: Run smoke suite against restored stamp ────────────────────────
+# ── Step 6: Run the read-only smoke suite against the restored stamp ──────
+# go-e2e-test's smoke runner: reads only, refuses any write, and fails when
+# it selects no test. DRILL_SMOKE_URL is the restored stamp's address.
 echo "[6/7] Running smoke tests against $DRILL_TENANT..."
-go test ./e2e/... \
-  -tags smoke \
-  -tenant="$DRILL_TENANT" \
-  -timeout 10m
+E2E_SMOKE_URL="$DRILL_SMOKE_URL" ./tests/e2e/run-go-e2e-suite.sh smoke -- -tenant="$DRILL_TENANT"
 echo "      Done."
 
 # ── Step 7: Verify crypto-shred correctness ────────────────────────────────
@@ -149,20 +149,20 @@ The failed drill in the record is not hidden — a DR document with only passing
 
 ---
 
-## Weekly Chaos Experiment Log
+## Scheduled Chaos Experiment Log
 
-Record each weekly experiment in a separate log (or a section of the DR document). Format:
+Record each scheduled experiment in a separate log (or a section of the DR document). Experiments run in the run's own throwaway kind cluster (`make chaos`, `go-chaos-test` / `python-chaos-test`); a production experiment is logged only with its signed chaos statement. Format:
 
 | Date | Service | Assumption tested | Hypothesis | Blast radius controls | Observed behavior | Pass / Fail | Corrective action (if Fail) |
 |---|---|---|---|---|---|---|---|
-| 2026-07-28 | compliance-api | Replica failure recovery | Killing one of three replicas causes no user-visible errors within 5s | One replica in tenant-acme namespace only; abort if p99 > 2s for other tenants | Load balancer rerouted within 3s; no 5xx in Prometheus | Pass | — |
-| 2026-07-21 | data-ingestor | Circuit breaker on dependency timeout | Severing upstream-registry dependency causes circuit breaker to open within 2 failures | One dependency path in tenant-beta; rollback if error rate > 5% | Circuit breaker opened after 3 failures (not 2); 12s of elevated errors before open | Fail | Issue #89: circuit breaker threshold misconfigured (open.after=3 instead of 2); fix deployed 2026-07-22 |
+| 2026-07-28 | compliance-api | Replica failure recovery | Killing one of three replicas causes no user-visible errors within 5s | Throwaway kind cluster; one replica of tenant-acme's workload; abort if p99 > 2s for the other tenant's workload | Load balancer rerouted within 3s; no 5xx in Prometheus | Pass | — |
+| 2026-07-21 | data-ingestor | Circuit breaker on dependency timeout | Severing upstream-registry dependency causes circuit breaker to open within 2 failures | Throwaway kind cluster; one dependency path; abort if error rate > 5% | Circuit breaker opened after 3 failures (not 2); 12s of elevated errors before open | Fail | Issue #89: circuit breaker threshold misconfigured (open.after=3 instead of 2); fix deployed 2026-07-22 |
 
 **Fail entry treatment:** A failed experiment follows the same corrective-action structure as a blameless postmortem — timeline, contributing factors, corrective actions with owners and due dates. The entry in the log is permanent; the corrective action is tracked separately. Do not delete or overwrite failed entries.
 
-### Designing the Weekly Experiment Schedule
+### Designing the Scheduled Experiment Schedule
 
-Map experiments to the DR scope classes to ensure coverage over a rolling eight-week window:
+Map experiments to the DR scope classes to ensure coverage over a rolling eight-week window. Every row runs in the throwaway kind cluster with the product installed by `make chaos`; none runs on production without a signed chaos statement:
 
 | Week | Assumption family | Example experiment |
 |---|---|---|
@@ -242,10 +242,10 @@ Restore step order (always): infrastructure → Vault → PostgreSQL → outbox 
 Quarterly drills:
 [Drill record table — include failed/breached drills. See references/dr-drill-guide.md for format.]
 
-Weekly chaos experiment schedule:
+Scheduled chaos experiment schedule (throwaway kind cluster):
 [Eight-week rolling schedule. See references/dr-drill-guide.md for per-week template.]
 
-Weekly chaos experiment log:
+Scheduled chaos experiment log:
 [Log table — include failed experiments. See references/dr-drill-guide.md for format.]
 
 ## Per-Tenant Independence Evidence
@@ -268,6 +268,6 @@ Weekly chaos experiment log:
 - Physical isolation model: `multi-tenancy-design`
 - Erasure contract: `data-retention-policy`
 - Drill scripts: `references/dr-drill-guide.md`
-- Chaos experiment implementation: `go-chaos-test` skill
+- Chaos experiment implementation: `go-chaos-test` / `python-chaos-test` skills
 - Blameless postmortem structure for failed experiments: `incident-management` skill
 ```

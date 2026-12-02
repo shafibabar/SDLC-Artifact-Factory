@@ -25,7 +25,7 @@ the same reasoning that chose `chi` over gin/echo and `pgx` over `database/sql`.
 [project]
 name = "dataasset-service"
 version = "0.1.0"
-requires-python = ">=3.12"
+requires-python = ">=3.14"
 dependencies = [
     "fastapi>=0.115",
     "uvicorn[standard]>=0.32",
@@ -49,7 +49,7 @@ dev = [
 
 # ---- ruff: lint + format in one tool ----------------------------------------
 [tool.ruff]
-target-version = "py312"
+target-version = "py314"
 line-length = 100
 
 [tool.ruff.lint]
@@ -64,7 +64,7 @@ select = ["E", "F", "I", "UP", "B", "ASYNC", "RUF"]
 
 # ---- mypy: the mandatory type gate ------------------------------------------
 [tool.mypy]
-python_version = "3.12"
+python_version = "3.14"
 strict = true                 # the whole strict bundle on by default
 warn_unreachable = true
 warn_redundant_casts = true
@@ -114,7 +114,7 @@ fails.
 ```makefile
 freshness:
 	uv lock                       # recompute uv.lock from pyproject.toml
-	uv run python -m app.codegen  # regen the OpenAPI client / models
+	uv run python -m classification.codegen  # regen the OpenAPI client / models
 	git diff --exit-code          # non-empty diff => committed artifacts were stale
 ```
 
@@ -124,7 +124,7 @@ dependencies. The next person to run `make install` (or `uv lock`) gets a surpri
 not author and cannot easily attribute. The freshness gate makes staleness fail *the PR that
 introduced it*, where it is cheap to fix, instead of ambushing an unrelated teammate later. This is
 the identical rule the Go roster enforces with its own trailing `git diff --exit-code`; only the
-generators (`uv lock`, `python -m app.codegen`) differ from Go's (`go mod tidy`, `go generate`).
+generators (`uv lock`, `python -m classification.codegen`) differ from Go's (`go mod tidy`, `go generate`).
 
 ---
 
@@ -147,14 +147,14 @@ jobs:
       # Install uv (pinned) — the only tool the runner needs; uv provisions
       # the exact Python version and every dev dependency from uv.lock.
       - name: Install uv
-        uses: astral-sh/setup-uv@v4
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
-          version: "0.5.11"        # pinned, never @latest — an upstream uv
+          version: "0.13.10"       # pinned, never @latest — an upstream uv
                                    # release must not fail an unrelated PR
           enable-cache: true
 
       - name: Pin Python
-        run: uv python install 3.12
+        run: uv python install 3.14.4
 
       # The entire quality gate is one line. Every check — ruff, mypy, pytest,
       # coverage gate, freshness — runs through the SAME Makefile targets a developer
@@ -164,12 +164,12 @@ jobs:
 ```
 
 The whole point is the last step. A pipeline that instead wrote `run: ruff check .` then
-`run: mypy app` then `run: pytest --cov ...` would be maintaining a *second* definition of the gate
+`run: mypy src/classification` then `run: pytest --cov ...` would be maintaining a *second* definition of the gate
 that inevitably drifts from the Makefile — a flag added locally but not in YAML, or vice versa —
 and reintroduces exactly the "passes locally, fails in CI" gap the CI-Parity Principle exists to
 close. One definition, in the Makefile; CI is a thin caller.
 
-`astral-sh/setup-uv` is pinned to an exact version for the same reason `go-makefile` pins
+`astral-sh/setup-uv` is pinned by commit SHA (and uv to an exact version) for the same reason `go-makefile` pins
 `golangci-lint`: a floating `@latest` lets an upstream tool release fail a PR that changed nothing,
 turning an unrelated dependency's release schedule into a source of red builds.
 

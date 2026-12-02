@@ -21,8 +21,10 @@
 # imports that folder, or a file in it is package main. Not detected: imports from
 # nested modules, and shipped logic copied into the folder that nothing imports.
 # Any non-zero exit blocks the build.
-# Exit 0 = all measured outcomes seen; 1 = a gap; 2 = no result for at least
-# one package: nothing to waive.
+# Exit 0 = all measured outcomes seen; 1 = a gap at 90% or below (no waiver), or
+# shipped code reaches into test support; 2 = no result for at least one package:
+# nothing to waive; 3 = WAIVER-NEEDED: a gap above 90% that blocks until the
+# product owner reviews it.
 set -uo pipefail
 exec python3 -I - "$@" <<'PY'
 import datetime, json, os, re, shutil, subprocess, sys, tempfile
@@ -247,10 +249,11 @@ if broken:
           "Never report statement coverage only.")
     sys.exit(2)
 if gaps:
+    waivable = covered * 10 > total * 9
     print("FAIL: the gate is 100% of measured branches. "
           + ("Above 90%: the product owner may waive this result after review."
-             if covered * 10 > total * 9 else "90% or below: no waiver."))
-    sys.exit(1)
+             if waivable else "90% or below: no waiver."))
+    sys.exit(3 if waivable else 1)
 print(("PASS: every measured outcome was seen" if total else
        "PASS: no measured package holds a condition (0/0 checked against the source)")
       + (f". NOT measured, by approved exception: {', '.join(sorted(approved))}" if approved else ""))

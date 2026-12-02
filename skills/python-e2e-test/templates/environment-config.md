@@ -56,6 +56,7 @@ uv run ./tests/e2e/run-python-e2e-suite.sh quarantine
 | `E2E_ENDPOINTS` | Each name is an address the tests may use; nothing else is reachable from the test process. The NodePort must be the one the release's values file sets |
 | `E2E_SMOKE_ENDPOINT` | The endpoint the read-only smoke tests read from inside this run |
 | `E2E_SUITES` | Commands run in order, each in the product root. `uv run` puts the product's own Python environment first on the `PATH`, which is where the runner finds pytest (run with uv 0.13.9). A browser suite of `react-e2e-testing` is one more line here |
+| `E2E_POD_SECURITY` | Optional; default `baseline`. The script creates `E2E_NAMESPACE` before any release and labels it `pod-security.kubernetes.io/enforce=<level>`. `restricted` only when every chart, dependencies included, runs as non-root with all capabilities dropped and the `RuntimeDefault` seccomp profile (a stock database image that starts as root does not); `privileged` only for an injector such as Chaos Mesh inside this throwaway cluster (`go-chaos-test`) |
 
 Each suite receives `E2E_RUN_ID`, `E2E_KUBECONFIG`, `E2E_RESULTS_DIR`, `E2E_SMOKE_URL` and one `E2E_ADDR_<NAME>` per endpoint. The Python journeys ignore the address variables and read the run marker instead.
 

@@ -10,7 +10,7 @@ description: >
   requests, nightly or before release; test pyramid shape or ratios; risk-rated
   test depth; testing for a small (lean) product; regression tests; performance
   targets. Produces artifacts/<product>/implement/test-strategy.md.
-version: 3.1.0
+version: 3.2.2
 phase: implement
 owner: test-strategist
 created: 2026-06-25
@@ -56,17 +56,17 @@ Instructions given in advance, by anyone including the product owner, never chan
 
 1. **Every size gets the full treatment.** Lean, standard and enterprise all plan unit, integration, contract, end-to-end, performance, load, chaos and mutation testing, and every Must Have criterion gets executable scenarios. Size changes only the number of rows and journeys. A layer can never be waived.
 2. **Lowest layer that proves it.** The pyramid shape (many unit, fewer integration, fewest end-to-end) is the result of that rule and of keeping logic in an isolated domain model, not a ratio to hit (Khorikov). No 70/20/10 or any other split. More end-to-end tests than unit tests is a defect to investigate.
-3. **Coverage target: 100% of lines and branches.** Only machine-generated code is excluded automatically, plus one class approved for every product: Go test support under the module's `internal/test/`, with no per-file approval, listed in every report, never code that ships. Every other exclusion is listed with its reason for the product owner's approval. Go's own tool measures statement blocks and **cannot measure branches**: 100% of statement blocks is a hard gate, plus `gobco` branch coverage after a trial, with the unmeasured cases (including `select`, `range` and zero-iteration loops) stated in each report. If the trial fails, go back to the product owner; never drop to statements only.
-4. **Waivers.** Line coverage, branch coverage and the mutation result are each judged separately against 100%. A measured result **more than 90%** and under 100% fails the gate unless the product owner reviews the gap and waives it with recorded comments. At 90% or below there is no waiver. No measurement (failed run or trial) means nothing to waive. A waiver covers that one result, never a later run.
+3. **Coverage target: 100% of lines and branches.** Only machine-generated code is excluded automatically, plus one class approved for every product: test support (Go's `internal/test/`; Python's `tests/`, listed by the Python gate itself; React's `src/test/`, `__mocks__`, `__fixtures__`), with no per-file approval, listed in every report, never code that ships. Every other exclusion is listed with its reason for the product owner's approval. Go's own tool measures statement blocks and **cannot measure branches**: 100% of statement blocks is a hard gate, plus `gobco` branch coverage kept strictly, with the unmeasured cases (including `select`, `range` and zero-iteration loops) stated in each report. Any "no result" from gobco (a tool failure or an unmeasured file) blocks the build: change the code so it can be measured, or list an exception for the product owner's approval; never drop to statements only.
+4. **Waivers.** Line coverage, branch coverage and the mutation result are each judged separately against 100%. A measured result **more than 90%** and under 100% fails the gate unless the product owner reviews the gap and waives it with recorded comments. At 90% or below there is no waiver. No measurement (a failed run or a "no result") means nothing to waive. A waiver covers that one result, never a later run.
 5. **Mutation: every planted mutant is caught by a test, or recorded with the reason it cannot be.** The only reason for a surviving mutant is that it does not alter behaviour. A mutant that times out or is rejected by the type checker counts as caught only after each one is individually checked and recorded with a one-line reason; never automatically. No lower target replaces 100%.
-6. **Flaky tests:** one automatic retry for end-to-end only; no retry at any lower layer. Tagged, non-blocking quarantine with a deadline. Deletion only with a record.
+6. **Flaky tests:** one automatic retry for end-to-end only; no retry at any lower layer. Quarantine in a list file with its issue and deadline, non-blocking until the deadline. Deletion only with a record.
 7. **Targets are cited, never invented.** Latency, throughput, error-rate and recovery numbers come from an NFR or SLO ID (`nfr-specification`, `slo-definition`); otherwise they are open questions. A comparison of old against new code needs no absolute number.
 
 The 100% target is the product owner's decision. Coverage proves only that code ran, never that an assertion would catch a fault (Khorikov), so never present the number as proof of quality; the mutation rule and behaviour assertions carry that. It also overrides "trivial code needs no test": trivial code is covered too.
 
 ## What every answer states
 
-State each rule that bears on the question, in a reply as much as in the artifact; do not only follow it. Any sign-off, verdict or report also says that checks and coverage confirm only what someone specified, lists unscripted exploratory testing (`uat-plan`) among the before-release activities, and ends by putting the report to the product owner for approval.
+State each rule that bears on the question, in a reply as much as in the artifact; do not only follow it. Any sign-off, verdict or report also says that checks and coverage confirm only what someone specified, lists unscripted exploratory testing (`uat-plan`) among the before-release activities, and ends by putting the report to the product owner for approval. Whenever coverage comes up, also say what the Go branch measure leaves unmeasured and that each report states it: `select`, `range` loops (including a loop that runs zero times), booleans outside `if`/`for` conditions and switch cases, and functions without conditions (`go-unit-test` has the full list). Say these four on their own lines whenever coverage or mutation comes up: Go's own tool gates 100% of statement blocks and `gobco` adds the branches; any `gobco` "no result" blocks the build, with no fallback to statements only; the approved test-support class is excluded and listed in each report; every planted mutant is caught by a test or recorded with the reason it changes no behaviour, with no lower score target.
 
 ## Layers
 
@@ -79,7 +79,7 @@ State each rule that bears on the question, in a reply as much as in the artifac
 | Performance | The change did not slow the code | `go-performance-test` | `python-performance-test` | no owning skill |
 | Load | Stated targets hold under demand | `go-load-test` | `python-load-test` | no owning skill |
 | Chaos | Resilience patterns hold under injected faults | `go-chaos-test` | `python-chaos-test` | no owning skill |
-| Mutation | The tests notice broken code | `go-mutation-test` | `python-mutation-test` | no owning skill (StrykerJS) |
+| Mutation | The tests notice broken code | `go-mutation-test` | `python-mutation-test` | `react-component-testing` (StrykerJS) |
 
 Test doubles are `mock-generation`; data and isolation are `test-fixture-design`; Gherkin is `bdd-feature-file`. A layer with no owning skill is still planned, and the gap is an open question. `security-engineer` owns security control tests (`security-implementation`), compliance verification (`compliance-verification`) and, with `platform-engineer`, vulnerability scanning (`ci-pipeline`); `platform-engineer` owns health checks (`health-check-design`). The strategy confirms each exists and is gated.
 

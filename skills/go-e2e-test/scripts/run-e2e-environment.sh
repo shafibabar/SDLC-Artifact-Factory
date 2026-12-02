@@ -24,6 +24,9 @@
 #   E2E_SMOKE_ENDPOINT   endpoint name the read-only smoke run addresses (optional)
 #   E2E_INSTALL_TIMEOUT  per Helm operation and per rollout (default 180s)
 #   E2E_HELM_MAJOR       Helm major version this script was proven on (default 4)
+#   E2E_POD_SECURITY     Pod Security Standard the namespace enforces: baseline
+#                        (default), restricted, or privileged (only for an
+#                        injector such as Chaos Mesh inside this cluster)
 # Environment: E2E_RUN_ID (default gh-<run id>-<attempt> on GitHub Actions,
 # else local-<time>-<pid>), E2E_EVIDENCE_DIR (default e2e-evidence).
 # Each suite gets E2E_RUN_ID, E2E_KUBECONFIG, E2E_RESULTS_DIR, E2E_ADDR_<NAME>
@@ -47,7 +50,7 @@ done
 
 E2E_NODE_IMAGE="" E2E_NAMESPACE="" E2E_BUILD="" E2E_IMAGES="" E2E_RELEASES=""
 E2E_ENDPOINTS="" E2E_SUITES="" E2E_SMOKE_ENDPOINT=""
-E2E_INSTALL_TIMEOUT="180s" E2E_HELM_MAJOR="4"
+E2E_INSTALL_TIMEOUT="180s" E2E_HELM_MAJOR="4" E2E_POD_SECURITY="baseline"
 # shellcheck disable=SC1090
 . "$CONFIG"
 for required in E2E_NODE_IMAGE E2E_NAMESPACE E2E_RELEASES E2E_ENDPOINTS E2E_SUITES; do
@@ -57,6 +60,10 @@ done
 case "$E2E_NODE_IMAGE" in
   *@sha256:*) ;;
   *) echo "ERROR: E2E_NODE_IMAGE must be pinned by digest (name:tag@sha256:...)" >&2; exit 2 ;;
+esac
+case "$E2E_POD_SECURITY" in
+  baseline | restricted | privileged) ;;
+  *) echo "ERROR: E2E_POD_SECURITY must be baseline, restricted or privileged, not '$E2E_POD_SECURITY'" >&2; exit 2 ;;
 esac
 for tool in docker kind helm kubectl python3; do
   command -v "$tool" > /dev/null 2>&1 || { echo "ERROR: $tool is not installed" >&2; exit 2; }
@@ -248,6 +255,16 @@ EOF
     # shellcheck disable=SC2086
     grouped kind load docker-image $E2E_IMAGES --name "$CLUSTER" || { echo "ERROR: image load failed" >&2; return 1; }
   fi
+
+  # The namespace exists before any release, labelled so the API server
+  # enforces a Pod Security Standard on every Pod in it (a namespace that Helm's
+  # --create-namespace makes carries no label, so nothing is enforced).
+  say "namespace $E2E_NAMESPACE enforces Pod Security Standard $E2E_POD_SECURITY"
+  if ! k get namespace "$E2E_NAMESPACE" > /dev/null 2>&1; then
+    run_k create namespace "$E2E_NAMESPACE" || { echo "ERROR: namespace $E2E_NAMESPACE could not be created" >&2; return 1; }
+  fi
+  run_k label --overwrite namespace "$E2E_NAMESPACE" "pod-security.kubernetes.io/enforce=$E2E_POD_SECURITY" \
+    || { echo "ERROR: namespace $E2E_NAMESPACE could not be labelled" >&2; return 1; }
 
   while IFS='|' read -r rel chart values; do
     [ -n "$rel" ] || continue

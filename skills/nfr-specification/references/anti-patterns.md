@@ -14,7 +14,9 @@ Self-contained reference for the `nfr-specification` skill. Read it when reviewi
 
 "P95 < 200 ms" at what concurrency, on what data, in which environment? Without load context it passes with one user and an empty database and fails in production. In the scenario format the environment is one of the six parts, so its absence is visible.
 
-**Fix:** "Source: 200 parents. Stimulus: open next week's lessons. Environment: Sunday 18:00–20:00 peak, production-sized data, staging. Response measure: P95 ≤ 1.5 s (Must), ≤ 800 ms (Plan). Verification: load test on each release candidate."
+**Fix:** "Source: 200 parents. Stimulus: open next week's lessons. Environment: Sunday 18:00–20:00 peak, production-sized data, designated performance environment. Response measure: P95 ≤ 1.5 s (Must), ≤ 800 ms (Plan). Verification: load test on each release candidate."
+
+A load test on any other system, staging included, needs the product owner's signed impact statement (`go-load-test`, `python-load-test`).
 
 ### 3. Average as target
 

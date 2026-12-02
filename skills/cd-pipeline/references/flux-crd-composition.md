@@ -216,7 +216,7 @@ Cosign, Trivy-clean.
 
 **Step 2 — Auto-commit to dev**
 
-CI's final step commits the new digest to `deploy/clusters/dev/compliance-engine.yaml`:
+CI's final step runs `pact-broker can-i-deploy --pacticipant compliance-engine --version "$GIT_SHA" --to-environment dev` (exit 1 stops here), then commits the new digest to `deploy/clusters/dev/compliance-engine.yaml`:
 
 ```yaml
 # deploy/clusters/dev/compliance-engine.yaml (after CI commit)
@@ -235,19 +235,24 @@ Flux polls, detects the change, and converges dev within 5 minutes.
 The GitHub Actions workflow `post-deploy-dev.yml` triggers on the commit:
 1. `flux get helmreleases -n data-plane compliance-engine` — waits for Ready.
 2. Calls `/readyz` on all pods.
-3. Runs smoke-tagged e2e tests.
+3. Runs the read-only smoke selection against dev through `E2E_SMOKE_URL`, for each language shipped: Go `./tests/e2e/run-go-e2e-suite.sh smoke`, Python `make e2e-smoke`, React `./e2e/run-react-e2e-suite.sh smoke` (`https` only).
 4. Queries Prometheus burn rate for a 15-minute soak window.
+5. `pact-broker record-deployment --pacticipant compliance-engine --version "$GIT_SHA" --environment dev`.
 
 All pass → opens a PR: `chore: promote compliance-engine@sha256:4be1a9f3… to staging`.
 
 **Step 4 — Staging promotion**
 
-Platform-engineer reviews and merges the staging PR. The nightly e2e and load suites
-run against staging. A 30-minute SLO soak window passes clean.
+The staging PR's required `can-i-deploy` check (`--to-environment staging`) passes, and the
+platform-engineer merges it. The nightly e2e and indicative load suites that gated it ran in
+their own throwaway kind cluster, never in staging; a load verdict runs only in the designated
+performance environment, and load on staging would need the product owner's signed impact
+statement. The read-only smoke passes, a 30-minute SLO soak window passes clean, and
+`record-deployment --environment staging` follows.
 
 **Step 5 — Canary production promotion**
 
-PR opened for `deploy/clusters/tenants/tenant-canary/`. The user approves.
+PR opened for `deploy/clusters/tenants/tenant-canary/`; its `can-i-deploy` check (`--to-environment production`) passes. The user approves. After verification, `record-deployment --environment production`.
 
 Flux converges the canary tenant. In-cluster `canary-deployment` shifts traffic:
 10% → 30-min SLO check → 50% → 30-min SLO check → 100%.

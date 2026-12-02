@@ -82,7 +82,7 @@
         "perf_regression_threshold_pct": {
           "type": "number",
           "exclusiveMinimum": 0,
-          "description": "Percentage slowdown at which the performance regression gate fails (go-performance-test, python-performance-test; default 12), e.g. 8 to tighten it."
+          "description": "Percentage slowdown at which the performance regression gate fails (go-performance-test, python-performance-test; default 10, unverified until measured), e.g. 8 to tighten it."
         }
       },
       "additionalProperties": {

@@ -7,7 +7,7 @@ description: >
   git revert, drift detection as an incident, and the secrets boundary that keeps
   credentials out of Git. Tool-agnostic model with Flux as the frugal default
   implementation. Used by the platform-engineer during Deploy.
-version: 1.2.1
+version: 1.3.0
 phase: deploy
 owner: platform-engineer
 created: 2026-07-20
@@ -103,13 +103,13 @@ Full CRD field reference, annotated YAML, and multi-controller wiring: `referenc
 
 ## Promotion by Digest
 
-The artifact never changes between environments; only the pointer to it moves. CI publishes a signed digest once (`ci-pipeline`); promotion is a pull request that updates that digest in the next environment's path:
+The artifact never changes between environments; only the pointer to it moves. CI publishes a signed digest once (`ci-pipeline`); promotion is a pull request that updates that digest in the next environment's path. **Before any promotion lands (CI's dev auto-commit included), a required check runs `pact-broker can-i-deploy --pacticipant <service> --version <commit> --to-environment <environment>` for each service whose digest changes; exit 1 refuses the promotion, and `--dry-run` (which exits 0) is never used** (D048 contract, `go-contract-test`):
 
 ```
 deploy/
 ├── clusters/
 │   ├── dev/          ← auto-committed by CI on green main
-│   ├── staging/      ← PR, merged after dev soak + nightly suites green
+│   ├── staging/      ← PR, merged after dev soak + nightly suites green (run in their own throwaway kind cluster)
 │   └── tenants/
 │       ├── tenant-canary/   ← PR, first production wave (internal tenant)
 │       ├── tenant-acme/     ← PR, wave 2 (after canary SLO check)
@@ -119,7 +119,7 @@ deploy/
 | Environment | Promotion trigger | Approval |
 |---|---|---|
 | dev | Automated commit from CI on merge to main | None — dev is disposable |
-| staging | PR raised automatically; merged when dev post-deploy checks + nightly suites are green | Platform-engineer review |
+| staging | PR raised automatically; merged when dev post-deploy checks + nightly suites are green. The nightly e2e and indicative load suites run in their own throwaway kind cluster, never in staging; a load verdict runs only in a designated performance environment the product owner approved, and load on staging needs the product owner's signed impact statement (D048) | Platform-engineer review |
 | production (per tenant) | PR per wave: canary tenant first, then fleet waves | The product owner approves the first production promotion of each release |
 
 Per-tenant directories implement the fleet-wave model from `multi-tenancy-design`.
@@ -132,8 +132,9 @@ The verification job (triggered on each promotion merge) checks, in order:
 
 1. **Reconciled** — `flux get helmreleases` reports Ready; the new digest is what is running.
 2. **Health** — every service's `/readyz` (`health-check-design`) returns ready across all replicas.
-3. **Smoke** — the smoke-tagged subset of `go-e2e-test` runs against the environment.
+3. **Smoke** — the read-only smoke selection runs against the environment through `E2E_SMOKE_URL`, for every language the product ships: Go `./tests/e2e/run-go-e2e-suite.sh smoke` (`go-e2e-test`), Python `make e2e-smoke` (`python-e2e-test`), React `./e2e/run-react-e2e-suite.sh smoke` with an `https` address (`react-e2e-testing`). Smoke tests only read; any write is refused.
 4. **SLO burn** — Prometheus burn-rate queries (`slo-definition`, `alerting-rules-design`) show no fast-burn for a soak window (30 min staging; per-wave in production).
+5. **Record the deployment** — once the deployment can no longer fail: `pact-broker record-deployment --pacticipant "$SERVICE" --version "$GIT_SHA" --environment "$ENVIRONMENT"`, so the broker knows what runs there.
 
 Any failure blocks further promotion and, in production, triggers rollback.
 
@@ -198,7 +199,7 @@ The reconciler continuously compares desired and actual state. Any divergence �
 | Git is the source of truth | Every environment fully described in the repo | State that exists only in a cluster |
 | Reconciler applies | In-cluster reconciliation; humans merge PRs | CI or humans running `kubectl apply`/`helm upgrade` |
 | Digest promotion | Environments differ only by values + digest pointer | Rebuild per environment, or tag-based promotion |
-| Verification gates | Health + smoke + SLO burn block the next stage | "Deployed" declared at apply time |
+| Verification gates | `can-i-deploy` before; health + smoke + SLO burn block the next stage; `record-deployment` after | "Deployed" declared at apply time, or no `can-i-deploy` |
 | Rollback = revert | Demonstrated revert restores previous digest | Rollback requiring manual steps or tribal memory |
 | CFR instrumented | `[ROLLBACK]` tags on revert commits; `report-rollback` step present | Rollbacks uncounted; CFR unknown |
 | Drift handling | Reverted **and** alerted as an incident | Silent revert, or drift tolerated |
