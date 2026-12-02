@@ -131,9 +131,12 @@ if [[ ! -d "$REPO_ROOT/$SUITE" ]] || [[ -z "$(find "$REPO_ROOT/$SUITE" -name pro
 fi
 command -v claude >/dev/null || { echo "claude CLI not on PATH" >&2; exit 2; }
 
-OUT="$(mktemp -t "skill-evals-$SKILL.XXXXXX.json")"
-REC_STATE="$(mktemp -t "skill-evals-$SKILL.record.XXXXXX")"
-trap 'rm -f "$OUT" "$REC_STATE"' EXIT
+# A temp folder with fixed names inside: BSD mktemp (macOS) does not fill a
+# template whose X's are followed by a suffix such as ".json" (#1533).
+WORK_DIR="$(mktemp -d "${TMPDIR:-/tmp}/skill-evals-$SKILL.XXXXXX")"
+OUT="$WORK_DIR/result.json"
+REC_STATE="$WORK_DIR/record-state"
+trap 'rm -rf "$WORK_DIR"' EXIT
 record() { python3 "$REPO_ROOT/scripts/record-eval-run.py" "$@" || true; }  # never affects the run
 echo "== evals: $SKILL  (runs=$RUNS, threshold=$THRESHOLD, cost cap \$$COST, with/without-plugin ablation)"
 FREEZE="$(freeze_status "$SKILL" "$SUITE")"
