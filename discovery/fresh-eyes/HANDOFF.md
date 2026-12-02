@@ -1,6 +1,6 @@
 # Cold start: Fresh-Eyes Wave 3 (testing), at close-out 2026-12-02
 
-All 24 testing skills are rebuilt and merged into branch `fresh-eyes/wave-3-testing`. The close-out (#1503, draft PR #1532) applied every cross-skill follow-up, re-ran the evals and is waiting for the product owner. **No Wave 3 work is on `main` until the wave branch is merged.**
+All 24 testing skills are rebuilt and merged into branch `fresh-eyes/wave-3-testing`. The close-out (#1503, PR #1532, merged into the wave branch 2026-12-02) applied every cross-skill follow-up and re-ran the evals; the PR from the wave branch to `main` is with the product owner for review. Follow-ups: #1533, #1534. **No Wave 3 work is on `main` until the wave branch is merged.**
 
 ## Where the work is
 
