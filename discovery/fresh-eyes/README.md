@@ -54,7 +54,7 @@ Plan: `~/.claude/plans/now-that-opus-5-5-transient-blossom.md`. Phases A and B a
 | C — domain waves (per-skill issues) | — | **started 2026-10-19** (Shafi's go; depth/eval budget/Go compile check decided 2026-10-12) |
 | C / Wave 1 — strategy + discovery + validation (21 skills + 2 new) | #1292 | **done** — merged to main via #1375 (53af4ce). Findings: [wave-1-findings.md](wave-1-findings.md) (50); 15 research files; decisions D045, D046; 23 skills rebuilt (PRs #1351–#1374), all clean on structure, layout and evals |
 | C / Wave 2 — domain-modeling + architecture (24 skills + 1 new) | #1376 | **done** — merged to main via #1448 (d845109); 25 skills rebuilt (#1387–#1411, #1423), 7 research files, pipeline D047. Findings: [wave-2-findings.md](wave-2-findings.md). Follow-up #1438 merged via #1449 (918b31f) |
-| C / Wave 3 — testing (24 skills) | #1450 | **close-out, 2026-12-02** — decisions D048; all 24 skills rebuilt; two eval items open for the product owner (python-unit-test, test-pyramid). Findings: [wave-3-findings.md](wave-3-findings.md). Branch `fresh-eyes/wave-3-testing`. Cold start: [HANDOFF.md](HANDOFF.md) |
+| C / Wave 3 — testing (24 skills) | #1450 | **close-out, 2026-12-02** — decisions D048; all 24 skills rebuilt; two eval follow-ups logged: #1533 (python-unit-test), #1534 (test-pyramid). Findings: [wave-3-findings.md](wave-3-findings.md). Branch `fresh-eyes/wave-3-testing`. Cold start: [HANDOFF.md](HANDOFF.md) |
 
 Phase A facts a resuming session needs:
 - Evals live at ROOT `evals/<skill>/<case>/` — `claude plugin eval` refuses dirs inside `skills/`.

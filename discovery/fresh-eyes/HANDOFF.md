@@ -19,7 +19,7 @@ All 24 testing skills are rebuilt and merged into branch `fresh-eyes/wave-3-test
 
 - **Done:** 24 skills rebuilt (sub-issues #1456 to #1502 and follow-ups #1507, #1510, #1512, #1514, #1518); close-out batches 1 to 4 (test-pyramid, pipelines and deployment, chaos/makefiles/config/performance/NFR/SLO/Python build skills, WCAG 2.2 and the small fixes); catalog and gate green.
 - **Eval re-runs after the close-out edits (#1503):** pass: bdd-feature-file, go-chaos-test, go-e2e-test, go-unit-test, mock-generation, nfr-specification, python-chaos-test, python-contract-test, python-e2e-test, python-load-test, react-e2e-testing, uat-plan.
-- **Open, product owner to decide:**
+- **Decided 2026-12-02 (option A for both) and logged as follow-ups under #1450:** #1533 `python-unit-test` (new, harder frozen cases) and #1534 `test-pyramid` (trim the brittle case `lean-plotkeeper-skip-the-heavy-testing` to five criteria). Both are merged as they are, with the facts below:
   - `python-unit-test`: all cases pass but the mean delta is about 0. The no-plugin arm answers two cases correctly because the prompts name each misconception. It needs new, harder cases, not a skill change.
   - `test-pyramid`: `lean-plotkeeper-skip-the-heavy-testing` still fails (0 of 3) after skill 3.2.2 and three grader fixes; the other two cases pass. Seven all-or-nothing criteria make it brittle.
 - **Grader changes after freeze** (each logged on #1503): go-unit-test criterion 2, mock-generation criterion 5, three test-pyramid criteria and one more (all: the approved test-support class, or gobco used strictly, per D048).
@@ -27,8 +27,8 @@ All 24 testing skills are rebuilt and merged into branch `fresh-eyes/wave-3-test
 
 ## Next steps
 
-1. Product owner decides the two open items above.
-2. Merge #1532 into the wave branch (`exec_complete.py`), then open the PR `fresh-eyes/wave-3-testing` to `main` for review; it is never auto-merged.
+1. Work #1533 and #1534 (each is self-contained: scope, budget, context to read).
+2. The PR `fresh-eyes/wave-3-testing` to `main` is open for the product owner's review; it is never auto-merged.
 3. After `main`: the agent pass, then the Fresh-Eyes synthesis decides whether the paused Architecture Review campaign continues.
 
 ## How the work is run (product owner's working preferences)
