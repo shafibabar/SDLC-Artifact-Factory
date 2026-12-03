@@ -1,6 +1,16 @@
-# Cold start: Fresh-Eyes after Wave 3 (testing), merged to `main` 2026-12-03
+# Cold start: Fresh-Eyes after Wave 3 and the agent pass (2026-12-03)
 
 All 24 testing skills are rebuilt and merged into branch `fresh-eyes/wave-3-testing`. The close-out (#1503, PR #1532, merged into the wave branch 2026-12-02) applied every cross-skill follow-up and re-ran the evals; follow-ups #1533 and #1534 were done the same day. **The product owner approved the wave, and PR #1535 merged it to `main` on 2026-12-03** (merge commit `e4271a7`). The branch `fresh-eyes/wave-3-testing` is kept for reference.
+
+**Agent pass (2026-12-03, parent #1539, decisions D049):**
+- All six sub-issues are done on branch `fresh-eyes/agent-pass`:
+  - #1540 fixed the out-of-date lines in 8 agents and 2 commands; backend-engineer now owns Python services.
+  - #1541–#1544 brought test-strategist, requirements-analyst, enterprise-architect and domain-modeler to the P5 standard, each with an acceptance test that passes.
+  - #1545 is the close-out.
+- 9 of 13 agents now meet the standard. data-engineer, security-architect, security-engineer and ux-architect wait for the synthesis.
+- The PR to `main` awaits the product owner's review.
+- Follow-ups found on the way: #1552 (methodology-review can fail a correct lean Event Storming Big Picture), #1553 (artifact names), #1554 (small skill inconsistencies).
+- Findings: `discovery/fresh-eyes/agent-pass-findings.md`.
 
 ## Where the work is
 
@@ -27,8 +37,9 @@ All 24 testing skills are rebuilt and merged into branch `fresh-eyes/wave-3-test
 
 ## Next steps
 
-1. The agent pass. Its scope is not written down anywhere yet: plan it with the product owner before building.
-2. Then the Fresh-Eyes synthesis decides whether the paused Architecture Review campaign continues.
+1. The product owner reviews the agent-pass PR (`fresh-eyes/agent-pass` → `main`); it is never auto-merged.
+2. Follow-up #1552 first: it can block correct lean artifacts.
+3. Then the Fresh-Eyes synthesis decides whether the paused Architecture Review campaign continues.
 
 ## How the work is run (product owner's working preferences)
 

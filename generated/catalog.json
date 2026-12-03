@@ -1,13 +1,17 @@
 {
   "artifacts": {
     "acceptance-criteria-document": {
-      "agents": [],
+      "agents": [
+        "requirements-analyst"
+      ],
       "skills": [
         "acceptance-criteria"
       ]
     },
     "acceptance-sign-off-record": {
-      "agents": [],
+      "agents": [
+        "requirements-analyst"
+      ],
       "skills": [
         "acceptance-sign-off"
       ]
@@ -19,7 +23,9 @@
       ]
     },
     "aggregate-design": {
-      "agents": [],
+      "agents": [
+        "domain-modeler"
+      ],
       "skills": [
         "aggregate-design"
       ]
@@ -47,25 +53,33 @@
       ]
     },
     "architecture-decision-record": {
-      "agents": [],
+      "agents": [
+        "enterprise-architect"
+      ],
       "skills": [
         "adr-authoring"
       ]
     },
     "architecture-evaluation": {
-      "agents": [],
+      "agents": [
+        "enterprise-architect"
+      ],
       "skills": [
         "architecture-evaluation"
       ]
     },
     "assumption-test": {
-      "agents": [],
+      "agents": [
+        "requirements-analyst"
+      ],
       "skills": [
         "opportunity-solution-tree"
       ]
     },
     "beta-program": {
-      "agents": [],
+      "agents": [
+        "requirements-analyst"
+      ],
       "skills": [
         "beta-program-design"
       ]
@@ -77,7 +91,9 @@
       ]
     },
     "broker-selection-rationale": {
-      "agents": [],
+      "agents": [
+        "enterprise-architect"
+      ],
       "skills": [
         "message-broker-selection"
       ]
@@ -115,7 +131,9 @@
       ]
     },
     "chaos-experiment-suite": {
-      "agents": [],
+      "agents": [
+        "test-strategist"
+      ],
       "skills": [
         "go-chaos-test",
         "python-chaos-test"
@@ -130,7 +148,9 @@
       ]
     },
     "command-catalog": {
-      "agents": [],
+      "agents": [
+        "domain-modeler"
+      ],
       "skills": [
         "command-catalog"
       ]
@@ -156,7 +176,9 @@
       ]
     },
     "component-diagram": {
-      "agents": [],
+      "agents": [
+        "enterprise-architect"
+      ],
       "skills": [
         "component-diagram"
       ]
@@ -168,7 +190,9 @@
       ]
     },
     "container-diagram": {
-      "agents": [],
+      "agents": [
+        "enterprise-architect"
+      ],
       "skills": [
         "container-diagram"
       ]
@@ -182,14 +206,18 @@
       ]
     },
     "context-map": {
-      "agents": [],
+      "agents": [
+        "domain-modeler"
+      ],
       "skills": [
         "bounded-context-mapping",
         "context-map-patterns"
       ]
     },
     "cqrs-design": {
-      "agents": [],
+      "agents": [
+        "enterprise-architect"
+      ],
       "skills": [
         "cqrs-pattern"
       ]
@@ -300,19 +328,25 @@
       ]
     },
     "domain-event-catalog": {
-      "agents": [],
+      "agents": [
+        "domain-modeler"
+      ],
       "skills": [
         "domain-event-catalog"
       ]
     },
     "domain-model": {
-      "agents": [],
+      "agents": [
+        "domain-modeler"
+      ],
       "skills": [
         "aggregate-design"
       ]
     },
     "domain-story": {
-      "agents": [],
+      "agents": [
+        "domain-modeler"
+      ],
       "skills": [
         "domain-storytelling"
       ]
@@ -326,13 +360,17 @@
       ]
     },
     "epic-list": {
-      "agents": [],
+      "agents": [
+        "requirements-analyst"
+      ],
       "skills": [
         "epic-definition"
       ]
     },
     "event-driven-pattern-decisions": {
-      "agents": [],
+      "agents": [
+        "enterprise-architect"
+      ],
       "skills": [
         "event-driven-patterns"
       ]
@@ -346,13 +384,17 @@
       ]
     },
     "event-storming-session": {
-      "agents": [],
+      "agents": [
+        "domain-modeler"
+      ],
       "skills": [
         "event-storming-facilitation"
       ]
     },
     "example-map": {
-      "agents": [],
+      "agents": [
+        "requirements-analyst"
+      ],
       "skills": [
         "example-mapping"
       ]
@@ -366,19 +408,25 @@
       ]
     },
     "feedback-log": {
-      "agents": [],
+      "agents": [
+        "requirements-analyst"
+      ],
       "skills": [
         "feedback-template"
       ]
     },
     "functional-requirements-document": {
-      "agents": [],
+      "agents": [
+        "requirements-analyst"
+      ],
       "skills": [
         "requirements-analysis"
       ]
     },
     "gherkin-feature-file": {
-      "agents": [],
+      "agents": [
+        "test-strategist"
+      ],
       "skills": [
         "bdd-feature-file"
       ]
@@ -426,7 +474,9 @@
       ]
     },
     "go-contract-test": {
-      "agents": [],
+      "agents": [
+        "test-strategist"
+      ],
       "skills": [
         "go-contract-test"
       ]
@@ -448,7 +498,9 @@
       ]
     },
     "go-e2e-test-suite": {
-      "agents": [],
+      "agents": [
+        "test-strategist"
+      ],
       "skills": [
         "go-e2e-test"
       ]
@@ -560,7 +612,9 @@
       ]
     },
     "go-test-doubles": {
-      "agents": [],
+      "agents": [
+        "test-strategist"
+      ],
       "skills": [
         "mock-generation"
       ]
@@ -574,7 +628,9 @@
       ]
     },
     "go-test-fixtures": {
-      "agents": [],
+      "agents": [
+        "test-strategist"
+      ],
       "skills": [
         "test-fixture-design"
       ]
@@ -596,7 +652,9 @@
       ]
     },
     "grpc-service-contract": {
-      "agents": [],
+      "agents": [
+        "enterprise-architect"
+      ],
       "skills": [
         "grpc-contract-design"
       ]
@@ -624,7 +682,9 @@
       ]
     },
     "impact-map": {
-      "agents": [],
+      "agents": [
+        "requirements-analyst"
+      ],
       "skills": [
         "impact-mapping"
       ]
@@ -636,25 +696,33 @@
       ]
     },
     "integration-design": {
-      "agents": [],
+      "agents": [
+        "enterprise-architect"
+      ],
       "skills": [
         "integration-design"
       ]
     },
     "interview-guide": {
-      "agents": [],
+      "agents": [
+        "requirements-analyst"
+      ],
       "skills": [
         "jtbd-analysis"
       ]
     },
     "interview-snapshot": {
-      "agents": [],
+      "agents": [
+        "requirements-analyst"
+      ],
       "skills": [
         "jtbd-analysis"
       ]
     },
     "jtbd-analysis": {
-      "agents": [],
+      "agents": [
+        "requirements-analyst"
+      ],
       "skills": [
         "jtbd-analysis"
       ]
@@ -668,7 +736,9 @@
       ]
     },
     "load-test-suite": {
-      "agents": [],
+      "agents": [
+        "test-strategist"
+      ],
       "skills": [
         "go-load-test",
         "python-load-test"
@@ -710,26 +780,34 @@
       ]
     },
     "moscow-prioritized-backlog": {
-      "agents": [],
+      "agents": [
+        "requirements-analyst"
+      ],
       "skills": [
         "moscow-prioritization"
       ]
     },
     "multi-tenancy-design": {
-      "agents": [],
+      "agents": [
+        "enterprise-architect"
+      ],
       "skills": [
         "multi-tenancy-design"
       ]
     },
     "mutation-report": {
-      "agents": [],
+      "agents": [
+        "test-strategist"
+      ],
       "skills": [
         "go-mutation-test",
         "python-mutation-test"
       ]
     },
     "nfr-specification": {
-      "agents": [],
+      "agents": [
+        "requirements-analyst"
+      ],
       "skills": [
         "nfr-specification"
       ]
@@ -743,7 +821,9 @@
       ]
     },
     "openapi-specification": {
-      "agents": [],
+      "agents": [
+        "enterprise-architect"
+      ],
       "skills": [
         "api-contract-design"
       ]
@@ -757,13 +837,17 @@
       ]
     },
     "opportunity-solution-tree": {
-      "agents": [],
+      "agents": [
+        "requirements-analyst"
+      ],
       "skills": [
         "opportunity-solution-tree"
       ]
     },
     "performance-regression-gate": {
-      "agents": [],
+      "agents": [
+        "test-strategist"
+      ],
       "skills": [
         "go-performance-test",
         "python-performance-test"
@@ -820,127 +904,169 @@
       ]
     },
     "pytest-suite": {
-      "agents": [],
+      "agents": [
+        "backend-engineer"
+      ],
       "skills": [
         "python-unit-test"
       ]
     },
     "python-amqp-consumer": {
-      "agents": [],
+      "agents": [
+        "backend-engineer"
+      ],
       "skills": [
         "python-amqp-consumer"
       ]
     },
     "python-amqp-publisher": {
-      "agents": [],
+      "agents": [
+        "backend-engineer"
+      ],
       "skills": [
         "python-amqp-publisher"
       ]
     },
     "python-benchmark": {
-      "agents": [],
+      "agents": [
+        "backend-engineer"
+      ],
       "skills": [
         "python-performance-optimization"
       ]
     },
     "python-composition-root": {
-      "agents": [],
+      "agents": [
+        "backend-engineer"
+      ],
       "skills": [
         "python-service-skeleton"
       ]
     },
     "python-concurrency-package": {
-      "agents": [],
+      "agents": [
+        "backend-engineer"
+      ],
       "skills": [
         "python-async-concurrency"
       ]
     },
     "python-contract-test": {
-      "agents": [],
+      "agents": [
+        "test-strategist"
+      ],
       "skills": [
         "python-contract-test"
       ]
     },
     "python-cqrs-handlers": {
-      "agents": [],
+      "agents": [
+        "backend-engineer"
+      ],
       "skills": [
         "python-service-layer"
       ]
     },
     "python-domain-model": {
-      "agents": [],
+      "agents": [
+        "backend-engineer"
+      ],
       "skills": [
         "python-domain-model"
       ]
     },
     "python-e2e-test-suite": {
-      "agents": [],
+      "agents": [
+        "test-strategist"
+      ],
       "skills": [
         "python-e2e-test"
       ]
     },
     "python-error-handling": {
-      "agents": [],
+      "agents": [
+        "backend-engineer"
+      ],
       "skills": [
         "python-error-handling"
       ]
     },
     "python-event-consumer": {
-      "agents": [],
+      "agents": [
+        "backend-engineer"
+      ],
       "skills": [
         "python-event-consumer"
       ]
     },
     "python-grpc-handler": {
-      "agents": [],
+      "agents": [
+        "backend-engineer"
+      ],
       "skills": [
         "python-grpc-handler"
       ]
     },
     "python-http-handler": {
-      "agents": [],
+      "agents": [
+        "backend-engineer"
+      ],
       "skills": [
         "python-fastapi-handler"
       ]
     },
     "python-http-middleware": {
-      "agents": [],
+      "agents": [
+        "backend-engineer"
+      ],
       "skills": [
         "python-middleware"
       ]
     },
     "python-integration-test": {
-      "agents": [],
+      "agents": [
+        "backend-engineer"
+      ],
       "skills": [
         "python-integration-test"
       ]
     },
     "python-mongodb-repository": {
-      "agents": [],
+      "agents": [
+        "backend-engineer"
+      ],
       "skills": [
         "python-mongodb-repository"
       ]
     },
     "python-openapi-generated-code": {
-      "agents": [],
+      "agents": [
+        "backend-engineer"
+      ],
       "skills": [
         "python-openapi-codegen"
       ]
     },
     "python-outbox-relay": {
-      "agents": [],
+      "agents": [
+        "backend-engineer"
+      ],
       "skills": [
         "python-event-publisher"
       ]
     },
     "python-repository-implementation": {
-      "agents": [],
+      "agents": [
+        "backend-engineer"
+      ],
       "skills": [
         "python-repository-pattern"
       ]
     },
     "python-service-skeleton": {
-      "agents": [],
+      "agents": [
+        "backend-engineer"
+      ],
       "skills": [
         "python-project-structure"
       ]
@@ -1042,7 +1168,9 @@
       ]
     },
     "read-model": {
-      "agents": [],
+      "agents": [
+        "domain-modeler"
+      ],
       "skills": [
         "read-model-design"
       ]
@@ -1145,19 +1273,25 @@
       ]
     },
     "subdomain-classification": {
-      "agents": [],
+      "agents": [
+        "domain-modeler"
+      ],
       "skills": [
         "subdomain-distillation"
       ]
     },
     "system-context-diagram": {
-      "agents": [],
+      "agents": [
+        "enterprise-architect"
+      ],
       "skills": [
         "system-context-diagram"
       ]
     },
     "test-strategy": {
-      "agents": [],
+      "agents": [
+        "test-strategist"
+      ],
       "skills": [
         "test-pyramid"
       ]
@@ -1177,19 +1311,25 @@
       ]
     },
     "uat-plan": {
-      "agents": [],
+      "agents": [
+        "requirements-analyst"
+      ],
       "skills": [
         "uat-plan"
       ]
     },
     "uat-scenario": {
-      "agents": [],
+      "agents": [
+        "requirements-analyst"
+      ],
       "skills": [
         "uat-scenario"
       ]
     },
     "ubiquitous-language": {
-      "agents": [],
+      "agents": [
+        "domain-modeler"
+      ],
       "skills": [
         "ubiquitous-language"
       ]
@@ -1213,19 +1353,25 @@
       ]
     },
     "user-persona": {
-      "agents": [],
+      "agents": [
+        "requirements-analyst"
+      ],
       "skills": [
         "user-persona"
       ]
     },
     "user-story-backlog": {
-      "agents": [],
+      "agents": [
+        "requirements-analyst"
+      ],
       "skills": [
         "user-story-writing"
       ]
     },
     "user-story-map": {
-      "agents": [],
+      "agents": [
+        "requirements-analyst"
+      ],
       "skills": [
         "story-mapping"
       ]
@@ -1251,7 +1397,9 @@
       ]
     },
     "workflow-orchestration-design": {
-      "agents": [],
+      "agents": [
+        "enterprise-architect"
+      ],
       "skills": [
         "workflow-orchestration"
       ]
@@ -1273,8 +1421,10 @@
   },
   "capabilities": {
     "architecture": {
-      "agent_count": 0,
-      "agents": [],
+      "agent_count": 1,
+      "agents": [
+        "enterprise-architect"
+      ],
       "artifacts": [
         "api-gateway-design",
         "architecture-decision-record",
@@ -1282,6 +1432,7 @@
         "broker-selection-rationale",
         "component-diagram",
         "container-diagram",
+        "cqrs-design",
         "event-driven-pattern-decisions",
         "grpc-service-contract",
         "integration-design",
@@ -1343,6 +1494,7 @@
         "go-tracing-instrumentation",
         "health-check-endpoints",
         "makefile",
+        "pytest-suite",
         "python-amqp-consumer",
         "python-amqp-publisher",
         "python-benchmark",
@@ -1355,6 +1507,7 @@
         "python-grpc-handler",
         "python-http-handler",
         "python-http-middleware",
+        "python-integration-test",
         "python-mongodb-repository",
         "python-openapi-generated-code",
         "python-outbox-relay",
@@ -1456,11 +1609,18 @@
       ]
     },
     "discovery": {
-      "agent_count": 0,
-      "agents": [],
+      "agent_count": 1,
+      "agents": [
+        "requirements-analyst"
+      ],
       "artifacts": [
+        "acceptance-criteria-document",
+        "acceptance-sign-off-record",
         "assumption-test",
+        "beta-program",
         "epic-list",
+        "example-map",
+        "feedback-log",
         "functional-requirements-document",
         "impact-map",
         "interview-guide",
@@ -1469,6 +1629,8 @@
         "moscow-prioritized-backlog",
         "nfr-specification",
         "opportunity-solution-tree",
+        "uat-plan",
+        "uat-scenario",
         "user-persona",
         "user-story-backlog",
         "user-story-map"
@@ -1491,8 +1653,10 @@
       ]
     },
     "domain-modeling": {
-      "agent_count": 0,
-      "agents": [],
+      "agent_count": 1,
+      "agents": [
+        "domain-modeler"
+      ],
       "artifacts": [
         "aggregate-design",
         "command-catalog",
@@ -1751,8 +1915,10 @@
       ]
     },
     "testing": {
-      "agent_count": 0,
-      "agents": [],
+      "agent_count": 1,
+      "agents": [
+        "test-strategist"
+      ],
       "artifacts": [
         "acceptance-criteria-document",
         "chaos-experiment-suite",
@@ -1882,6 +2048,25 @@
           "go-tracing-instrumentation",
           "health-check-endpoints",
           "makefile",
+          "pytest-suite",
+          "python-amqp-consumer",
+          "python-amqp-publisher",
+          "python-benchmark",
+          "python-composition-root",
+          "python-concurrency-package",
+          "python-cqrs-handlers",
+          "python-domain-model",
+          "python-error-handling",
+          "python-event-consumer",
+          "python-grpc-handler",
+          "python-http-handler",
+          "python-http-middleware",
+          "python-integration-test",
+          "python-mongodb-repository",
+          "python-openapi-generated-code",
+          "python-outbox-relay",
+          "python-repository-implementation",
+          "python-service-skeleton",
           "schema-migration"
         ],
         "role": "Go backend and observability-instrumentation implementation — runnable, tested, instrumented services",
@@ -1934,7 +2119,7 @@
           "Skill",
           "Write"
         ],
-        "version": "2.9.0"
+        "version": "2.11.0"
       },
       {
         "created": "2026-06-25",
@@ -1985,7 +2170,7 @@
           "Skill",
           "Write"
         ],
-        "version": "2.4.1"
+        "version": "2.4.3"
       },
       {
         "created": "2026-07-20",
@@ -2028,17 +2213,28 @@
           "Skill",
           "Write"
         ],
-        "version": "1.3.0"
+        "version": "1.4.0"
       },
       {
         "created": "2026-06-25",
-        "domain": null,
+        "domain": "domain-modeling",
         "file": "agents/domain-modeler.md",
         "has_acceptance_test": true,
         "name": "domain-modeler",
         "phase": "design",
-        "produces": [],
-        "role": "Domain Modelling — Bounded Contexts, Domain Events, Aggregates, CQRS model",
+        "produces": [
+          "aggregate-design",
+          "command-catalog",
+          "context-map",
+          "domain-event-catalog",
+          "domain-model",
+          "domain-story",
+          "event-storming-session",
+          "read-model",
+          "subdomain-classification",
+          "ubiquitous-language"
+        ],
+        "role": "Domain Modelling — Event Storming, subdomains, Ubiquitous Language, Bounded Contexts and the Context Map, Aggregates, Domain Events, Commands, Read Models",
         "skills": [
           "aggregate-design",
           "bounded-context-mapping",
@@ -2055,7 +2251,7 @@
           "subdomain-distillation",
           "ubiquitous-language"
         ],
-        "status": null,
+        "status": "stable",
         "tags": [
           "aggregate",
           "bounded-context",
@@ -2074,17 +2270,31 @@
           "Skill",
           "Write"
         ],
-        "version": "1.9.0"
+        "version": "2.0.0"
       },
       {
         "created": "2026-06-25",
-        "domain": null,
+        "domain": "architecture",
         "file": "agents/enterprise-architect.md",
-        "has_acceptance_test": false,
+        "has_acceptance_test": true,
         "name": "enterprise-architect",
         "phase": "design",
-        "produces": [],
-        "role": "Architecture Design — service decomposition, diagrams, API contracts, ADRs",
+        "produces": [
+          "architecture-decision-record",
+          "architecture-evaluation",
+          "broker-selection-rationale",
+          "component-diagram",
+          "container-diagram",
+          "cqrs-design",
+          "event-driven-pattern-decisions",
+          "grpc-service-contract",
+          "integration-design",
+          "multi-tenancy-design",
+          "openapi-specification",
+          "system-context-diagram",
+          "workflow-orchestration-design"
+        ],
+        "role": "Architecture Design — service decomposition, C4 diagrams, integration, API contracts, ADRs, evaluation",
         "skills": [
           "adr-authoring",
           "api-contract-design",
@@ -2105,13 +2315,15 @@
           "system-context-diagram",
           "workflow-orchestration"
         ],
-        "status": null,
+        "status": "stable",
         "tags": [
           "adr",
           "api-contract",
           "architecture",
           "c4",
           "design",
+          "evaluation",
+          "integration",
           "multi-tenancy",
           "phase-owner"
         ],
@@ -2124,7 +2336,7 @@
           "Skill",
           "Write"
         ],
-        "version": "1.10.8"
+        "version": "2.0.0"
       },
       {
         "created": "2026-06-25",
@@ -2194,7 +2406,7 @@
           "Skill",
           "Write"
         ],
-        "version": "3.6.0"
+        "version": "3.6.1"
       },
       {
         "created": "2026-07-20",
@@ -2334,12 +2546,33 @@
       },
       {
         "created": "2026-06-24",
-        "domain": null,
+        "domain": "discovery",
         "file": "agents/requirements-analyst.md",
-        "has_acceptance_test": false,
+        "has_acceptance_test": true,
         "name": "requirements-analyst",
         "phase": "ideate, customer-validation",
-        "produces": [],
+        "produces": [
+          "acceptance-criteria-document",
+          "acceptance-sign-off-record",
+          "assumption-test",
+          "beta-program",
+          "epic-list",
+          "example-map",
+          "feedback-log",
+          "functional-requirements-document",
+          "impact-map",
+          "interview-guide",
+          "interview-snapshot",
+          "jtbd-analysis",
+          "moscow-prioritized-backlog",
+          "nfr-specification",
+          "opportunity-solution-tree",
+          "uat-plan",
+          "uat-scenario",
+          "user-persona",
+          "user-story-backlog",
+          "user-story-map"
+        ],
         "role": "Requirements & Discovery — Ideate phase ownership; Customer Validation phase ownership",
         "skills": [
           "acceptance-criteria",
@@ -2363,13 +2596,16 @@
           "user-persona",
           "user-story-writing"
         ],
-        "status": null,
+        "status": "stable",
         "tags": [
+          "acceptance-criteria",
           "backlog",
+          "customer-validation",
           "discovery",
           "ideate",
           "phase-owner",
           "requirements",
+          "uat",
           "user-stories"
         ],
         "tools": [
@@ -2381,7 +2617,7 @@
           "Skill",
           "Write"
         ],
-        "version": "1.13.0"
+        "version": "2.0.0"
       },
       {
         "created": "2026-06-25",
@@ -2464,16 +2700,29 @@
           "Skill",
           "Write"
         ],
-        "version": "1.4.1"
+        "version": "1.4.2"
       },
       {
         "created": "2026-06-25",
-        "domain": null,
+        "domain": "testing",
         "file": "agents/test-strategist.md",
-        "has_acceptance_test": false,
+        "has_acceptance_test": true,
         "name": "test-strategist",
         "phase": "implement, quality",
-        "produces": [],
+        "produces": [
+          "chaos-experiment-suite",
+          "gherkin-feature-file",
+          "go-contract-test",
+          "go-e2e-test-suite",
+          "go-test-doubles",
+          "go-test-fixtures",
+          "load-test-suite",
+          "mutation-report",
+          "performance-regression-gate",
+          "python-contract-test",
+          "python-e2e-test-suite",
+          "test-strategy"
+        ],
         "role": "SDET — test discipline, Test Pyramid, BDD feature files, and cross-cutting system tests",
         "skills": [
           "bdd-feature-file",
@@ -2483,7 +2732,7 @@
           "methodology-review",
           "test-pyramid"
         ],
-        "status": null,
+        "status": "stable",
         "tags": [
           "bdd",
           "implement",
@@ -2504,7 +2753,7 @@
           "Skill",
           "Write"
         ],
-        "version": "2.6.0"
+        "version": "3.0.0"
       },
       {
         "created": "2026-06-25",
@@ -2543,7 +2792,7 @@
           "Skill",
           "Write"
         ],
-        "version": "2.5.0"
+        "version": "2.5.1"
       }
     ],
     "commands": [
@@ -11600,7 +11849,7 @@
     "artifacts": 186,
     "commands": 15,
     "domains": 14,
-    "edges_agent_produces": 73,
+    "edges_agent_produces": 147,
     "edges_agent_skills": 189,
     "edges_skill_produces": 195,
     "edges_skill_related": 1409,
@@ -11611,10 +11860,10 @@
     "unresolved_skill_related": 0
   },
   "coverage": {
-    "agents_with_acceptance_test": 6,
-    "agents_with_domain": 5,
-    "agents_with_produces": 5,
-    "agents_with_status": 5,
+    "agents_with_acceptance_test": 9,
+    "agents_with_domain": 9,
+    "agents_with_produces": 9,
+    "agents_with_status": 9,
     "commands_with_test": 15,
     "research_files_cited": 138,
     "skills_with_assets": 6,
@@ -11719,6 +11968,82 @@
       },
       {
         "agent": "backend-engineer",
+        "artifact": "pytest-suite"
+      },
+      {
+        "agent": "backend-engineer",
+        "artifact": "python-amqp-consumer"
+      },
+      {
+        "agent": "backend-engineer",
+        "artifact": "python-amqp-publisher"
+      },
+      {
+        "agent": "backend-engineer",
+        "artifact": "python-benchmark"
+      },
+      {
+        "agent": "backend-engineer",
+        "artifact": "python-composition-root"
+      },
+      {
+        "agent": "backend-engineer",
+        "artifact": "python-concurrency-package"
+      },
+      {
+        "agent": "backend-engineer",
+        "artifact": "python-cqrs-handlers"
+      },
+      {
+        "agent": "backend-engineer",
+        "artifact": "python-domain-model"
+      },
+      {
+        "agent": "backend-engineer",
+        "artifact": "python-error-handling"
+      },
+      {
+        "agent": "backend-engineer",
+        "artifact": "python-event-consumer"
+      },
+      {
+        "agent": "backend-engineer",
+        "artifact": "python-grpc-handler"
+      },
+      {
+        "agent": "backend-engineer",
+        "artifact": "python-http-handler"
+      },
+      {
+        "agent": "backend-engineer",
+        "artifact": "python-http-middleware"
+      },
+      {
+        "agent": "backend-engineer",
+        "artifact": "python-integration-test"
+      },
+      {
+        "agent": "backend-engineer",
+        "artifact": "python-mongodb-repository"
+      },
+      {
+        "agent": "backend-engineer",
+        "artifact": "python-openapi-generated-code"
+      },
+      {
+        "agent": "backend-engineer",
+        "artifact": "python-outbox-relay"
+      },
+      {
+        "agent": "backend-engineer",
+        "artifact": "python-repository-implementation"
+      },
+      {
+        "agent": "backend-engineer",
+        "artifact": "python-service-skeleton"
+      },
+      {
+        "agent": "backend-engineer",
         "artifact": "schema-migration"
       },
       {
@@ -11748,6 +12073,98 @@
       {
         "agent": "data-architect",
         "artifact": "event-schema"
+      },
+      {
+        "agent": "domain-modeler",
+        "artifact": "aggregate-design"
+      },
+      {
+        "agent": "domain-modeler",
+        "artifact": "command-catalog"
+      },
+      {
+        "agent": "domain-modeler",
+        "artifact": "context-map"
+      },
+      {
+        "agent": "domain-modeler",
+        "artifact": "domain-event-catalog"
+      },
+      {
+        "agent": "domain-modeler",
+        "artifact": "domain-model"
+      },
+      {
+        "agent": "domain-modeler",
+        "artifact": "domain-story"
+      },
+      {
+        "agent": "domain-modeler",
+        "artifact": "event-storming-session"
+      },
+      {
+        "agent": "domain-modeler",
+        "artifact": "read-model"
+      },
+      {
+        "agent": "domain-modeler",
+        "artifact": "subdomain-classification"
+      },
+      {
+        "agent": "domain-modeler",
+        "artifact": "ubiquitous-language"
+      },
+      {
+        "agent": "enterprise-architect",
+        "artifact": "architecture-decision-record"
+      },
+      {
+        "agent": "enterprise-architect",
+        "artifact": "architecture-evaluation"
+      },
+      {
+        "agent": "enterprise-architect",
+        "artifact": "broker-selection-rationale"
+      },
+      {
+        "agent": "enterprise-architect",
+        "artifact": "component-diagram"
+      },
+      {
+        "agent": "enterprise-architect",
+        "artifact": "container-diagram"
+      },
+      {
+        "agent": "enterprise-architect",
+        "artifact": "cqrs-design"
+      },
+      {
+        "agent": "enterprise-architect",
+        "artifact": "event-driven-pattern-decisions"
+      },
+      {
+        "agent": "enterprise-architect",
+        "artifact": "grpc-service-contract"
+      },
+      {
+        "agent": "enterprise-architect",
+        "artifact": "integration-design"
+      },
+      {
+        "agent": "enterprise-architect",
+        "artifact": "multi-tenancy-design"
+      },
+      {
+        "agent": "enterprise-architect",
+        "artifact": "openapi-specification"
+      },
+      {
+        "agent": "enterprise-architect",
+        "artifact": "system-context-diagram"
+      },
+      {
+        "agent": "enterprise-architect",
+        "artifact": "workflow-orchestration-design"
       },
       {
         "agent": "frontend-engineer",
@@ -11924,6 +12341,134 @@
       {
         "agent": "product-strategist",
         "artifact": "vision-statement"
+      },
+      {
+        "agent": "requirements-analyst",
+        "artifact": "acceptance-criteria-document"
+      },
+      {
+        "agent": "requirements-analyst",
+        "artifact": "acceptance-sign-off-record"
+      },
+      {
+        "agent": "requirements-analyst",
+        "artifact": "assumption-test"
+      },
+      {
+        "agent": "requirements-analyst",
+        "artifact": "beta-program"
+      },
+      {
+        "agent": "requirements-analyst",
+        "artifact": "epic-list"
+      },
+      {
+        "agent": "requirements-analyst",
+        "artifact": "example-map"
+      },
+      {
+        "agent": "requirements-analyst",
+        "artifact": "feedback-log"
+      },
+      {
+        "agent": "requirements-analyst",
+        "artifact": "functional-requirements-document"
+      },
+      {
+        "agent": "requirements-analyst",
+        "artifact": "impact-map"
+      },
+      {
+        "agent": "requirements-analyst",
+        "artifact": "interview-guide"
+      },
+      {
+        "agent": "requirements-analyst",
+        "artifact": "interview-snapshot"
+      },
+      {
+        "agent": "requirements-analyst",
+        "artifact": "jtbd-analysis"
+      },
+      {
+        "agent": "requirements-analyst",
+        "artifact": "moscow-prioritized-backlog"
+      },
+      {
+        "agent": "requirements-analyst",
+        "artifact": "nfr-specification"
+      },
+      {
+        "agent": "requirements-analyst",
+        "artifact": "opportunity-solution-tree"
+      },
+      {
+        "agent": "requirements-analyst",
+        "artifact": "uat-plan"
+      },
+      {
+        "agent": "requirements-analyst",
+        "artifact": "uat-scenario"
+      },
+      {
+        "agent": "requirements-analyst",
+        "artifact": "user-persona"
+      },
+      {
+        "agent": "requirements-analyst",
+        "artifact": "user-story-backlog"
+      },
+      {
+        "agent": "requirements-analyst",
+        "artifact": "user-story-map"
+      },
+      {
+        "agent": "test-strategist",
+        "artifact": "chaos-experiment-suite"
+      },
+      {
+        "agent": "test-strategist",
+        "artifact": "gherkin-feature-file"
+      },
+      {
+        "agent": "test-strategist",
+        "artifact": "go-contract-test"
+      },
+      {
+        "agent": "test-strategist",
+        "artifact": "go-e2e-test-suite"
+      },
+      {
+        "agent": "test-strategist",
+        "artifact": "go-test-doubles"
+      },
+      {
+        "agent": "test-strategist",
+        "artifact": "go-test-fixtures"
+      },
+      {
+        "agent": "test-strategist",
+        "artifact": "load-test-suite"
+      },
+      {
+        "agent": "test-strategist",
+        "artifact": "mutation-report"
+      },
+      {
+        "agent": "test-strategist",
+        "artifact": "performance-regression-gate"
+      },
+      {
+        "agent": "test-strategist",
+        "artifact": "python-contract-test"
+      },
+      {
+        "agent": "test-strategist",
+        "artifact": "python-e2e-test-suite"
+      },
+      {
+        "agent": "test-strategist",
+        "artifact": "test-strategy"
       }
     ],
     "agent_skills": [

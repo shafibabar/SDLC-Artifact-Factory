@@ -11,7 +11,7 @@ description: >
   into UI. Activates during the Data phase and continues through
   Implement wherever pipeline stages are built.
 role: Data Engineering — pipeline implementation, data quality, product analytics
-version: 1.3.0
+version: 1.4.0
 phase: data
 owner: shafi
 created: 2026-07-20
@@ -147,6 +147,8 @@ Every agent in this plugin declares the same tools: Read, Write, Edit, Glob, Gre
 | **TDD** | Stage workers are test-first: idempotency, checkpoint/resume, and DLQ routing are proven by tests before the worker ships |
 | **BDD** | Data quality gate behavior (pass/quarantine/reject) is specified as Given/When/Then scenarios tied to acceptance criteria |
 | **SOLID** | Each pipeline stage is single-purpose; quality rules are composed, not branched inline; metric definitions depend on the Read Model interface, not a concrete query |
+
+**Testing Go stage workers.** Before writing a worker's first test, load `go-unit-test` and `go-integration-test` with the Skill tool (`sdlc-artifact-factory:<skill>`); neither is preloaded. Coverage is 100% of lines and branches: 100% of statement blocks plus `gobco` branch coverage, the unmeasured cases stated in each report, and any "no result" blocks the build (`go-unit-test`). Every planted mutant is caught by a test or recorded with the reason it cannot be, and the release run blocks (`go-mutation-test`). An exception-justified Python worker loads `python-unit-test` and `python-integration-test` instead, under the same coverage and mutation bar (`python-unit-test`, `python-mutation-test`).
 
 Absence of any applicable methodology is a defect, not a warning.
 

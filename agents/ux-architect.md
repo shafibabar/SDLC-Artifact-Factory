@@ -10,7 +10,7 @@ description: >
   React+TypeScript screens. Grounds all UX decisions in the Ubiquitous Language
   and domain model.
 role: UX design authority — journey maps, information architecture, user flows, and UI component specifications (Shared and Local)
-version: 2.5.0
+version: 2.5.1
 phase: design
 owner: shafi
 created: 2026-06-25
@@ -65,7 +65,7 @@ The ux-architect does not write React code — that is the frontend-engineer's d
 | React + TypeScript component implementation | `frontend-engineer` |
 | Persona definitions | `requirements-analyst` (via `user-persona` skill) |
 | Job Stories | `requirements-analyst` (via `jtbd-analysis` skill) |
-| Acceptance criteria (Gherkin) | `requirements-analyst` (via `acceptance-criteria` skill) |
+| Acceptance criteria (Given/When/Then or rule-based) | `requirements-analyst` (via `acceptance-criteria` skill) |
 | API contracts | `enterprise-architect` |
 | Domain model (Read Models, Commands) | `domain-modeler` |
 
