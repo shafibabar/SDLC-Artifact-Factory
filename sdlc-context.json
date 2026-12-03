@@ -38,7 +38,7 @@
   "architecture_review_campaign": {
     "_note": "Resume pointer for the Architecture Review campaign. On cold start read ARCHITECTURE-REVIEW-CAMPAIGN.md (master charter), then this block, then the GitHub Project board / open issues, then continue from the first incomplete child. Charter is the full model + standards; this block is the live position.",
     "charter": "ARCHITECTURE-REVIEW-CAMPAIGN.md",
-    "status": "P5 IN PROGRESS \u2014 6 of 15 children done. Its integration branch arch-review/p5-agent-refactor was merged to main at 5/15 as a DELIBERATE DEVIATION from charter \u00a74/\u00a75 (which merges an integration branch only at parent completion), at Shafi's direction: P5's children each need a real-model acceptance test and four of the last six sub-agents were killed mid-task by session limits, so finished, verified work is promoted rather than parked indefinitely. P5 IS NOT COMPLETE \u2014 a merged integration branch does NOT mean a finished parent here. 8 agents remain (data-engineer, domain-modeler, enterprise-architect, requirements-analyst, security-architect, security-engineer, test-strategist, ux-architect) plus the real close-out child. The integration branch will be RE-SYNCED FROM MAIN for the second pass. See p5_progress for the delivered children, the binding exemplar conventions, and the open findings. P1+P2+P3+P4 complete (P4 rescoped \u2014 see p4_complete). ALSO AVAILABLE IN PARALLEL: P6 \u00b7 P7.",
+    "status": "P5 IN PROGRESS \u2014 6 of 15 children done. Its integration branch arch-review/p5-agent-refactor was merged to main at 5/15 as a DELIBERATE DEVIATION from charter \u00a74/\u00a75 (which merges an integration branch only at parent completion), at Shafi's direction: P5's children each need a real-model acceptance test and four of the last six sub-agents were killed mid-task by session limits, so finished, verified work is promoted rather than parked indefinitely. P5 IS NOT COMPLETE \u2014 a merged integration branch does NOT mean a finished parent here. 4 agents remain (data-engineer, security-architect, security-engineer, ux-architect; they wait for the Fresh-Eyes synthesis per D049) \u2014 test-strategist, requirements-analyst, enterprise-architect and domain-modeler were brought to the P5 standard by the Fresh-Eyes agent pass (#1539) plus the real close-out child. The integration branch will be RE-SYNCED FROM MAIN for the second pass. See p5_progress for the delivered children, the binding exemplar conventions, and the open findings. P1+P2+P3+P4 complete (P4 rescoped \u2014 see p4_complete). ALSO AVAILABLE IN PARALLEL: P6 \u00b7 P7.",
     "started": "2026-08-01",
     "absorbs_epic": "#777 (agent refactor) folded into parent P5",
     "active_parent": "P5 (Agent Deep Refactor, parent #1208) \u2014 IN PROGRESS, 5/15 children merged to main via an interim close-out; NOT complete. P1+P2+P3+P4 complete; P6 \u00b7 P7 available in parallel.",
@@ -248,7 +248,7 @@
       "unchanged": "No skill content beyond the four attribution/accuracy fixes above was touched, and no other linter, schema, gate step, or catalog field changed. P4 did not delete a single line of compliant skill prose."
     },
     "p5_progress": {
-      "_warning": "P5 IS OPEN. Its integration branch was merged to main at 5 of 15 children \u2014 an INTERIM close-out, not a parent completion. Do NOT read the merged branch, the CHANGELOG entry, or the README banner as 'P5 done'. 8 of the 13 agents still have no P5 child (data-architect was done after the interim merge, 6ce0568).",
+      "_warning": "P5 IS OPEN. Its integration branch was merged to main at 5 of 15 children \u2014 an INTERIM close-out, not a parent completion. Do NOT read the merged branch, the CHANGELOG entry, or the README banner as 'P5 done'. 4 of the 13 agents still lack the P5 standard (data-engineer, security-architect, security-engineer, ux-architect); data-architect was done after the interim merge (6ce0568), and four more by the Fresh-Eyes agent pass (#1539, D049).",
       "parent_issue": "#1208",
       "integration_branch": "arch-review/p5-agent-refactor",
       "interim_closeout_child": "#1219",
@@ -272,18 +272,19 @@
       "agents_done": [
         "backend-engineer",
         "data-architect",
-        "frontend-engineer",
-        "platform-engineer",
-        "product-strategist"
-      ],
-      "agents_remaining": [
-        "data-engineer",
         "domain-modeler",
         "enterprise-architect",
+        "frontend-engineer",
+        "platform-engineer",
+        "product-strategist",
         "requirements-analyst",
+        "test-strategist"
+      ],
+      "agents_done_in_fresh_eyes_agent_pass": "domain-modeler, enterprise-architect, requirements-analyst, test-strategist \u2014 brought to the P5 standard by the Fresh-Eyes agent pass (parent #1539, D049, 2026-12-03: #1541-#1544), not by P5 children; the binding conventions were applied unchanged.",
+      "agents_remaining": [
+        "data-engineer",
         "security-architect",
         "security-engineer",
-        "test-strategist",
         "ux-architect"
       ],
       "binding_conventions": [

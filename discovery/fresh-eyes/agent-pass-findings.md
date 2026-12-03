@@ -86,3 +86,12 @@ Read-only audit of all 13 agents, the commands and `tests/agents/` after Wave 3 
   - enterprise-architect (L; 13);
   - domain-modeler (M; has an acceptance test).
 - **Left for the synthesis:** data-engineer, security-architect, security-engineer, ux-architect.
+
+## Outcome (2026-12-03)
+- **Done:** #1540 to #1544.
+- **Agents at the P5 standard:** 9 of 13.
+- **Acceptance tests:** all four new or kept tests pass at `SMOKE_TEST_TIMEOUT=300`. backend-engineer's own test needs that limit; it times out at the 90 s default.
+- **Skill-level findings, moved to follow-ups:**
+  - #1552: the methodology-review Event Storming checks contradict event-storming-facilitation.
+  - #1553: artifact names out of step between `phase-requirements.json`, skills and the catalog.
+  - #1554: the anti-corruption-layer rule conflict, the Python got/want rule, requirements-analyst's handoff preload, and the saga terms (Q004).

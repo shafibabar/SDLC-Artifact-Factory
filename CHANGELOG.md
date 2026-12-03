@@ -10,6 +10,11 @@ Format: [Semantic Version] — Date — Description
 
 ### Added
 
+- 2026-12-03 — **Fresh-Eyes agent pass close-out (#1545, parent #1539; D049).**
+  - **Result:** 9 of 13 agents now meet the P5 standard (test-strategist, requirements-analyst, enterprise-architect and domain-modeler added in this pass), each with a passing acceptance test.
+  - **Fixes:** `backend-engineer` claims its Python artifacts; `data-architect`'s envelope and versioning input is corrected.
+  - **Records:** CLAUDE.md, the `sdlc-context.json` P5 progress, the handoff, the READMEs and build checklist chunk 74.
+  - **Follow-ups:** #1552 (methodology-review can fail a correct lean Event Storming Big Picture), #1553 (artifact names), #1554 (small skill inconsistencies).
 - 2026-12-03 — **Fresh-Eyes agent pass: `domain-modeler` 2.0.0 to the P5 agent standard (#1544, PR #1550, into `fresh-eyes/agent-pass`; D049).**
   - **Agent:** a trigger-surface description; 10 `produces` entries; `domain: domain-modeling`; `status: stable`; seams matching enterprise-architect, data-architect and backend-engineer; a new Behavioral Directives index; 3 citation defects fixed.
   - **Acceptance test:** the existing Wave 2 test (an agent-run Event Storming Big Picture) still passes.

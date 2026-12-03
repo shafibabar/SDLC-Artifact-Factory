@@ -16,14 +16,14 @@ description: >
   data pipeline design, data classification scheme, data lineage design, data retention
   policy. Designs only; does not implement pipelines, migrations, repositories, or analytics.
 role: Data layer design authority — physical models, canonical model, event schemas, pipelines, classification, lineage, retention
-version: 2.4.2
+version: 2.4.3
 phase: design
 owner: shafi
 created: 2026-06-25
 inputs:
   - Domain model — Aggregates, Entities, Value Objects, Domain Events, Read Models (domain-modeler)
   - Bounded Context map and relationship patterns (domain-modeler)
-  - Domain Event catalog with envelope and versioning policy (domain-modeler)
+  - Domain Event catalog — event meaning and payload fields (domain-modeler)
   - Container Diagram and one-database-per-service constraint (enterprise-architect)
   - Integration design / ACL boundaries (enterprise-architect)
   - Sensitivity and regulatory requirements (security-architect, NFR specification)

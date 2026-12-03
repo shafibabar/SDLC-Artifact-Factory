@@ -904,37 +904,49 @@
       ]
     },
     "pytest-suite": {
-      "agents": [],
+      "agents": [
+        "backend-engineer"
+      ],
       "skills": [
         "python-unit-test"
       ]
     },
     "python-amqp-consumer": {
-      "agents": [],
+      "agents": [
+        "backend-engineer"
+      ],
       "skills": [
         "python-amqp-consumer"
       ]
     },
     "python-amqp-publisher": {
-      "agents": [],
+      "agents": [
+        "backend-engineer"
+      ],
       "skills": [
         "python-amqp-publisher"
       ]
     },
     "python-benchmark": {
-      "agents": [],
+      "agents": [
+        "backend-engineer"
+      ],
       "skills": [
         "python-performance-optimization"
       ]
     },
     "python-composition-root": {
-      "agents": [],
+      "agents": [
+        "backend-engineer"
+      ],
       "skills": [
         "python-service-skeleton"
       ]
     },
     "python-concurrency-package": {
-      "agents": [],
+      "agents": [
+        "backend-engineer"
+      ],
       "skills": [
         "python-async-concurrency"
       ]
@@ -948,13 +960,17 @@
       ]
     },
     "python-cqrs-handlers": {
-      "agents": [],
+      "agents": [
+        "backend-engineer"
+      ],
       "skills": [
         "python-service-layer"
       ]
     },
     "python-domain-model": {
-      "agents": [],
+      "agents": [
+        "backend-engineer"
+      ],
       "skills": [
         "python-domain-model"
       ]
@@ -968,67 +984,89 @@
       ]
     },
     "python-error-handling": {
-      "agents": [],
+      "agents": [
+        "backend-engineer"
+      ],
       "skills": [
         "python-error-handling"
       ]
     },
     "python-event-consumer": {
-      "agents": [],
+      "agents": [
+        "backend-engineer"
+      ],
       "skills": [
         "python-event-consumer"
       ]
     },
     "python-grpc-handler": {
-      "agents": [],
+      "agents": [
+        "backend-engineer"
+      ],
       "skills": [
         "python-grpc-handler"
       ]
     },
     "python-http-handler": {
-      "agents": [],
+      "agents": [
+        "backend-engineer"
+      ],
       "skills": [
         "python-fastapi-handler"
       ]
     },
     "python-http-middleware": {
-      "agents": [],
+      "agents": [
+        "backend-engineer"
+      ],
       "skills": [
         "python-middleware"
       ]
     },
     "python-integration-test": {
-      "agents": [],
+      "agents": [
+        "backend-engineer"
+      ],
       "skills": [
         "python-integration-test"
       ]
     },
     "python-mongodb-repository": {
-      "agents": [],
+      "agents": [
+        "backend-engineer"
+      ],
       "skills": [
         "python-mongodb-repository"
       ]
     },
     "python-openapi-generated-code": {
-      "agents": [],
+      "agents": [
+        "backend-engineer"
+      ],
       "skills": [
         "python-openapi-codegen"
       ]
     },
     "python-outbox-relay": {
-      "agents": [],
+      "agents": [
+        "backend-engineer"
+      ],
       "skills": [
         "python-event-publisher"
       ]
     },
     "python-repository-implementation": {
-      "agents": [],
+      "agents": [
+        "backend-engineer"
+      ],
       "skills": [
         "python-repository-pattern"
       ]
     },
     "python-service-skeleton": {
-      "agents": [],
+      "agents": [
+        "backend-engineer"
+      ],
       "skills": [
         "python-project-structure"
       ]
@@ -1456,6 +1494,7 @@
         "go-tracing-instrumentation",
         "health-check-endpoints",
         "makefile",
+        "pytest-suite",
         "python-amqp-consumer",
         "python-amqp-publisher",
         "python-benchmark",
@@ -1468,6 +1507,7 @@
         "python-grpc-handler",
         "python-http-handler",
         "python-http-middleware",
+        "python-integration-test",
         "python-mongodb-repository",
         "python-openapi-generated-code",
         "python-outbox-relay",
@@ -2008,6 +2048,25 @@
           "go-tracing-instrumentation",
           "health-check-endpoints",
           "makefile",
+          "pytest-suite",
+          "python-amqp-consumer",
+          "python-amqp-publisher",
+          "python-benchmark",
+          "python-composition-root",
+          "python-concurrency-package",
+          "python-cqrs-handlers",
+          "python-domain-model",
+          "python-error-handling",
+          "python-event-consumer",
+          "python-grpc-handler",
+          "python-http-handler",
+          "python-http-middleware",
+          "python-integration-test",
+          "python-mongodb-repository",
+          "python-openapi-generated-code",
+          "python-outbox-relay",
+          "python-repository-implementation",
+          "python-service-skeleton",
           "schema-migration"
         ],
         "role": "Go backend and observability-instrumentation implementation — runnable, tested, instrumented services",
@@ -2060,7 +2119,7 @@
           "Skill",
           "Write"
         ],
-        "version": "2.10.0"
+        "version": "2.11.0"
       },
       {
         "created": "2026-06-25",
@@ -2111,7 +2170,7 @@
           "Skill",
           "Write"
         ],
-        "version": "2.4.2"
+        "version": "2.4.3"
       },
       {
         "created": "2026-07-20",
@@ -11790,7 +11849,7 @@
     "artifacts": 186,
     "commands": 15,
     "domains": 14,
-    "edges_agent_produces": 128,
+    "edges_agent_produces": 147,
     "edges_agent_skills": 189,
     "edges_skill_produces": 195,
     "edges_skill_related": 1409,
@@ -11906,6 +11965,82 @@
       {
         "agent": "backend-engineer",
         "artifact": "makefile"
+      },
+      {
+        "agent": "backend-engineer",
+        "artifact": "pytest-suite"
+      },
+      {
+        "agent": "backend-engineer",
+        "artifact": "python-amqp-consumer"
+      },
+      {
+        "agent": "backend-engineer",
+        "artifact": "python-amqp-publisher"
+      },
+      {
+        "agent": "backend-engineer",
+        "artifact": "python-benchmark"
+      },
+      {
+        "agent": "backend-engineer",
+        "artifact": "python-composition-root"
+      },
+      {
+        "agent": "backend-engineer",
+        "artifact": "python-concurrency-package"
+      },
+      {
+        "agent": "backend-engineer",
+        "artifact": "python-cqrs-handlers"
+      },
+      {
+        "agent": "backend-engineer",
+        "artifact": "python-domain-model"
+      },
+      {
+        "agent": "backend-engineer",
+        "artifact": "python-error-handling"
+      },
+      {
+        "agent": "backend-engineer",
+        "artifact": "python-event-consumer"
+      },
+      {
+        "agent": "backend-engineer",
+        "artifact": "python-grpc-handler"
+      },
+      {
+        "agent": "backend-engineer",
+        "artifact": "python-http-handler"
+      },
+      {
+        "agent": "backend-engineer",
+        "artifact": "python-http-middleware"
+      },
+      {
+        "agent": "backend-engineer",
+        "artifact": "python-integration-test"
+      },
+      {
+        "agent": "backend-engineer",
+        "artifact": "python-mongodb-repository"
+      },
+      {
+        "agent": "backend-engineer",
+        "artifact": "python-openapi-generated-code"
+      },
+      {
+        "agent": "backend-engineer",
+        "artifact": "python-outbox-relay"
+      },
+      {
+        "agent": "backend-engineer",
+        "artifact": "python-repository-implementation"
+      },
+      {
+        "agent": "backend-engineer",
+        "artifact": "python-service-skeleton"
       },
       {
         "agent": "backend-engineer",
