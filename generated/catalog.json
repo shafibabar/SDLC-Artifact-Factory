@@ -115,7 +115,9 @@
       ]
     },
     "chaos-experiment-suite": {
-      "agents": [],
+      "agents": [
+        "test-strategist"
+      ],
       "skills": [
         "go-chaos-test",
         "python-chaos-test"
@@ -378,7 +380,9 @@
       ]
     },
     "gherkin-feature-file": {
-      "agents": [],
+      "agents": [
+        "test-strategist"
+      ],
       "skills": [
         "bdd-feature-file"
       ]
@@ -426,7 +430,9 @@
       ]
     },
     "go-contract-test": {
-      "agents": [],
+      "agents": [
+        "test-strategist"
+      ],
       "skills": [
         "go-contract-test"
       ]
@@ -448,7 +454,9 @@
       ]
     },
     "go-e2e-test-suite": {
-      "agents": [],
+      "agents": [
+        "test-strategist"
+      ],
       "skills": [
         "go-e2e-test"
       ]
@@ -560,7 +568,9 @@
       ]
     },
     "go-test-doubles": {
-      "agents": [],
+      "agents": [
+        "test-strategist"
+      ],
       "skills": [
         "mock-generation"
       ]
@@ -574,7 +584,9 @@
       ]
     },
     "go-test-fixtures": {
-      "agents": [],
+      "agents": [
+        "test-strategist"
+      ],
       "skills": [
         "test-fixture-design"
       ]
@@ -668,7 +680,9 @@
       ]
     },
     "load-test-suite": {
-      "agents": [],
+      "agents": [
+        "test-strategist"
+      ],
       "skills": [
         "go-load-test",
         "python-load-test"
@@ -722,7 +736,9 @@
       ]
     },
     "mutation-report": {
-      "agents": [],
+      "agents": [
+        "test-strategist"
+      ],
       "skills": [
         "go-mutation-test",
         "python-mutation-test"
@@ -763,7 +779,9 @@
       ]
     },
     "performance-regression-gate": {
-      "agents": [],
+      "agents": [
+        "test-strategist"
+      ],
       "skills": [
         "go-performance-test",
         "python-performance-test"
@@ -856,7 +874,9 @@
       ]
     },
     "python-contract-test": {
-      "agents": [],
+      "agents": [
+        "test-strategist"
+      ],
       "skills": [
         "python-contract-test"
       ]
@@ -874,7 +894,9 @@
       ]
     },
     "python-e2e-test-suite": {
-      "agents": [],
+      "agents": [
+        "test-strategist"
+      ],
       "skills": [
         "python-e2e-test"
       ]
@@ -1157,7 +1179,9 @@
       ]
     },
     "test-strategy": {
-      "agents": [],
+      "agents": [
+        "test-strategist"
+      ],
       "skills": [
         "test-pyramid"
       ]
@@ -1751,8 +1775,10 @@
       ]
     },
     "testing": {
-      "agent_count": 0,
-      "agents": [],
+      "agent_count": 1,
+      "agents": [
+        "test-strategist"
+      ],
       "artifacts": [
         "acceptance-criteria-document",
         "chaos-experiment-suite",
@@ -2468,12 +2494,25 @@
       },
       {
         "created": "2026-06-25",
-        "domain": null,
+        "domain": "testing",
         "file": "agents/test-strategist.md",
-        "has_acceptance_test": false,
+        "has_acceptance_test": true,
         "name": "test-strategist",
         "phase": "implement, quality",
-        "produces": [],
+        "produces": [
+          "chaos-experiment-suite",
+          "gherkin-feature-file",
+          "go-contract-test",
+          "go-e2e-test-suite",
+          "go-test-doubles",
+          "go-test-fixtures",
+          "load-test-suite",
+          "mutation-report",
+          "performance-regression-gate",
+          "python-contract-test",
+          "python-e2e-test-suite",
+          "test-strategy"
+        ],
         "role": "SDET — test discipline, Test Pyramid, BDD feature files, and cross-cutting system tests",
         "skills": [
           "bdd-feature-file",
@@ -2483,7 +2522,7 @@
           "methodology-review",
           "test-pyramid"
         ],
-        "status": null,
+        "status": "stable",
         "tags": [
           "bdd",
           "implement",
@@ -2504,7 +2543,7 @@
           "Skill",
           "Write"
         ],
-        "version": "2.6.1"
+        "version": "3.0.0"
       },
       {
         "created": "2026-06-25",
@@ -11600,7 +11639,7 @@
     "artifacts": 186,
     "commands": 15,
     "domains": 14,
-    "edges_agent_produces": 73,
+    "edges_agent_produces": 85,
     "edges_agent_skills": 189,
     "edges_skill_produces": 195,
     "edges_skill_related": 1409,
@@ -11611,10 +11650,10 @@
     "unresolved_skill_related": 0
   },
   "coverage": {
-    "agents_with_acceptance_test": 6,
-    "agents_with_domain": 5,
-    "agents_with_produces": 5,
-    "agents_with_status": 5,
+    "agents_with_acceptance_test": 7,
+    "agents_with_domain": 6,
+    "agents_with_produces": 6,
+    "agents_with_status": 6,
     "commands_with_test": 15,
     "research_files_cited": 138,
     "skills_with_assets": 6,
@@ -11924,6 +11963,54 @@
       {
         "agent": "product-strategist",
         "artifact": "vision-statement"
+      },
+      {
+        "agent": "test-strategist",
+        "artifact": "chaos-experiment-suite"
+      },
+      {
+        "agent": "test-strategist",
+        "artifact": "gherkin-feature-file"
+      },
+      {
+        "agent": "test-strategist",
+        "artifact": "go-contract-test"
+      },
+      {
+        "agent": "test-strategist",
+        "artifact": "go-e2e-test-suite"
+      },
+      {
+        "agent": "test-strategist",
+        "artifact": "go-test-doubles"
+      },
+      {
+        "agent": "test-strategist",
+        "artifact": "go-test-fixtures"
+      },
+      {
+        "agent": "test-strategist",
+        "artifact": "load-test-suite"
+      },
+      {
+        "agent": "test-strategist",
+        "artifact": "mutation-report"
+      },
+      {
+        "agent": "test-strategist",
+        "artifact": "performance-regression-gate"
+      },
+      {
+        "agent": "test-strategist",
+        "artifact": "python-contract-test"
+      },
+      {
+        "agent": "test-strategist",
+        "artifact": "python-e2e-test-suite"
+      },
+      {
+        "agent": "test-strategist",
+        "artifact": "test-strategy"
       }
     ],
     "agent_skills": [
