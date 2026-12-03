@@ -10,6 +10,10 @@ Format: [Semantic Version] — Date — Description
 
 ### Added
 
+- 2026-12-03 — **Fresh-Eyes agent pass: `domain-modeler` 2.0.0 to the P5 agent standard (#1544, PR #1550, into `fresh-eyes/agent-pass`; D049).**
+  - **Agent:** a trigger-surface description; 10 `produces` entries; `domain: domain-modeling`; `status: stable`; seams matching enterprise-architect, data-architect and backend-engineer; a new Behavioral Directives index; 3 citation defects fixed.
+  - **Acceptance test:** the existing Wave 2 test (an agent-run Event Storming Big Picture) still passes.
+  - **Progress:** 9 of 13 agents now carry the P5 fields.
 - 2026-12-03 — **Fresh-Eyes agent pass: `enterprise-architect` 2.0.0 to the P5 agent standard (#1543, PR #1549, into `fresh-eyes/agent-pass`; D049).**
   - **Agent:** a trigger-surface description; 13 `produces` entries in execution order; `domain: architecture`; `status: stable`; seams with domain-modeler (who chooses the context-map patterns), data-architect, platform-engineer and backend-engineer; a new Behavioral Directives index of 22 bullets, each verified; several out-of-date lines corrected.
   - **Acceptance test:** new, written by a separate subagent. A lean product's container diagram must stay one modular monolith with one schema per module, and keep business logic out of the gateway, despite stakeholder requests. It passes.

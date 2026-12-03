@@ -23,7 +23,9 @@
       ]
     },
     "aggregate-design": {
-      "agents": [],
+      "agents": [
+        "domain-modeler"
+      ],
       "skills": [
         "aggregate-design"
       ]
@@ -146,7 +148,9 @@
       ]
     },
     "command-catalog": {
-      "agents": [],
+      "agents": [
+        "domain-modeler"
+      ],
       "skills": [
         "command-catalog"
       ]
@@ -202,7 +206,9 @@
       ]
     },
     "context-map": {
-      "agents": [],
+      "agents": [
+        "domain-modeler"
+      ],
       "skills": [
         "bounded-context-mapping",
         "context-map-patterns"
@@ -322,19 +328,25 @@
       ]
     },
     "domain-event-catalog": {
-      "agents": [],
+      "agents": [
+        "domain-modeler"
+      ],
       "skills": [
         "domain-event-catalog"
       ]
     },
     "domain-model": {
-      "agents": [],
+      "agents": [
+        "domain-modeler"
+      ],
       "skills": [
         "aggregate-design"
       ]
     },
     "domain-story": {
-      "agents": [],
+      "agents": [
+        "domain-modeler"
+      ],
       "skills": [
         "domain-storytelling"
       ]
@@ -372,7 +384,9 @@
       ]
     },
     "event-storming-session": {
-      "agents": [],
+      "agents": [
+        "domain-modeler"
+      ],
       "skills": [
         "event-storming-facilitation"
       ]
@@ -1116,7 +1130,9 @@
       ]
     },
     "read-model": {
-      "agents": [],
+      "agents": [
+        "domain-modeler"
+      ],
       "skills": [
         "read-model-design"
       ]
@@ -1219,7 +1235,9 @@
       ]
     },
     "subdomain-classification": {
-      "agents": [],
+      "agents": [
+        "domain-modeler"
+      ],
       "skills": [
         "subdomain-distillation"
       ]
@@ -1271,7 +1289,9 @@
       ]
     },
     "ubiquitous-language": {
-      "agents": [],
+      "agents": [
+        "domain-modeler"
+      ],
       "skills": [
         "ubiquitous-language"
       ]
@@ -1593,8 +1613,10 @@
       ]
     },
     "domain-modeling": {
-      "agent_count": 0,
-      "agents": [],
+      "agent_count": 1,
+      "agents": [
+        "domain-modeler"
+      ],
       "artifacts": [
         "aggregate-design",
         "command-catalog",
@@ -2136,13 +2158,24 @@
       },
       {
         "created": "2026-06-25",
-        "domain": null,
+        "domain": "domain-modeling",
         "file": "agents/domain-modeler.md",
         "has_acceptance_test": true,
         "name": "domain-modeler",
         "phase": "design",
-        "produces": [],
-        "role": "Domain Modelling — Bounded Contexts, Domain Events, Aggregates, CQRS model",
+        "produces": [
+          "aggregate-design",
+          "command-catalog",
+          "context-map",
+          "domain-event-catalog",
+          "domain-model",
+          "domain-story",
+          "event-storming-session",
+          "read-model",
+          "subdomain-classification",
+          "ubiquitous-language"
+        ],
+        "role": "Domain Modelling — Event Storming, subdomains, Ubiquitous Language, Bounded Contexts and the Context Map, Aggregates, Domain Events, Commands, Read Models",
         "skills": [
           "aggregate-design",
           "bounded-context-mapping",
@@ -2159,7 +2192,7 @@
           "subdomain-distillation",
           "ubiquitous-language"
         ],
-        "status": null,
+        "status": "stable",
         "tags": [
           "aggregate",
           "bounded-context",
@@ -2178,7 +2211,7 @@
           "Skill",
           "Write"
         ],
-        "version": "1.9.0"
+        "version": "2.0.0"
       },
       {
         "created": "2026-06-25",
@@ -11757,7 +11790,7 @@
     "artifacts": 186,
     "commands": 15,
     "domains": 14,
-    "edges_agent_produces": 118,
+    "edges_agent_produces": 128,
     "edges_agent_skills": 189,
     "edges_skill_produces": 195,
     "edges_skill_related": 1409,
@@ -11769,9 +11802,9 @@
   },
   "coverage": {
     "agents_with_acceptance_test": 9,
-    "agents_with_domain": 8,
-    "agents_with_produces": 8,
-    "agents_with_status": 8,
+    "agents_with_domain": 9,
+    "agents_with_produces": 9,
+    "agents_with_status": 9,
     "commands_with_test": 15,
     "research_files_cited": 138,
     "skills_with_assets": 6,
@@ -11905,6 +11938,46 @@
       {
         "agent": "data-architect",
         "artifact": "event-schema"
+      },
+      {
+        "agent": "domain-modeler",
+        "artifact": "aggregate-design"
+      },
+      {
+        "agent": "domain-modeler",
+        "artifact": "command-catalog"
+      },
+      {
+        "agent": "domain-modeler",
+        "artifact": "context-map"
+      },
+      {
+        "agent": "domain-modeler",
+        "artifact": "domain-event-catalog"
+      },
+      {
+        "agent": "domain-modeler",
+        "artifact": "domain-model"
+      },
+      {
+        "agent": "domain-modeler",
+        "artifact": "domain-story"
+      },
+      {
+        "agent": "domain-modeler",
+        "artifact": "event-storming-session"
+      },
+      {
+        "agent": "domain-modeler",
+        "artifact": "read-model"
+      },
+      {
+        "agent": "domain-modeler",
+        "artifact": "subdomain-classification"
+      },
+      {
+        "agent": "domain-modeler",
+        "artifact": "ubiquitous-language"
       },
       {
         "agent": "enterprise-architect",
