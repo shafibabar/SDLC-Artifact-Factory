@@ -16,7 +16,7 @@ description: >
   domain from documents or in a workshop, when /sdlc-design or
   /sdlc-event-storm runs, or when asked to "event storm" a product. Used by
   domain-modeler.
-version: 3.0.0
+version: 3.0.1
 phase: design
 owner: domain-modeler
 created: 2026-06-25
