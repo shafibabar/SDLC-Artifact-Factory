@@ -36,7 +36,7 @@ A whole-repo traversal to find refactor ideas. It looks at the components **as t
 | 00 | Baseline health | all | done | [00-baseline.md](00-baseline.md) |
 | 01 | Dogfood run (`--plugin-dir`, sample product) | usage | partial — Strategy done, paused at Ideate step 1 of 11; defects filed as #1247–#1258 | [01-dogfood.md](01-dogfood.md) |
 | 02–08 | Skills by domain | depth | superseded — each Phase C wave writes its own findings file | — |
-| 09 | Agents + commands + hooks + repo-root scripts | depth/usage | pending | 09-agents-commands-hooks.md |
+| 09 | Agents + commands + hooks + repo-root scripts + schemas | depth/usage | done (2026-12-03) | [09-agents-commands-hooks.md](09-agents-commands-hooks.md) |
 | 10 | Maintainability | maintainability | pending | 10-maintainability.md |
 | 11 | Portability | portability | pending | 11-portability.md |
 | 12 | Synthesis: ranked backlog + P5–P9 re-plan | all | pending | 12-synthesis.md |
