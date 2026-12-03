@@ -1,6 +1,6 @@
 # Canonical Ubiquitous Language
 
-**Last updated:** 2026-10-25
+**Last updated:** 2026-12-03
 **Maintained by:** glossary-management skill
 **Rule:** Use every term exactly as defined here. Synonyms are not acceptable substitutes.
 
@@ -96,6 +96,7 @@
 |---|---|
 | **Change Data Capture (CDC)** | A technique for detecting and capturing row-level changes in a database and publishing them as an ordered event stream to downstream consumers. |
 | **Circuit Breaker** | A resilience pattern that detects repeated failures when calling a downstream service and temporarily stops calling it (opens the circuit) to prevent cascading failures. Has three states: Closed (normal), Open (failing), Half-Open (testing recovery). |
+| **Compensating Transaction** | A local transaction that semantically undoes a committed Saga step (refund a charge, release a reservation), because a committed step cannot be rolled back. Compensations run in reverse order when a later step fails; only a compensatable step before the Saga's pivot has one, and every such step must have it written (Richardson). |
 | **Confinement** | Katherine Cox-Buday's term for structuring concurrent code so that, by construction, only one goroutine can ever touch a given piece of data — eliminating the need for a mutex or channel entirely, since the race a synchronization primitive would have prevented cannot occur in the first place. Ad hoc confinement (a convention respected by the code, e.g. each goroutine in a fan-out writes only to its own destination variable) is distinct from lexical confinement (enforced by scope — a channel or variable simply isn't visible outside the goroutine that owns it). |
 | **Dead Letter Queue (DLQ)** | A queue that receives messages that have failed processing after exhausting all retry attempts. Used for manual inspection, alerting, and eventual remediation. |
 | **Event Choreography** | An integration style where services communicate by publishing and subscribing to Domain Events. No central orchestrator. Each service decides how to react to events it receives. |
@@ -108,6 +109,8 @@
 | **Immutable Events** | Domain Events cannot be modified after they have been published. They are an append-only, permanent record of what happened. |
 | **Rate Limiting** | A control mechanism that restricts how many requests a client can make to a service within a defined time window. |
 | **Retry and Backoff** | A resilience pattern that retries a failed operation after a delay. The delay increases between retries (exponential backoff) to avoid overwhelming a recovering system. |
+| **Saga** | A sequence of local transactions, one per service, coordinated by messages, that replaces a distributed transaction (two-phase commit) across services' databases. It gives atomicity by Compensating Transaction, consistency and durability, but not isolation. Coordinated by Event Choreography (`event-driven-patterns`) or by an orchestrator (`workflow-orchestration`); each step is compensatable, the pivot (the point of no return), or retriable (Richardson). |
+| **Semantic Lock** | An application-level state (for example `pending approval`) that marks a record as mid-Saga: set by the Saga's first compensatable step and cleared by a later retriable step or a Compensating Transaction. It blocks nothing the way a database lock does; every reader and writer honours it. The default countermeasure for a Saga's missing isolation (Richardson). |
 | **Throttling** | A mechanism that reduces the rate at which a service processes requests, typically to protect downstream dependencies or manage resource consumption. |
 | **Transactional Outbox** | A pattern for reliably publishing Domain Events alongside a database write in a single atomic transaction. An outbox table in the same database stores pending events; a separate process publishes them to the message broker, guaranteeing at-least-once delivery. |
 

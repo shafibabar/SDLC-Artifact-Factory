@@ -11,7 +11,7 @@ description: >
   small (lean) product, script clicks or endpoints into steps, change a
   scenario so it matches the code or passes, or report scenarios as passing
   without a run. Produces artifacts/<product>/implement/features/US-n.feature.
-version: 3.0.1
+version: 3.1.0
 phase: implement
 owner: test-strategist
 created: 2026-06-25
@@ -19,7 +19,7 @@ tags: [implement, quality, bdd, gherkin, feature-file, godog, executable-spec, g
 produces: gherkin-feature-file
 domain: testing
 status: stable
-related: [acceptance-criteria, example-mapping, test-pyramid, go-e2e-test, python-e2e-test, react-e2e-testing, uat-scenario, nfr-specification, glossary-management, methodology-review]
+related: [acceptance-criteria, example-mapping, test-pyramid, python-unit-test, go-e2e-test, python-e2e-test, react-e2e-testing, uat-scenario, nfr-specification, glossary-management, methodology-review]
 sources:
   - research/testing/specification-by-example-adzic.md
   - research/requirements-and-user-stories/lean-agile-atdd-pugh.md
@@ -29,6 +29,7 @@ sources:
   - research/testing/godog-official-docs.md
   - research/testing/playwright-official-docs.md
   - research/testing/pytest-official-docs.md
+  - research/testing/python-gherkin-tools-official-docs.md
 ---
 
 # BDD Feature File
@@ -117,7 +118,7 @@ Not `When she sends a DELETE request`, not `Then the row is removed`, not a `# n
 - **"The code refunds 50%, so I'll write 50%."** *Reason:* the defect becomes the specification. *Instead:* keep the agreed value, name the ID and both values, ask.
 - **"I'll add a scenario for the case they forgot."** *Reason:* its outcome is a rule nobody agreed. *Instead:* put the question to the product owner; add it once the criteria have it.
 - **`Scenario: Refused # negative`.** *Reason:* a comment must start its own line, so trailing text is not a comment and filters nothing. *Instead:* tags above the scenario.
-- **"All tests passed" from an unbound or empty suite.** *Reason:* godog passes undefined steps unless strict, and passes when it finds no features. *Instead:* strict mode, assert features were found, report counts.
+- **"All tests passed" from an unbound or empty suite.** *Reason:* godog passes undefined steps unless strict, and passes when it finds no features; pytest-bdd passes unbound files, empty scenarios, outlines without rows, dropped duplicates and skips. *Instead:* godog strict with a features-found check; pytest-bdd with strict markers and the guard; report counts.
 - **Eleven near-identical Examples rows.** *Reason:* a row that proves nothing new only hides the rules. *Instead:* keep rows whose removal would lose something; split mixed rules.
 - **`@wip` to get CI green.** *Reason:* the criterion is now unproven. *Instead:* say the gate is red for that ID.
 - **"It runs in CI, so it is living documentation."** *Reason:* that is half; the verified result must also be rendered readably. *Instead:* generate the report.
@@ -134,6 +135,7 @@ Not `When she sends a DELETE request`, not `Then the row is removed`, not a `# n
 | `./references/deriving-scenarios.md` | Criteria to scenarios, readiness, examples, changes |
 | `./references/gherkin-syntax.md` | Writing or fixing Gherkin |
 | `./references/binding-and-running.md` | Step definitions, running, reporting, upkeep |
+| `./templates/pytest-bdd-conftest.py` | Binding Python scenarios: the guard against scenarios that did not run |
 | `./examples/01-lean-food-truck-preorder.md` | A small product, or a request to cover only the happy path |
 | `./examples/02-standard-library-renewal.md` | Rules, an outline pruned, rule-format criteria, clicks rewritten |
 | `./examples/03-enterprise-payment-approval.md` | Tenants, a decision table, eventual outcomes, a build that disagrees |

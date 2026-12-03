@@ -1235,6 +1235,7 @@ A testing approach where the consumer of an API defines the contract it expects,
 | **Change Data Capture (CDC)** | A technique for capturing row-level changes in a database as an event stream |
 | **Circuit Breaker** | A resilience pattern that stops calling a failing service to prevent cascading failures |
 | **Command** | A user-invokable workflow component that orchestrates agents, skills, and tools to produce a defined outcome |
+| **Compensating Transaction** | A local transaction that semantically undoes a committed Saga step, run in reverse order when a later step fails |
 | **Consumer-Driven Contract** | A contract testing approach where consumers define the expectations they have of providers |
 | **CQRS (Command Query Responsibility Segregation)** | A pattern that separates read models from write models |
 | **Data Classification** | The process of categorizing data by sensitivity, regulatory scope, and handling requirements |
@@ -1265,6 +1266,8 @@ A testing approach where the consumer of an API defines the contract it expects,
 | **Progressive Delivery** | A deployment approach that gradually exposes new features to subsets of users |
 | **Read Model** | In CQRS, the optimized data structure used to serve query operations |
 | **Retry and Backoff** | A resilience pattern that retries failed operations with increasing delays |
+| **Saga** | A sequence of local transactions across services, coordinated by messages, that replaces a distributed transaction; undone by Compensating Transactions |
+| **Semantic Lock** | An application-level state marking a record as mid-Saga, the default countermeasure for a Saga's missing isolation |
 | **Separation of Concerns** | A design principle that separates a program into sections with distinct responsibilities |
 | **Skill** | A reusable, loadable unit of domain expertise — knowledge and guidance without reasoning |
 | **SLI / SLO / SLA** | Service Level Indicator / Objective / Agreement — metrics and commitments for service reliability |

@@ -1,6 +1,6 @@
 # Binding, Running, Reporting and Upkeep
 
-Self-contained. Use when writing step definitions, running scenarios, deriving browser tests from the same criteria, reporting results, or tidying a grown suite. No code here was compiled or run: confirm each call against the installed tool version.
+Self-contained. Use when writing step definitions, running scenarios, deriving browser tests from the same criteria, reporting results, or tidying a grown suite. The Go code here was not compiled or run: confirm each call against the installed tool version. The Python setup was run (§ Python).
 
 ## Order of work
 
@@ -58,9 +58,35 @@ func InitializeScenario(sc *godog.ScenarioContext) {
 }
 ```
 
-## Python
+## Python: pytest-bdd
 
-The research library covers pytest but no Gherkin binding library, so this skill names none. Put the choice to the product owner as an open item (an added dependency needs a reason), and verify its handling of undefined steps, `Rule:` and tags before gating on it. Step code goes under `tests/`. Whatever runs it: a run that collects nothing fails (pytest exits 5 when no tests are collected), and markers are registered with strict checking.
+The product owner chose pytest-bdd, with checks that fail the build when a scenario did not really run (D048, 2026-11-26). Everything below was run in a throwaway environment on 2026-12-03 (Python 3.15.2): pytest-bdd 9.0.1, pytest 9.2.0, gherkin-official 43.1.0, pytest-cov 7.1.0. Other versions are unverified; re-prove the guard after any upgrade.
+
+What pytest-bdd does on its own (proven): a missing step definition fails the scenario at run time (not at `--collect-only`); `scenarios()` errors when **every** bound file is empty; a run that collects nothing exits 5, and so does `-m AC-US-n.m` when no scenario carries the tag, but only if nothing else is selected. Each of these **passed silently, exit 0**: a feature file the module does not bind; one empty file among others; a scenario with no steps; an outline with no example rows (it runs once with the literal `<id>` text); two scenarios with one name in a file (one is dropped); an `@skip` tag; an `@xfail` scenario that fails; `pytest.skip()` or `pytest.xfail()` inside a step. Do not gate on `--generate-missing` (exit 0 even when steps are missing) or on `--cucumberjson` (a skipped scenario is absent; a missing step leaves the earlier steps `passed` and no `failed` status).
+
+Setup, merged into the `pyproject.toml` that `python-makefile` owns, beside `python-unit-test`'s pinned tools and `strict = true`:
+
+```toml
+[dependency-groups]
+dev = [
+    # ...python-unit-test's pinned tools, then:
+    "pytest-bdd==9.0.1",
+    "gherkin-official==43.1.0",   # the guard imports it
+]
+
+[tool.pytest.ini_options]
+markers = [
+    "AC-US-4.1: Customer cancels before cooking starts",          # one line per criterion tag
+    "AC-US-4.2: Cancelling is refused once cooking has started",
+]
+```
+
+- **Strict markers, every tag registered.** With `strict = true` an unregistered `@AC-US-n.m` or `@wip` is a collection error (exit 2); without it, only a warning and exit 0. A registered `@xfail` scenario that passes fails (strict xfail). Register each criterion tag by hand from the criteria, so a mistyped tag fails.
+- **Explicit binding of the whole folder.** Steps live in `tests/bdd/`: `test_features.py` holds `scenarios("../../artifacts/<product>/implement/features")` (relative to that module) and the step functions, which take state from a fresh per-scenario fixture.
+- **The guard.** Copy `../templates/pytest-bdd-conftest.py` to `tests/bdd/conftest.py`. Before `-m`/`-k` deselection, so a filtered run is checked too, it fails the run (exit 1) on: no feature files; a feature or `Rule` with no scenarios; duplicate scenario names; a scenario with no steps; an outline with no example rows; `@skip`, `@skipif`, `@xfail` or `@wip`; any scenario not bound to a collected test. It also turns a scenario skipped or xfailed inside a step into a failure. Each was seen failing in the lab. It reads pytest-bdd's internal scenario registry, which is why the version is pinned.
+- **Run** `pytest tests/bdd` for scenarios, `pytest tests/bdd -m "AC-US-4.2"` for one criterion. A run that does not collect `tests/bdd/` does not load the guard and is no BDD verdict.
+- **Coverage** stays with `python-unit-test`'s gate: its one full `pytest tests` run with `--cov --cov-branch` includes the scenarios, lists `tests/bdd/conftest.py` as test support, and returns NO RESULT when the guard fails (proven). No coverage flags in settings.
+- Unverified: `pytest-xdist`, ambiguous or overlapping step definitions, other Python versions.
 
 ## Browser journeys
 

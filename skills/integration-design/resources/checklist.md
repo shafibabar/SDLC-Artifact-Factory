@@ -28,7 +28,7 @@ Resource for `integration-design`. Run after `./scripts/validate-integration-des
 - [ ] No synchronous external call unprotected inside an event consumer's critical path.
 
 ## Data and models
-- [ ] Every foreign model enters through an anti-corruption layer; the domain sees only its port.
+- [ ] Each foreign model is handled as its Context Map line says (`context-map-patterns`): an Anticorruption Layer line has a port, adapter and translator, and the domain sees only its port; a Conformist line uses the upstream model directly, with no layer. No layer is added just because a system is external.
 - [ ] Every cross-context read names API composition, event replication or Change Data Capture, and why.
 - [ ] Change Data Capture only where the source can't publish events.
 - [ ] No shared database between services (or between modules' schemas in a monolith).

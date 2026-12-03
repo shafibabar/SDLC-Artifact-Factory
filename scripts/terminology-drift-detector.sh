@@ -48,7 +48,7 @@ DRIFT_PATTERNS = [
     # Quick Reference in glossary-management). Coarse and warning-only: this
     # script cannot reliably distinguish "naming the pattern" from adjectival
     # use, so it over-flags a little on purpose. The agent-type
-    # methodology-compliance-check hook makes the authoritative, nuanced call.
+    # methodology-review hook (agent type) makes the authoritative, nuanced call.
     (re.compile(r"\bcircuit breaker\b"), "Circuit Breaker"),
     (re.compile(r"\bleast privilege\b(?! \()"), "Principle of Least Privilege"),
 ]

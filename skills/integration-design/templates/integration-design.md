@@ -57,6 +57,8 @@ traces-to: [design/context-map.md, design/architecture/container-diagram.md, ide
 
 ## Anti-Corruption Layers
 
+<!-- Only the lines the Context Map marks Anticorruption Layer (context-map-patterns). A Conformist line uses the upstream model directly and has no row here. -->
+
 | Foreign system or context | Domain port | Adapter | What is translated |
 |---|---|---|---|
 | [system] | [port, in our language] | [adapter location] | [the fields and codes the domain uses] |
