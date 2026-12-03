@@ -45,7 +45,7 @@ A whole-repo traversal to find refactor ideas. It looks at the components **as t
 
 ## Refactor campaign progress (scope expanded 2026-10-11: discover + augment)
 
-Plan: `~/.claude/plans/now-that-opus-5-5-transient-blossom.md`. Phases A and B and Waves 1 and 2 are merged; Wave 3 (testing) is merged; the agent pass (#1539) is at close-out; see HANDOFF.md.
+Plan: `~/.claude/plans/now-that-opus-5-5-transient-blossom.md`. Phases A and B and Waves 1 and 2 are merged; Wave 3 (testing) is merged; the agent pass (#1539) is merged; see HANDOFF.md.
 
 | Phase | Parent | Status |
 |---|---|---|
@@ -55,7 +55,7 @@ Plan: `~/.claude/plans/now-that-opus-5-5-transient-blossom.md`. Phases A and B a
 | C / Wave 1 — strategy + discovery + validation (21 skills + 2 new) | #1292 | **done** — merged to main via #1375 (53af4ce). Findings: [wave-1-findings.md](wave-1-findings.md) (50); 15 research files; decisions D045, D046; 23 skills rebuilt (PRs #1351–#1374), all clean on structure, layout and evals |
 | C / Wave 2 — domain-modeling + architecture (24 skills + 1 new) | #1376 | **done** — merged to main via #1448 (d845109); 25 skills rebuilt (#1387–#1411, #1423), 7 research files, pipeline D047. Findings: [wave-2-findings.md](wave-2-findings.md). Follow-up #1438 merged via #1449 (918b31f) |
 | C / Wave 3 — testing (24 skills) | #1450 | **merged to `main` 2026-12-03 (PR #1535)** — decisions D048; all 24 skills rebuilt; eval follow-ups #1533 (python-unit-test) and #1534 (test-pyramid) done. Findings: [wave-3-findings.md](wave-3-findings.md). Branch `fresh-eyes/wave-3-testing`. Cold start: [HANDOFF.md](HANDOFF.md) |
-| Agent pass (13 agents) | #1539 | **at close-out 2026-12-03** — decisions D049; out-of-date lines fixed (#1540); test-strategist, requirements-analyst, enterprise-architect and domain-modeler at the P5 standard with passing acceptance tests (#1541–#1544); 9 of 13 agents done. Findings: [agent-pass-findings.md](agent-pass-findings.md). Branch `fresh-eyes/agent-pass`. Follow-ups #1552–#1554 |
+| Agent pass (13 agents) | #1539 | **merged to `main` 2026-12-03 (PR #1555)** — decisions D049; out-of-date lines fixed (#1540); test-strategist, requirements-analyst, enterprise-architect and domain-modeler at the P5 standard with passing acceptance tests (#1541–#1544); 9 of 13 agents done. Findings: [agent-pass-findings.md](agent-pass-findings.md). Branch `fresh-eyes/agent-pass`. Follow-ups #1552–#1554 |
 
 Phase A facts a resuming session needs:
 - Evals live at ROOT `evals/<skill>/<case>/` — `claude plugin eval` refuses dirs inside `skills/`.
