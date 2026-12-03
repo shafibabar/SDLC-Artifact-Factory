@@ -83,7 +83,7 @@ Building software products at a professional quality bar requires deep, simultan
 |---|---|
 | **Repository Purpose** | Claude Code plugin for full-lifecycle, artifact-producing SDLC automation |
 | **Status** | Active Development |
-| **Maturity** | Complete and live-verified (186 skills, 13 agents, 15 commands, 7 hooks, 7 schemas) — Fresh-Eyes Refactor active: Waves 1 to 3 merged or at close-out (Wave 3, testing, 24 skills rebuilt, branch `fresh-eyes/wave-3-testing`); Architecture Review campaign paused at P5 (5 of 13 agents done) |
+| **Maturity** | Complete and live-verified (186 skills, 13 agents, 15 commands, 7 hooks, 7 schemas) — Fresh-Eyes Refactor active: Waves 1 to 3 merged (Wave 3, testing, 24 skills rebuilt, merged 2026-12-03); next: the agent pass; Architecture Review campaign paused at P5 (5 of 13 agents done) |
 | **Documentation Standard** | Markdown, GitHub-compatible, frontmatter-governed |
 | **Governance Model** | Methodology-first; DDD, Event Storming, TDD, BDD, and SOLID are non-negotiable |
 | **Target Users** | Product Managers, Architects, Engineers, AI Engineers, Enterprise Teams |

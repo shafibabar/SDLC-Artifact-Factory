@@ -1,13 +1,13 @@
-# Cold start: Fresh-Eyes Wave 3 (testing), at close-out 2026-12-02
+# Cold start: Fresh-Eyes after Wave 3 (testing), merged to `main` 2026-12-03
 
-All 24 testing skills are rebuilt and merged into branch `fresh-eyes/wave-3-testing`. The close-out (#1503, PR #1532, merged into the wave branch 2026-12-02) applied every cross-skill follow-up and re-ran the evals; the PR from the wave branch to `main` is with the product owner for review. Follow-ups #1533 and #1534 are done and merged into the wave branch (2026-12-02). **No Wave 3 work is on `main` until the wave branch is merged.**
+All 24 testing skills are rebuilt and merged into branch `fresh-eyes/wave-3-testing`. The close-out (#1503, PR #1532, merged into the wave branch 2026-12-02) applied every cross-skill follow-up and re-ran the evals; follow-ups #1533 and #1534 were done the same day. **The product owner approved the wave, and PR #1535 merged it to `main` on 2026-12-03** (merge commit `e4271a7`). The branch `fresh-eyes/wave-3-testing` is kept for reference.
 
 ## Where the work is
 
 | What | Where |
 |---|---|
 | Parent issue (decisions, check-ins, follow-ups in its comments) | #1450 |
-| All finished Wave 3 work | branch `fresh-eyes/wave-3-testing` |
+| All finished Wave 3 work | `main` (merged from `fresh-eyes/wave-3-testing`, PR #1535) |
 | Decisions (authoritative, with every follow-up) | `.sdlc-memory/tree/self/decisions/D048.md` on that branch |
 | Audit findings | `discovery/fresh-eyes/wave-3-findings.md` and `wave-3/` on that branch |
 | Finished rebuild: `go-contract-test` | #1489, PR #1506, merged into the wave branch. The research notes from its interrupted first attempt are kept in `discovery/fresh-eyes/handoff/go-contract-test-notes.md`; its sections 11 and 12 are superseded by the decisions of 2026-11-28 in D048. |
@@ -27,8 +27,8 @@ All 24 testing skills are rebuilt and merged into branch `fresh-eyes/wave-3-test
 
 ## Next steps
 
-1. The PR `fresh-eyes/wave-3-testing` to `main` is open for the product owner's review; it is never auto-merged.
-2. After `main`: the agent pass, then the Fresh-Eyes synthesis decides whether the paused Architecture Review campaign continues.
+1. The agent pass. Its scope is not written down anywhere yet: plan it with the product owner before building.
+2. Then the Fresh-Eyes synthesis decides whether the paused Architecture Review campaign continues.
 
 ## How the work is run (product owner's working preferences)
 
