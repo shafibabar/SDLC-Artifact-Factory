@@ -1,13 +1,17 @@
 {
   "artifacts": {
     "acceptance-criteria-document": {
-      "agents": [],
+      "agents": [
+        "requirements-analyst"
+      ],
       "skills": [
         "acceptance-criteria"
       ]
     },
     "acceptance-sign-off-record": {
-      "agents": [],
+      "agents": [
+        "requirements-analyst"
+      ],
       "skills": [
         "acceptance-sign-off"
       ]
@@ -59,13 +63,17 @@
       ]
     },
     "assumption-test": {
-      "agents": [],
+      "agents": [
+        "requirements-analyst"
+      ],
       "skills": [
         "opportunity-solution-tree"
       ]
     },
     "beta-program": {
-      "agents": [],
+      "agents": [
+        "requirements-analyst"
+      ],
       "skills": [
         "beta-program-design"
       ]
@@ -328,7 +336,9 @@
       ]
     },
     "epic-list": {
-      "agents": [],
+      "agents": [
+        "requirements-analyst"
+      ],
       "skills": [
         "epic-definition"
       ]
@@ -354,7 +364,9 @@
       ]
     },
     "example-map": {
-      "agents": [],
+      "agents": [
+        "requirements-analyst"
+      ],
       "skills": [
         "example-mapping"
       ]
@@ -368,13 +380,17 @@
       ]
     },
     "feedback-log": {
-      "agents": [],
+      "agents": [
+        "requirements-analyst"
+      ],
       "skills": [
         "feedback-template"
       ]
     },
     "functional-requirements-document": {
-      "agents": [],
+      "agents": [
+        "requirements-analyst"
+      ],
       "skills": [
         "requirements-analysis"
       ]
@@ -636,7 +652,9 @@
       ]
     },
     "impact-map": {
-      "agents": [],
+      "agents": [
+        "requirements-analyst"
+      ],
       "skills": [
         "impact-mapping"
       ]
@@ -654,19 +672,25 @@
       ]
     },
     "interview-guide": {
-      "agents": [],
+      "agents": [
+        "requirements-analyst"
+      ],
       "skills": [
         "jtbd-analysis"
       ]
     },
     "interview-snapshot": {
-      "agents": [],
+      "agents": [
+        "requirements-analyst"
+      ],
       "skills": [
         "jtbd-analysis"
       ]
     },
     "jtbd-analysis": {
-      "agents": [],
+      "agents": [
+        "requirements-analyst"
+      ],
       "skills": [
         "jtbd-analysis"
       ]
@@ -724,7 +748,9 @@
       ]
     },
     "moscow-prioritized-backlog": {
-      "agents": [],
+      "agents": [
+        "requirements-analyst"
+      ],
       "skills": [
         "moscow-prioritization"
       ]
@@ -745,7 +771,9 @@
       ]
     },
     "nfr-specification": {
-      "agents": [],
+      "agents": [
+        "requirements-analyst"
+      ],
       "skills": [
         "nfr-specification"
       ]
@@ -773,7 +801,9 @@
       ]
     },
     "opportunity-solution-tree": {
-      "agents": [],
+      "agents": [
+        "requirements-analyst"
+      ],
       "skills": [
         "opportunity-solution-tree"
       ]
@@ -1201,13 +1231,17 @@
       ]
     },
     "uat-plan": {
-      "agents": [],
+      "agents": [
+        "requirements-analyst"
+      ],
       "skills": [
         "uat-plan"
       ]
     },
     "uat-scenario": {
-      "agents": [],
+      "agents": [
+        "requirements-analyst"
+      ],
       "skills": [
         "uat-scenario"
       ]
@@ -1237,19 +1271,25 @@
       ]
     },
     "user-persona": {
-      "agents": [],
+      "agents": [
+        "requirements-analyst"
+      ],
       "skills": [
         "user-persona"
       ]
     },
     "user-story-backlog": {
-      "agents": [],
+      "agents": [
+        "requirements-analyst"
+      ],
       "skills": [
         "user-story-writing"
       ]
     },
     "user-story-map": {
-      "agents": [],
+      "agents": [
+        "requirements-analyst"
+      ],
       "skills": [
         "story-mapping"
       ]
@@ -1480,11 +1520,18 @@
       ]
     },
     "discovery": {
-      "agent_count": 0,
-      "agents": [],
+      "agent_count": 1,
+      "agents": [
+        "requirements-analyst"
+      ],
       "artifacts": [
+        "acceptance-criteria-document",
+        "acceptance-sign-off-record",
         "assumption-test",
+        "beta-program",
         "epic-list",
+        "example-map",
+        "feedback-log",
         "functional-requirements-document",
         "impact-map",
         "interview-guide",
@@ -1493,6 +1540,8 @@
         "moscow-prioritized-backlog",
         "nfr-specification",
         "opportunity-solution-tree",
+        "uat-plan",
+        "uat-scenario",
         "user-persona",
         "user-story-backlog",
         "user-story-map"
@@ -2360,12 +2409,33 @@
       },
       {
         "created": "2026-06-24",
-        "domain": null,
+        "domain": "discovery",
         "file": "agents/requirements-analyst.md",
         "has_acceptance_test": false,
         "name": "requirements-analyst",
         "phase": "ideate, customer-validation",
-        "produces": [],
+        "produces": [
+          "acceptance-criteria-document",
+          "acceptance-sign-off-record",
+          "assumption-test",
+          "beta-program",
+          "epic-list",
+          "example-map",
+          "feedback-log",
+          "functional-requirements-document",
+          "impact-map",
+          "interview-guide",
+          "interview-snapshot",
+          "jtbd-analysis",
+          "moscow-prioritized-backlog",
+          "nfr-specification",
+          "opportunity-solution-tree",
+          "uat-plan",
+          "uat-scenario",
+          "user-persona",
+          "user-story-backlog",
+          "user-story-map"
+        ],
         "role": "Requirements & Discovery — Ideate phase ownership; Customer Validation phase ownership",
         "skills": [
           "acceptance-criteria",
@@ -2389,13 +2459,16 @@
           "user-persona",
           "user-story-writing"
         ],
-        "status": null,
+        "status": "stable",
         "tags": [
+          "acceptance-criteria",
           "backlog",
+          "customer-validation",
           "discovery",
           "ideate",
           "phase-owner",
           "requirements",
+          "uat",
           "user-stories"
         ],
         "tools": [
@@ -2407,7 +2480,7 @@
           "Skill",
           "Write"
         ],
-        "version": "1.13.0"
+        "version": "2.0.0"
       },
       {
         "created": "2026-06-25",
@@ -11639,7 +11712,7 @@
     "artifacts": 186,
     "commands": 15,
     "domains": 14,
-    "edges_agent_produces": 85,
+    "edges_agent_produces": 105,
     "edges_agent_skills": 189,
     "edges_skill_produces": 195,
     "edges_skill_related": 1409,
@@ -11651,9 +11724,9 @@
   },
   "coverage": {
     "agents_with_acceptance_test": 7,
-    "agents_with_domain": 6,
-    "agents_with_produces": 6,
-    "agents_with_status": 6,
+    "agents_with_domain": 7,
+    "agents_with_produces": 7,
+    "agents_with_status": 7,
     "commands_with_test": 15,
     "research_files_cited": 138,
     "skills_with_assets": 6,
@@ -11963,6 +12036,86 @@
       {
         "agent": "product-strategist",
         "artifact": "vision-statement"
+      },
+      {
+        "agent": "requirements-analyst",
+        "artifact": "acceptance-criteria-document"
+      },
+      {
+        "agent": "requirements-analyst",
+        "artifact": "acceptance-sign-off-record"
+      },
+      {
+        "agent": "requirements-analyst",
+        "artifact": "assumption-test"
+      },
+      {
+        "agent": "requirements-analyst",
+        "artifact": "beta-program"
+      },
+      {
+        "agent": "requirements-analyst",
+        "artifact": "epic-list"
+      },
+      {
+        "agent": "requirements-analyst",
+        "artifact": "example-map"
+      },
+      {
+        "agent": "requirements-analyst",
+        "artifact": "feedback-log"
+      },
+      {
+        "agent": "requirements-analyst",
+        "artifact": "functional-requirements-document"
+      },
+      {
+        "agent": "requirements-analyst",
+        "artifact": "impact-map"
+      },
+      {
+        "agent": "requirements-analyst",
+        "artifact": "interview-guide"
+      },
+      {
+        "agent": "requirements-analyst",
+        "artifact": "interview-snapshot"
+      },
+      {
+        "agent": "requirements-analyst",
+        "artifact": "jtbd-analysis"
+      },
+      {
+        "agent": "requirements-analyst",
+        "artifact": "moscow-prioritized-backlog"
+      },
+      {
+        "agent": "requirements-analyst",
+        "artifact": "nfr-specification"
+      },
+      {
+        "agent": "requirements-analyst",
+        "artifact": "opportunity-solution-tree"
+      },
+      {
+        "agent": "requirements-analyst",
+        "artifact": "uat-plan"
+      },
+      {
+        "agent": "requirements-analyst",
+        "artifact": "uat-scenario"
+      },
+      {
+        "agent": "requirements-analyst",
+        "artifact": "user-persona"
+      },
+      {
+        "agent": "requirements-analyst",
+        "artifact": "user-story-backlog"
+      },
+      {
+        "agent": "requirements-analyst",
+        "artifact": "user-story-map"
       },
       {
         "agent": "test-strategist",
