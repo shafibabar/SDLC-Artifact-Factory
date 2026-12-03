@@ -10,6 +10,13 @@ Format: [Semantic Version] — Date — Description
 
 ### Added
 
+- 2026-12-03 — **Small skill inconsistencies fixed (#1554, PR #1559).**
+  - **`integration-design` 3.1.0:** builds the translation the Context Map line calls for. A Conformist line uses the upstream model directly; an external system alone never earns an anti-corruption layer (D047-5, Evans).
+  - **`requirements-analyst` 2.1.0:** preloads `ddd-agent-handoff` and records its three Ideate hand-overs.
+  - **Glossary (`glossary-management` 1.22.0, CLAUDE.md):** Saga, Compensating Transaction and Semantic Lock are canonical terms; Q004 is closed.
+  - **`bdd-feature-file` 3.1.0:** pytest-bdd 9.0.1 per D048, with a guard template that fails the build on 9 kinds of silently passing suite, each proven in a throwaway lab.
+  - **Left as decided:** the Python got/want rule was already covered; the test-only-logic rule stays dropped.
+  - **Evals pass:** `integration-design` 3/3 (+0.89), `bdd-feature-file` 3/3 (+1.00).
 - 2026-12-03 — **Fix: the methodology check no longer blocks a correct lean Event Storming board (#1552, PR #1557).** `methodology-review` 1.3.0 is aligned with the rebuilt skills and D047/D048. It adds no new rules; every check names the artifact type or Event Storming level it is judged on and the skill that holds it:
   - **Event Storming:** per-level checks; no Commands or Aggregates expected in a Big Picture; boundaries are candidates; an assumed card needs only its label.
   - **TDD:** `tdd-gate` checks existence only; Go, Python and TypeScript; coverage per `test-pyramid`.
