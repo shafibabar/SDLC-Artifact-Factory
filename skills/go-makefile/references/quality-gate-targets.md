@@ -21,7 +21,7 @@ GO        ?= go
 PKG       := ./...
 VERSION   ?= $(shell git describe --tags --always --dirty)
 IMAGE     ?= $(SERVICE_NAME):$(VERSION)
-COVER_MIN ?= 80
+COVER_EXCEPTIONS = $(if $(wildcard coverage-exceptions.txt),--exclusions coverage-exceptions.txt)
 
 .PHONY: help
 help: ## List available targets
@@ -63,13 +63,13 @@ test: ## Unit + integration tests, race detector always on
 	$(GO) test -race -shuffle=on -timeout=120s $(PKG)
 
 .PHONY: cover
-cover: ## test, plus coverage measured and enforced against COVER_MIN
-	$(GO) test -race -covermode=atomic -coverprofile=coverage.out $(PKG)
-	@./scripts/check-coverage.sh coverage.out $(COVER_MIN)
+cover: ## test, plus the 100% statement and branch coverage gates (any non-zero exit blocks)
+	@./scripts/check-go-line-coverage.sh $(COVER_EXCEPTIONS) --out coverage.out .
+	@./scripts/check-go-branch-coverage.sh $(COVER_EXCEPTIONS) .
 
 .PHONY: bench
 bench: ## Single-run benchmark with allocation reporting (dev-time; see references/coverage-and-benchmark-standard.md)
-	$(GO) test -run=^$$ -bench=. -benchmem $(PKG)
+	$(GO) test -tags perf -run=^$$ -bench=. -benchmem $(PKG)
 
 ## ---- Container (local convenience only — CI builds via docker/build-push-action, not this target) ----
 .PHONY: docker
@@ -84,9 +84,9 @@ ci: tidy generate vet lint arch vuln cover ## Everything CI runs — the one com
 
 `bench` and `docker` are deliberately **absent from `ci`**. `bench` is a single, unreplicated run —
 useful for a developer iterating on a hot path (`go-performance-optimization`'s domain), but not
-statistically valid evidence of a regression; the CI-gated, `benchstat`-compared version of this
-same measurement is `go-performance-test`'s dedicated job, run separately from `make ci` because
-a `-count=10` benchmark sweep is too slow for the PR-loop fast-feedback budget. `docker` is a
+statistically valid evidence of a regression; the side-by-side, `benchstat`-judged comparison of
+old and new code is `go-performance-test`'s own workflow, run separately from `make ci` because
+many rounds on two builds are too slow for the PR-loop fast-feedback budget. `docker` is a
 local convenience; the platform's CI image step (`ci-pipeline`) calls `docker/build-push-action`
 directly for registry-aware layer caching and digest output, not this target — the two build the
 same `Dockerfile` (`go-dockerfile`'s domain) through different front doors for different reasons
@@ -260,9 +260,10 @@ static checks, so it runs after every check that can fail without touching the n
 
 ### `test` / `cover`
 
-Full standard (race detector, coverage threshold and its exclusions, `-shuffle=on`) in
+Full standard (race detector, the coverage gate and its exclusions, `-shuffle=on`) in
 `references/coverage-and-benchmark-standard.md`. In brief: `-race` is never optional, coverage is
-enforced (not just measured) against `COVER_MIN`, and this is the single most expensive step in
+enforced (not just measured) at 100% of statement blocks and of `gobco` branches, a "no result"
+blocks like a gap, and this is the single most expensive step in
 `ci` — compiling and executing the entire test suite with the race detector's instrumentation
 overhead — which is exactly why it runs last: every cheaper check that could have failed the
 build already had its chance to fail it for free.

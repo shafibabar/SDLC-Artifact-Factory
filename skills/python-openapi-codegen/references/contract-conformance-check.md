@@ -39,14 +39,17 @@ constraint, the same "no broker, no SaaS" posture `go-contract-test` takes.
 
 ```bash
 # Breaking-change gate: exit non-zero if the derived schema breaks the approved contract.
-oasdiff breaking api/openapi.yaml openapi.gen.json --fail-on ERR
+oasdiff breaking api/openapi.yaml openapi.gen.json --fail-on WARN
 ```
 
-`oasdiff breaking` reports removed endpoints, removed/renamed required fields, narrowed types,
-tightened constraints, changed status codes, and removed enum values as `ERR`; `--fail-on ERR`
-turns any of them into a non-zero exit that fails the pipeline. Additive changes (a new optional
-field, a new endpoint) are reported as `INFO`/`WARN` and do not fail — matching
-`api-contract-design`'s "additive = no version bump" rule.
+`oasdiff breaking` reports breaking changes such as removed endpoints, removed required response
+fields and narrowed types as `ERR`, and others, such as a removed request field or query parameter,
+as `WARN`; `--fail-on WARN` turns either into a non-zero exit that fails the pipeline (with `ERR`,
+a removed request field passes). Additive changes (a new optional field, a new endpoint) do not
+fail — matching `api-contract-design`'s "additive = no version bump" rule. oasdiff rates two
+breaking changes as information only, so this command alone passes them: an optional response field
+removed or renamed, and a documented error response removed. `python-contract-test`'s gate ships
+the severity file that makes them fail.
 
 For an *exact*-match posture (the derived schema must equal the approved contract with zero drift of
 any kind, additive included), use the full changelog and fail on any entry:
@@ -78,7 +81,7 @@ python scripts/export-openapi.py > "$DERIVED"
 openapi-spec-validator "$DERIVED"
 
 # 3. Fail the build if the code's derived schema breaks the approved contract.
-if ! oasdiff breaking "$CONTRACT" "$DERIVED" --fail-on ERR; then
+if ! oasdiff breaking "$CONTRACT" "$DERIVED" --fail-on WARN; then
   echo "FAIL: the implementation breaks the approved API contract ($CONTRACT)."
   echo "Fix the CODE to match the contract, or take the contract change through"
   echo "api-contract-design re-approval FIRST — never edit $CONTRACT to match the code."
@@ -97,8 +100,9 @@ echo "PASS: derived schema conforms to the approved contract."
 ## Wiring Into the Pipeline
 
 This is a GitHub Actions job (the repo CI/CD default), gating the same PR as the tests. It runs
-alongside — not instead of — `mypy`/`pyright` (the static-type gate) and `schemathesis`
-(`python-contract-test`, which property-tests the live app *against* the same OpenAPI schema).
+alongside — not instead of — `mypy`/`pyright` (the static-type gate) and the provider conformance
+test of `python-contract-test` (which sends real requests through the app and checks each response
+against the authored `api/openapi.yaml`).
 
 ```yaml
 # .github/workflows/api-conformance.yml (excerpt)

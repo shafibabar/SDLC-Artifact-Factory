@@ -137,15 +137,12 @@ again later (a cache that can be invalidated and rebuilt) — that needs an expl
 
 Use for a lock-free counter or boolean flag under high contention, when the guarded
 state is exactly one field — cheaper than a `Mutex` at that size, and never a
-substitute for one on anything larger. Two real, in-repo instances:
+substitute for one on anything larger. A real, in-repo instance:
 
 - `go-event-consumer`'s liveness heartbeat keeps two independent `atomic.Int64`
   timestamps, `lastTickerPulse` and `lastLoopPulse` — updated without a lock from
   the ticker goroutine and the consume loop respectively, read without a lock by
   whatever reports liveness.
-- `go-chaos-test`'s `faultyPublisher` uses `failNext atomic.Bool` to flip fault
-  injection on and off from a test goroutine while the publish path reads it
-  concurrently — a single boolean flag, exactly the shape `atomic` is for.
 
 Reaching for `atomic` on a struct with several related fields that must change
 together is the failure mode to avoid — that is a torn-update bug waiting to

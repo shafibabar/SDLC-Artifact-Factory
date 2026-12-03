@@ -25,7 +25,7 @@ the same reasoning that chose `chi` over gin/echo and `pgx` over `database/sql`.
 [project]
 name = "dataasset-service"
 version = "0.1.0"
-requires-python = ">=3.12"
+requires-python = ">=3.14"
 dependencies = [
     "fastapi>=0.115",
     "uvicorn[standard]>=0.32",
@@ -39,15 +39,17 @@ dependencies = [
 dev = [
     "ruff>=0.8",
     "mypy>=1.13",
-    "pytest>=8.3",
-    "pytest-asyncio>=0.24",
-    "pytest-cov>=6.0",
-    "testcontainers>=4.8",
+    "pytest==9.2.0",          # test tools pinned (python-unit-test)
+    "pytest-asyncio==1.5.0",
+    "pytest-cov==7.1.0",
+    "coverage==7.17.5",
+    "hypothesis==6.170.17",
+    "testcontainers==4.15.0",   # harness: python-integration-test
 ]
 
 # ---- ruff: lint + format in one tool ----------------------------------------
 [tool.ruff]
-target-version = "py312"
+target-version = "py314"
 line-length = 100
 
 [tool.ruff.lint]
@@ -62,7 +64,7 @@ select = ["E", "F", "I", "UP", "B", "ASYNC", "RUF"]
 
 # ---- mypy: the mandatory type gate ------------------------------------------
 [tool.mypy]
-python_version = "3.12"
+python_version = "3.14"
 strict = true                 # the whole strict bundle on by default
 warn_unreachable = true
 warn_redundant_casts = true
@@ -72,21 +74,32 @@ warn_redundant_casts = true
 module = ["aiokafka.*"]
 ignore_missing_imports = true
 
-# ---- pytest: coverage is a GATE, not a printed number -----------------------
+# ---- pytest: one table for every suite; no coverage flags here ---------------
 [tool.pytest.ini_options]
 asyncio_mode = "auto"         # pytest-asyncio drives async test functions
-addopts = "--cov=app --cov-report=term-missing --cov-fail-under=80 -q"
+asyncio_default_fixture_loop_scope = "function"
+asyncio_default_test_loop_scope = "function"
 testpaths = ["tests"]
-
-[tool.coverage.run]
-omit = ["app/codegen/*", "*/__main__.py"]  # generated + composition roots
+pythonpath = [".", "src"]     # "." for "from tests.fakes import ..."
+strict = true                 # unknown markers and keys, non-strict xfail, duplicate ids
+empty_parameter_set_mark = "fail_at_collect"
+filterwarnings = [
+    "error::RuntimeWarning",  # a coroutine never awaited
+    "error::pytest.PytestUnraisableExceptionWarning",
+    "error::pytest.PytestCollectionWarning",
+    "error::pytest.PytestAssertRewriteWarning",
+]
+markers = ["integration: needs a real database or broker; not a unit test"]
 ```
 
-The coverage threshold (`--cov-fail-under=80`) lives here, read identically by `make test` locally
-and by `make ci` in the pipeline — there is no second copy in a CI YAML to drift out of sync. `app/codegen/*`
-(the generated OpenAPI client) is omitted from coverage the same way `go-makefile` filters
-`_gen.go`/`.pb.go`: generated code compiles into tested packages and would otherwise inflate or
-deflate the number on churn nobody wrote.
+The coverage gate is not configured here. `make test` runs `scripts/check-python-coverage.sh` (copied
+from `python-unit-test`), which requires 100% of lines and 100% of branches over the full run, writes
+its own coverage configuration and reads the JSON report. There is no `--cov` flag, `fail_under` or
+`omit` in `pyproject.toml`: a coverage flag in shared settings fails every subset run, and a single
+percentage passes with code hidden. Generated code (marked in the file's leading comments) is
+excluded automatically; `...` placeholder bodies and `if TYPE_CHECKING:` blocks are approved as a
+class and printed on every run; every other exclusion goes in `coverage-exceptions.txt` once the
+product owner approves it. `make ci` and the pipeline run the same target, so there is no second copy to drift.
 
 ---
 
@@ -101,7 +114,7 @@ fails.
 ```makefile
 freshness:
 	uv lock                       # recompute uv.lock from pyproject.toml
-	uv run python -m app.codegen  # regen the OpenAPI client / models
+	uv run python -m classification.codegen  # regen the OpenAPI client / models
 	git diff --exit-code          # non-empty diff => committed artifacts were stale
 ```
 
@@ -111,7 +124,7 @@ dependencies. The next person to run `make install` (or `uv lock`) gets a surpri
 not author and cannot easily attribute. The freshness gate makes staleness fail *the PR that
 introduced it*, where it is cheap to fix, instead of ambushing an unrelated teammate later. This is
 the identical rule the Go roster enforces with its own trailing `git diff --exit-code`; only the
-generators (`uv lock`, `python -m app.codegen`) differ from Go's (`go mod tidy`, `go generate`).
+generators (`uv lock`, `python -m classification.codegen`) differ from Go's (`go mod tidy`, `go generate`).
 
 ---
 
@@ -134,29 +147,29 @@ jobs:
       # Install uv (pinned) — the only tool the runner needs; uv provisions
       # the exact Python version and every dev dependency from uv.lock.
       - name: Install uv
-        uses: astral-sh/setup-uv@v4
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
-          version: "0.5.11"        # pinned, never @latest — an upstream uv
+          version: "0.13.10"       # pinned, never @latest — an upstream uv
                                    # release must not fail an unrelated PR
           enable-cache: true
 
       - name: Pin Python
-        run: uv python install 3.12
+        run: uv python install 3.14.4
 
       # The entire quality gate is one line. Every check — ruff, mypy, pytest,
-      # coverage, freshness — runs through the SAME Makefile targets a developer
+      # coverage gate, freshness — runs through the SAME Makefile targets a developer
       # runs locally. There is no CI-only command here to drift from the Makefile.
       - name: Run the full CI gate
         run: make ci
 ```
 
 The whole point is the last step. A pipeline that instead wrote `run: ruff check .` then
-`run: mypy app` then `run: pytest --cov ...` would be maintaining a *second* definition of the gate
+`run: mypy src/classification` then `run: pytest --cov ...` would be maintaining a *second* definition of the gate
 that inevitably drifts from the Makefile — a flag added locally but not in YAML, or vice versa —
 and reintroduces exactly the "passes locally, fails in CI" gap the CI-Parity Principle exists to
 close. One definition, in the Makefile; CI is a thin caller.
 
-`astral-sh/setup-uv` is pinned to an exact version for the same reason `go-makefile` pins
+`astral-sh/setup-uv` is pinned by commit SHA (and uv to an exact version) for the same reason `go-makefile` pins
 `golangci-lint`: a floating `@latest` lets an upstream tool release fail a PR that changed nothing,
 turning an unrelated dependency's release schedule into a source of red builds.
 

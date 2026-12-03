@@ -10,7 +10,7 @@ description: >
   React+TypeScript screens. Grounds all UX decisions in the Ubiquitous Language
   and domain model.
 role: UX design authority — journey maps, information architecture, user flows, and UI component specifications (Shared and Local)
-version: 2.3.0
+version: 2.5.0
 phase: design
 owner: shafi
 created: 2026-06-25
@@ -149,7 +149,7 @@ Produce component specs for all Organisms, Templates, and Pages using the `ui-co
 - **Declare each component's Scope** — Shared (`packages/design-system`, consumed by every fragment) or Local (one microfrontend fragment, per `microfrontend-architecture`) — using `ui-component-spec`'s promotion criteria (domain-agnostic, needed identically by more than one fragment, stable). Default every component to Local; do not promote speculatively.
 - Spec all state variants (loading, empty, error, populated)
 - Spec all interactions and their system responses
-- Spec all accessibility requirements (WCAG 2.1 AA)
+- Spec all accessibility requirements (WCAG 2.2 AA)
 - For a Shared component, also spec its contract version (semver) and its design-token/styling contract (which tokens it consumes, whether it accepts any style override) — see `ui-component-spec`'s shared-component-contract reference
 - Build the component inventory with priority (P1 = MVP, P2 = full feature) and Scope
 
@@ -200,7 +200,7 @@ The component spec is the input to frontend test design:
 - Interaction behaviour → integration test scenarios
 - Accessibility requirements → automated accessibility test targets (axe-core)
 
-Ownership of accessibility testing is explicit: the ux-architect specifies the WCAG 2.1 AA requirements per component; the **frontend-engineer authors the accessibility tests** (via `react-accessibility` and `react-component-testing`), test-first; the test-strategist owns the testing standard those tests must meet. The ux-architect never writes tests.
+Ownership of accessibility testing is explicit: the ux-architect specifies the WCAG 2.2 AA requirements per component; the **frontend-engineer authors the accessibility tests** (via `react-accessibility` and `react-component-testing`), test-first, and owns the React testing standard those tests must meet, within the cross-stack test policy the test-strategist owns (`test-pyramid`). The ux-architect never writes tests.
 
 ---
 

@@ -15,7 +15,7 @@ expect() { # expect <label> <exit> [substring] -- <args...>
   local label="$1" want="$2" sub="$3"; shift 3
   local out code
   out="$("$VALIDATE" "$@" 2>&1)"; code=$?
-  if [ "$code" -eq "$want" ] && { [ -z "$sub" ] || echo "$out" | grep -qF -- "$sub"; }; then
+  if [ "$code" -eq "$want" ] && { [ -z "$sub" ] || echo "$out" | grep -F -- "$sub" >/dev/null; }; then
     _pass "validate-event-driven-patterns: $label"
   else
     _fail "validate-event-driven-patterns: $label" "exit $code; $(echo "$out" | grep -E 'FAIL|WARN' | head -5)"
@@ -134,7 +134,7 @@ cat > lean.md <<'EOF'
 EOF
 expect "a short lean section with no broker passes" 0 "" lean.md
 
-sed 's/^### Open Questions/### Topics and Ordering\n\n| Topic | Partition key | Ordering guaranteed | Consumer groups | Retention |\n|---|---|---|---|---|\n| t | k | o | g | r |\n\n### Open Questions/' lean.md > leantopics.md
+sed_multiline 's/^### Open Questions/### Topics and Ordering\n\n| Topic | Partition key | Ordering guaranteed | Consumer groups | Retention |\n|---|---|---|---|---|\n| t | k | o | g | r |\n\n### Open Questions/' lean.md > leantopics.md
 expect "lean with no broker but a topics table fails" 1 "no topics or delivery tables" leantopics.md
 
 sed 's/^- \*\*Broker:\*\*.*$/- **Broker:** [broker]/' good.md > nobroker.md

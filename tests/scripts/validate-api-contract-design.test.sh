@@ -23,14 +23,14 @@ else
   _fail "validate-api-contract-design: a fresh scaffold with only the placeholder row fails" "got exit $EXIT_CODE"
 fi
 
-if echo "$OUTPUT" | grep -q "1 check(s) failed" && echo "$OUTPUT" | grep -q "PASS: frontmatter has 'openapi-spec'"; then
+if echo "$OUTPUT" | grep "1 check(s) failed" >/dev/null && echo "$OUTPUT" | grep "PASS: frontmatter has 'openapi-spec'" >/dev/null; then
   _pass "validate-api-contract-design: fails exactly the placeholder-row check, not the correct frontmatter"
 else
   _fail "validate-api-contract-design: fails exactly the placeholder-row check, not the correct frontmatter" "expected 1 failure and passing frontmatter checks"
 fi
 
 # Replacing the placeholder row with a real endpoint makes it pass entirely.
-sed -i 's/| \[GET\/POST\/PUT\/PATCH\/DELETE\] | \[\/v1\/resource-path\] | \[Command or Read Model name it maps to\] | \[BearerAuth \/ none\] | \[Yes — Idempotency-Key supported \/ No — safe method\] |/| GET | \/v1\/compliance-gaps | ComplianceGapSummary Read Model | BearerAuth | No — safe method |/' "$FRESH"
+sed_in_place 's/| \[GET\/POST\/PUT\/PATCH\/DELETE\] | \[\/v1\/resource-path\] | \[Command or Read Model name it maps to\] | \[BearerAuth \/ none\] | \[Yes — Idempotency-Key supported \/ No — safe method\] |/| GET | \/v1\/compliance-gaps | ComplianceGapSummary Read Model | BearerAuth | No — safe method |/' "$FRESH"
 
 if "$VALIDATE" "$FRESH" >/dev/null 2>&1; then
   _pass "validate-api-contract-design: replacing the placeholder row with a real endpoint passes all checks"
@@ -40,9 +40,9 @@ fi
 
 # A doc missing a required Output Format section entirely must fail that
 # specific check without regressing the others.
-sed -i '/## Consumer Registry/,$d' "$FRESH"
+sed_in_place '/## Consumer Registry/,$d' "$FRESH"
 OUTPUT2="$("$VALIDATE" "$FRESH" 2>&1)"
-if echo "$OUTPUT2" | grep -q "FAIL: '## Consumer Registry' section present" && echo "$OUTPUT2" | grep -q "1 check(s) failed"; then
+if echo "$OUTPUT2" | grep "FAIL: '## Consumer Registry' section present" >/dev/null && echo "$OUTPUT2" | grep "1 check(s) failed" >/dev/null; then
   _pass "validate-api-contract-design: catches a missing Output Format section without false-failing the filled Endpoints table"
 else
   _fail "validate-api-contract-design: catches a missing Output Format section without false-failing the filled Endpoints table" "expected exactly 1 failure naming the missing section"

@@ -7,7 +7,7 @@ description: >
   allocation tracking; reasoning about GIL-bound vs I/O-bound hot paths;
   reducing object churn (no sync.Pool equivalent); and the async-vs-process
   decision for throughput. The Python analog of go-performance-optimization.
-version: 1.0.0
+version: 1.1.0
 phase: quality
 owner: backend-engineer
 created: 2026-07-31
@@ -15,7 +15,7 @@ tags: [quality, python, performance, profiling, py-spy, scalene, tracemalloc, gi
 produces: python-benchmark
 domain: backend
 status: stable
-related: [go-performance-optimization, python-async-concurrency, python-service-layer]
+related: [go-performance-optimization, python-performance-test, python-async-concurrency, python-service-layer]
 tools: [Bash]
 ---
 
@@ -42,9 +42,9 @@ This skill owns the **optimization workflow methodology**: which profiler answer
 
 ## Measure-First: The Hard Gate
 
-**No optimization change merges without a before/after measurement demonstrating the actual improvement, taken over multiple repetitions** (`timeit`, `pytest-benchmark`, or a `py-spy` sample comparison), never a single run — run-to-run variance in a GC'd, JIT-free interpreter routinely exceeds the delta being claimed. A PR justified by "this should be faster" or "this avoids an allocation," with no attached numbers, is rejected on that basis alone — the same standing an untested bug fix has in this repo.
+**No optimization change merges without a before/after measurement demonstrating the actual improvement, taken over multiple repetitions** (`timeit`, `pytest-benchmark`, or a `py-spy` sample comparison, old and new code run side by side on the same machine), never a single run — run-to-run variance in a GC'd, JIT-free interpreter routinely exceeds the delta being claimed. A PR justified by "this should be faster" or "this avoids an allocation," with no attached numbers, is rejected on that basis alone — the same standing an untested bug fix has in this repo.
 
-Unlike Go, Python has no `benchstat`/`b.ReportAllocs()` built into the test tool; the equivalent evidence is a `pytest-benchmark` comparison table or a pair of `py-spy`/`scalene` reports attached to the PR. Full measurement conventions and the honest divergence from Go's benchmark model: `references/optimization-patterns.md`.
+Unlike Go, Python has no `benchstat`/`b.ReportAllocs()` built into the test tool; the equivalent evidence is the side-by-side comparison of old and new code that `python-performance-test` owns (benchmarks in `tests/performance/`, marked `performance`, alternating rounds, a significance test; its verdict decides, never a single benchmark table), with `py-spy`/`scalene` reports attached to the PR to explain it. Full measurement conventions and the honest divergence from Go's benchmark model: `references/optimization-patterns.md`.
 
 ---
 
@@ -114,5 +114,5 @@ Produces profile-justified optimizations and the evidence beside them (the chang
 
 ```
 docs/perf/<path>-profile.md    (py-spy/scalene/tracemalloc output + before/after timing the measure-first gate requires)
-tests/perf/test_<name>.py      (pytest-benchmark comparison, where a repeatable micro-benchmark is warranted)
+tests/performance/test_<name>.py   (pytest-benchmark test marked `performance`, written and compared by the python-performance-test method)
 ```

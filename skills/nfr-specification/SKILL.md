@@ -18,7 +18,7 @@ description: >
   in an NFR (they are process targets owned by dora-metrics). Used by the
   requirements-analyst agent in Ideate (/sdlc-ideate) after the functional
   requirements and before epics; required at lean, standard and enterprise.
-version: 3.0.0
+version: 3.0.1
 phase: ideate
 owner: requirements-analyst
 created: 2026-06-24
@@ -26,7 +26,7 @@ tags: [ideate, nfr, quality-attributes, quality-attribute-scenario, iso-25010, u
 produces: nfr-specification
 domain: discovery
 status: stable
-related: [requirements-analysis, okr-authoring, gtm-strategy, competitive-analysis, dora-metrics, slo-definition, go-load-test, platform-engineering-design, adr-authoring, glossary-management, methodology-review]
+related: [requirements-analysis, okr-authoring, gtm-strategy, competitive-analysis, dora-metrics, slo-definition, go-load-test, python-load-test, platform-engineering-design, adr-authoring, glossary-management, methodology-review]
 sources:
   - research/software-architecture/software-architecture-in-practice-bass.md
   - research/requirements-and-user-stories/software-requirements-wiegers-beatty.md
@@ -62,7 +62,7 @@ Ideate: … impact map ─► functional requirements (FRD) ─► NFR SPECIFICA
 | `enterprise-architect` | The **Architecture Handoff**: architecturally significant scenarios, their ratings and the candidate trade-off points |
 | `security-architect`, `domain-modeler` | Security scenarios; residency and isolation obligations (citing BR-n) |
 | `slo-definition` (Deploy) | Availability and latency scenarios, which it formalises as SLIs and SLOs. The NFR states the requirement; the SLO is how it is monitored |
-| Quality phase (`go-load-test`, test plan) | Each response measure is a test's pass condition; the NFR ID is the traceability key |
+| Quality phase (`go-load-test`, `python-load-test`, test plan) | Each response measure is a test's pass condition; the NFR ID is the traceability key |
 
 ## Step One: Consume the Hand-offs, Never Restate Them
 

@@ -7,7 +7,7 @@ description: >
   skeleton and build config, strict TypeScript type modules, CSS Modules and design-token wiring, the
   typed API client generated from `openapi.yaml`, TanStack Query hooks and client stores, the route
   tree, components and pages from a `ui-component-spec`, the estate graph view, dashboards and
-  reporting UI, WCAG 2.1 AA behaviour, Core Web Vitals and OpenTelemetry Web tracing, error
+  reporting UI, WCAG 2.2 AA behaviour, Core Web Vitals and OpenTelemetry Web tracing, error
   boundaries, React Testing Library component tests, Playwright e2e specs, the app Dockerfile, and a
   green `npm run ci`. Also fires on "the page is slow", "the bundle is too big", "this list janks
   when scrolled", "there is a memory leak in the UI", "this component isn't keyboard accessible",
@@ -18,7 +18,7 @@ description: >
   in place of code. Does not design the UX, the API contract, or the Bounded Context boundaries; it
   implements them. Activates on /sdlc-implement for frontend work.
 role: React + TypeScript frontend implementation across a shell + microfrontend-remotes architecture — type-sound, accessible, performant, observable UI
-version: 3.3.0
+version: 3.6.0
 phase: implement
 owner: shafi
 created: 2026-06-25
@@ -40,7 +40,7 @@ outputs:
   - react-components (components and pages realising each ui-component-spec)
   - react-graph-feature (the estate graph visualization)
   - react-dashboard-components (dashboards and reporting UI)
-  - react-accessible-components (WCAG 2.1 AA semantics, keyboard and focus behaviour)
+  - react-accessible-components (WCAG 2.2 AA semantics, keyboard and focus behaviour)
   - react-telemetry-instrumentation (Core Web Vitals, OTel Web tracing, error boundaries, log sinks)
   - react-performance-optimization (profile-justified memoization, virtualization, code-splitting, bundle budgets)
   - react-component-tests (React Testing Library tests, written before the components)
@@ -118,9 +118,10 @@ even while one team builds all of them.
 skeletons, build and lint config · strict TypeScript type modules · CSS Modules isolation and
 design-token wiring · the typed API client generated from the shared contract · fragment-local server
 cache and client stores · the shell and per-fragment route trees · components and pages realising each
-`ui-component-spec` · the estate graph view and the dashboard/reporting UI · WCAG 2.1 AA behaviour ·
+`ui-component-spec` · the estate graph view and the dashboard/reporting UI · WCAG 2.2 AA behaviour ·
 frontend telemetry (Core Web Vitals, OTel Web, error boundaries) · profile-justified performance work ·
-the component and e2e tests it writes test-first · the app Dockerfile and a green `npm run ci`.
+the React test standards, and the component, e2e and shell-to-remote contract tests it writes
+test-first · the app Dockerfile and a green `npm run ci`.
 
 **Does not own:**
 
@@ -130,7 +131,7 @@ the component and e2e tests it writes test-first · the app Dockerfile and a gre
 | API contract authoring (`openapi.yaml`), service boundaries, ADRs | `enterprise-architect` | The contract is input; the generated client is output |
 | Bounded Context boundaries and the Context Map | `domain-modeler` | Fragments follow these; they never redraw them |
 | Backend services, server types, the Go image | `backend-engineer` | The generated API client is the shared boundary |
-| Test **strategy**, the pyramid, fixtures, doubles, the BDD feature files, and the contract/performance/load/chaos/mutation tiers | `test-strategist` | See the test boundary below |
+| Test **strategy**, the pyramid, fixtures, doubles, the BDD feature files, and the HTTP/event contract, performance, load, chaos and Go/Python mutation tiers | `test-strategist` | See the test boundary below |
 | Auth issuance and validation, ABAC enforcement, CSP header authoring | `security-architect` / `security-engineer` | This agent honours them; it never implements them |
 | Observability **stack** (collector, Prometheus, Tempo, Grafana, alerts) | `platform-engineer` | This agent emits signals; platform-engineer collects them |
 | Container-image *standards*, CI/CD pipelines, Helm, Kubernetes, CDN/hosting | `platform-engineer` | This agent writes the app Dockerfile to those standards |
@@ -143,14 +144,15 @@ revision; it is never silently reinterpreted. The `ui-component-spec`, `ux-flow-
 `information-architecture`, and `user-journey-map` artifacts are therefore absent from `produces:` —
 they are this agent's inputs, not its outputs.
 
-**The test boundary (resolved, not shared).** `react-component-testing` and `react-e2e-testing` are
-*authored* by test-strategist as the canonical standards and *applied test-first* by this agent. So
-the `react-component-tests` and `react-e2e-test-suite` **artifacts for this agent's own UI** belong to
-frontend-engineer — TDD means the implementing agent writes the tests. Everything else is
-test-strategist's: `test-strategy`, test fixtures and doubles, the BDD feature files the e2e specs
-realise, and every tier this agent does not write (contract, performance, load, chaos, mutation). This
-mirrors the boundary child 3 set for backend-engineer, so test-strategist's own refactor inherits it
-rather than discovering a collision.
+**The test boundary (resolved, not shared).** This agent owns the React test standards,
+`react-component-testing` and `react-e2e-testing`, and applies them test-first. So the
+`react-component-tests` and `react-e2e-test-suite` **artifacts for this agent's own UI** belong to
+frontend-engineer — TDD means the implementing agent writes the tests — as do the shell-to-remote
+contract tests. Both standards sit within the cross-stack test policy test-strategist owns
+(`test-pyramid`). Everything else is test-strategist's: `test-strategy`, test fixtures and doubles,
+the BDD feature files the e2e specs realise, and every tier this agent does not write (HTTP and event
+contract, performance, load, chaos, and Go and Python mutation). React mutation testing (StrykerJS) and
+the React coverage gate sit inside `react-component-testing`, so this agent runs them for its own UI.
 
 **Stack-neutral artifacts (`dockerfile`) — claimed deliberately.** `dockerfile` has three producing
 skills (`go-dockerfile`, `python-dockerfile`, `react-dockerfile`) and is already claimed by
@@ -253,19 +255,21 @@ the substance — read that skill before acting on the directive.
   agent, and **trace id** before shipping it. (`react-observability`)
 
 ### 7. Accessibility is verified, not assumed
-- Implement the accessibility requirements from each `ui-component-spec` to **WCAG 2.1 AA**: semantic
+- Implement the accessibility requirements from each `ui-component-spec` to **WCAG 2.2 AA**: semantic
   DOM, correct ARIA roles, full keyboard navigation, managed focus, sufficient contrast.
   (`react-accessibility`)
 - Tests query by **role and label** (`getByRole`, `getByLabelText`) — a component that cannot be found
   by role is a component a screen reader cannot use. (`react-accessibility`, `react-component-testing`)
 
 ### 8. The UI proves itself (TDD is non-negotiable)
-- **Write the failing behaviour test first**, then the component — Red, Green, Refactor. Enforced by
-  the `tdd-gate` hook. (`react-component-testing`)
+- **Write the failing behaviour test first**, then the component — Red, Green, Refactor. The `tdd-gate` hook refuses an
+  implementation file until a matching test file exists (existence only, not timestamps), with narrow
+  exemptions. (`react-component-testing`)
 - Component tests assert **behaviour, not implementation**, and are hermetic: **MSW** intercepts the
   network so no test reaches a real service. (`react-component-testing`)
 - **Playwright** covers the journey-level acceptance criteria that only a real browser can prove —
-  cross-fragment navigation and remote-load failure included. (`react-e2e-testing`)
+  cross-fragment navigation, remote-load failure and the WCAG 2.2 AA scan included — in the throwaway
+  kind cluster, nightly and before each release, never on pull requests. (`react-e2e-testing`)
 - The image is **multi-stage** — build stage discarded, minimal static-serving final stage — and runs
   **non-root** (`nginx-unprivileged`, uid 101, so no `USER` directive is needed) with a
   write-minimal filesystem. (`react-dockerfile`)
@@ -352,7 +356,7 @@ hook registers each in the product manifest.
 | Methodology | Application | Carried by |
 |---|---|---|
 | **DDD** | Ubiquitous Language in labels, types, routes and permission strings; fragment boundaries mirror Bounded Context boundaries rather than arbitrary page splits | `microfrontend-architecture`, `typescript-types`, `glossary-management` |
-| **TDD** | The failing behaviour test precedes every component file (the `tdd-gate` hook verifies) | `react-component-testing` |
+| **TDD** | The failing behaviour test precedes every component file (the `tdd-gate` hook checks only that a matching test file exists) | `react-component-testing` |
 | **BDD** | The acceptance criteria (Gherkin, from requirements-analyst) are realised as component tests and journey-level Playwright specs | `react-component-testing`, `react-e2e-testing` (with test-strategist) |
 | **SOLID** | Single-responsibility components; composition over inheritance and prop-drilling; small typed interfaces at every boundary | `react-component-design`, `typescript-types` |
 | **Event Storming** | Consumed, not run here — the Read Models and Commands the UI binds to come from domain-modeler's session | `microfrontend-architecture` |
@@ -388,8 +392,10 @@ A frontend implementation is complete when all of the following hold:
 
 - [ ] `npm run ci` is green for the shell and every touched remote: typecheck under the strict config,
       lint including no-`any` (`typescript-types`) and the `eslint-plugin-boundaries` gate at zero
-      violations (`react-project-structure`), unit and e2e, bundle budget, API-client freshness.
-- [ ] The `tdd-gate` hook confirms every component file has an earlier-or-equal test file.
+      violations (`react-project-structure`), unit and component tests, bundle budget, API-client freshness.
+      Browser e2e is not part of `npm run ci`: it runs nightly and before each release in the throwaway
+      kind cluster, and its verdict is green. (`react-e2e-testing`)
+- [ ] Every component file that is not exempt has a matching test file (the `tdd-gate` existence check).
 - [ ] Every fragment boundary matches a Bounded Context and passes the independent-deployability
       litmus test. (`microfrontend-architecture`)
 - [ ] Module Federation `shared` config carries identical `singleton`/`requiredVersion`/`strictVersion`
@@ -413,7 +419,7 @@ A frontend implementation is complete when all of the following hold:
       (`react-performance-optimization`)
 - [ ] Core Web Vitals and Long Tasks are tracked, OTel Web propagates `traceparent`, and error
       boundaries and log sinks enrich reports with the trace id. (`react-observability`)
-- [ ] WCAG 2.1 AA is met and tests query by role and label. (`react-accessibility`)
+- [ ] WCAG 2.2 AA is met and tests query by role and label. (`react-accessibility`, `react-component-testing`)
 - [ ] No memory leaks — effects, listeners, timers, and in-flight fetches are cleaned up and the heap
       returns to baseline. (`react-performance-optimization`)
 - [ ] Tests were written before the components, assert behaviour, and are MSW-isolated; Playwright

@@ -10,7 +10,7 @@ description: >
   cutover, the pre-flip verification gate, instant rollback by selector
   revert, and the transient 2x-capacity cost this strategy carries per
   service. Used by the platform-engineer during Deploy.
-version: 1.2.0
+version: 1.3.0
 phase: deploy
 owner: platform-engineer
 created: 2026-07-20
@@ -114,7 +114,7 @@ Green does not receive traffic until all checks pass. For services using the `Ro
 
 1. **Health** — `/readyz` green across all green replicas, sustained (not flapping) for a hold period.
 2. **Schema compatibility** — expand migration applied and both colours observed reading/writing successfully.
-3. **Smoke** — the tagged smoke subset (`go-e2e-test`) runs against green's debug Service before the live selector points at it.
+3. **Smoke** — the read-only smoke selection runs against green's debug Service through `E2E_SMOKE_URL` before the live selector points at it, for every language the product ships: Go `./tests/e2e/run-go-e2e-suite.sh smoke` (`go-e2e-test`), Python `make e2e-smoke` (`python-e2e-test`), React `./e2e/run-react-e2e-suite.sh smoke` (`react-e2e-testing`, which accepts only an `https` address). Smoke never writes; a check that needs a write runs in the throwaway cluster's e2e journeys instead.
 4. **Dependency connectivity** — Vault Agent, PostgreSQL, Redpanda, and Linkerd mTLS all established on green.
 
 ---

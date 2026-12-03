@@ -14,7 +14,7 @@ cd "$SCRATCH_DIR"
 expect() { # expect <label> <file> <exit> [substring that must appear]
   local out code
   out="$("$VALIDATE" "$2" 2>&1)"; code=$?
-  if [ "$code" -eq "$3" ] && { [ -z "${4:-}" ] || echo "$out" | grep -qF -- "$4"; }; then
+  if [ "$code" -eq "$3" ] && { [ -z "${4:-}" ] || echo "$out" | grep -F -- "$4" >/dev/null; }; then
     _pass "validate-system-context: $1"
   else
     _fail "validate-system-context: $1" "exit $code; $(echo "$out" | grep -E 'FAIL|WARN' | head -5)"
@@ -128,7 +128,7 @@ expect "a catalog element missing from the diagram fails" notondiag.md 1 "appear
 sed 's/|--------->|/|<-------->|/' good.md > twohead.md
 expect "a two-headed arrow on the diagram fails" twohead.md 1 "no two-headed arrow"
 
-sed 's/^| \[Person\]           |$/| [Person]           |\n| PostgreSQL         |/' good.md > tech.md
+sed_multiline 's/^| \[Person\]           |$/| [Person]           |\n| PostgreSQL         |/' good.md > tech.md
 expect "technology on the diagram fails" tech.md 1 "no containers, technology or infrastructure on the diagram"
 
 sed 's/^- \*\*Out of scope:\*\*.*$/- **Out of scope:** [none yet]/' good.md > scope.md

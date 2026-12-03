@@ -22,7 +22,7 @@ description: >
   composing security-implementation and observability instrumentation into
   the chain wired by python-fastapi-handler. Used by backend-engineer during
   Implement.
-version: 1.0.0
+version: 1.0.1
 phase: implement
 owner: backend-engineer
 created: 2026-07-31

@@ -28,7 +28,7 @@ created: 2026-12-14
 summary: Rebound Release 1 UAT: five scenarios over the three Musts at two pilot clinics on the canary, plus OAT (restore, rollback, alerting); decision on 2027-01-08.
 profile: standard
 release: Release 1 — Walking Skeleton (two partner clinics)
-traces_to: ideate/moscow.md; ideate/story-map.md (US-1, US-2, US-4); ideate/acceptance-criteria/*.md; quality/features/*.feature
+traces_to: ideate/moscow.md; ideate/story-map.md (US-1, US-2, US-4); ideate/acceptance-criteria/*.md; implement/features/*.feature
 ---
 
 # UAT Plan — Rebound, Release 1
@@ -45,9 +45,9 @@ traces_to: ideate/moscow.md; ideate/story-map.md (US-1, US-2, US-4); ideate/acce
 ## Scope Traceability
 | Must story | Acceptance criteria | Feature file | UAT scenarios | Risk |
 |---|---|---|---|---|
-| US-1 Confirm request for a long-gap appointment | AC-US-1 | features/confirm-request.feature | UAT-1a, UAT-1b | high: wrong timing annoys or misses patients |
-| US-2 Reply confirms or cancels | AC-US-2 | features/reply.feature | UAT-2a, UAT-2b | high |
-| US-4 Unconfirmed list at the cut-off | AC-US-4 | features/unconfirmed.feature | UAT-4a | normal |
+| US-1 Confirm request for a long-gap appointment | AC-US-1 | implement/features/US-1.feature | UAT-1a, UAT-1b | high: wrong timing annoys or misses patients |
+| US-2 Reply confirms or cancels | AC-US-2 | implement/features/US-2.feature | UAT-2a, UAT-2b | high |
+| US-4 Unconfirmed list at the cut-off | AC-US-4 | implement/features/US-4.feature | UAT-4a | normal |
 
 ## Out of Scope
 Shoulds US-3, US-5, US-6; Coulds US-7, US-8; Won'ts US-9–US-11. Front-desk observations on the waitlist (US-5) are logged as feedback.

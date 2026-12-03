@@ -114,6 +114,13 @@
         "cd-pipeline"
       ]
     },
+    "chaos-experiment-suite": {
+      "agents": [],
+      "skills": [
+        "go-chaos-test",
+        "python-chaos-test"
+      ]
+    },
     "ci-pipeline-workflow": {
       "agents": [
         "platform-engineer"
@@ -400,12 +407,6 @@
       ],
       "skills": [
         "go-performance-optimization"
-      ]
-    },
-    "go-chaos-test": {
-      "agents": [],
-      "skills": [
-        "go-chaos-test"
       ]
     },
     "go-composition-root": {
@@ -840,12 +841,6 @@
       "agents": [],
       "skills": [
         "python-performance-optimization"
-      ]
-    },
-    "python-chaos-test": {
-      "agents": [],
-      "skills": [
-        "python-chaos-test"
       ]
     },
     "python-composition-root": {
@@ -1760,9 +1755,9 @@
       "agents": [],
       "artifacts": [
         "acceptance-criteria-document",
+        "chaos-experiment-suite",
         "example-map",
         "gherkin-feature-file",
-        "go-chaos-test",
         "go-contract-test",
         "go-e2e-test-suite",
         "go-integration-test",
@@ -1773,7 +1768,6 @@
         "mutation-report",
         "performance-regression-gate",
         "pytest-suite",
-        "python-chaos-test",
         "python-contract-test",
         "python-e2e-test-suite",
         "python-integration-test",
@@ -1782,7 +1776,6 @@
         "test-strategy"
       ],
       "owners": [
-        "backend-engineer",
         "frontend-engineer",
         "requirements-analyst",
         "test-strategist"
@@ -1941,7 +1934,7 @@
           "Skill",
           "Write"
         ],
-        "version": "2.3.0"
+        "version": "2.9.0"
       },
       {
         "created": "2026-06-25",
@@ -2201,7 +2194,7 @@
           "Skill",
           "Write"
         ],
-        "version": "3.3.0"
+        "version": "3.6.0"
       },
       {
         "created": "2026-07-20",
@@ -2388,7 +2381,7 @@
           "Skill",
           "Write"
         ],
-        "version": "1.10.8"
+        "version": "1.13.0"
       },
       {
         "created": "2026-06-25",
@@ -2486,18 +2479,8 @@
           "bdd-feature-file",
           "ddd-agent-handoff",
           "glossary-management",
-          "go-chaos-test",
-          "go-contract-test",
-          "go-e2e-test",
-          "go-integration-test",
-          "go-load-test",
-          "go-mutation-test",
-          "go-performance-test",
-          "go-unit-test",
           "memory-recall",
           "methodology-review",
-          "mock-generation",
-          "test-fixture-design",
           "test-pyramid"
         ],
         "status": null,
@@ -2521,7 +2504,7 @@
           "Skill",
           "Write"
         ],
-        "version": "1.5.1"
+        "version": "2.6.0"
       },
       {
         "created": "2026-06-25",
@@ -2560,7 +2543,7 @@
           "Skill",
           "Write"
         ],
-        "version": "2.3.0"
+        "version": "2.5.0"
       }
     ],
     "commands": [
@@ -2826,15 +2809,15 @@
         "created": "2026-06-24",
         "dir": "skills/acceptance-criteria",
         "domain": "testing",
-        "has_assets": true,
-        "has_contract_test": true,
-        "has_evals": false,
-        "has_examples": false,
+        "has_assets": false,
+        "has_contract_test": false,
+        "has_evals": true,
+        "has_examples": true,
         "has_references": true,
-        "has_resources": false,
+        "has_resources": true,
         "has_scripts": true,
         "has_steps": false,
-        "has_templates": false,
+        "has_templates": true,
         "name": "acceptance-criteria",
         "owner": "requirements-analyst",
         "phase": "ideate",
@@ -2842,20 +2825,36 @@
           "acceptance-criteria-document"
         ],
         "related": [
+          "bdd-feature-file",
           "example-mapping",
-          "skill-authoring-standards"
+          "glossary-management",
+          "methodology-review",
+          "nfr-specification",
+          "requirements-analysis",
+          "test-pyramid",
+          "uat-plan",
+          "uat-scenario",
+          "user-story-writing"
         ],
-        "sources": [],
+        "sources": [
+          "research/requirements-and-user-stories/it-requirements-lean-agile-hathaway.md",
+          "research/requirements-and-user-stories/lean-agile-atdd-pugh.md",
+          "research/requirements-and-user-stories/software-requirements-wiegers-beatty.md",
+          "research/requirements-and-user-stories/user-stories-applied-cohn.md",
+          "research/testing/gherkin-official-reference.md",
+          "research/testing/specification-by-example-adzic.md"
+        ],
         "status": "stable",
         "tags": [
           "acceptance-criteria",
+          "atdd",
           "bdd",
           "gherkin",
           "ideate",
           "product-discovery",
           "testing"
         ],
-        "version": "2.2.0"
+        "version": "3.0.0"
       },
       {
         "created": "2026-07-20",
@@ -3171,7 +3170,7 @@
           "rest",
           "versioning"
         ],
-        "version": "3.0.0"
+        "version": "3.1.0"
       },
       {
         "created": "2026-07-31",
@@ -3298,29 +3297,49 @@
           "registry",
           "traceability"
         ],
-        "version": "2.8.0"
+        "version": "2.10.0"
       },
       {
         "created": "2026-06-25",
         "dir": "skills/bdd-feature-file",
         "domain": "testing",
-        "has_assets": true,
-        "has_contract_test": true,
-        "has_evals": false,
-        "has_examples": false,
+        "has_assets": false,
+        "has_contract_test": false,
+        "has_evals": true,
+        "has_examples": true,
         "has_references": true,
-        "has_resources": false,
+        "has_resources": true,
         "has_scripts": true,
         "has_steps": false,
-        "has_templates": false,
+        "has_templates": true,
         "name": "bdd-feature-file",
         "owner": "test-strategist",
         "phase": "implement",
         "produces": [
           "gherkin-feature-file"
         ],
-        "related": [],
-        "sources": [],
+        "related": [
+          "acceptance-criteria",
+          "example-mapping",
+          "glossary-management",
+          "go-e2e-test",
+          "methodology-review",
+          "nfr-specification",
+          "python-e2e-test",
+          "react-e2e-testing",
+          "test-pyramid",
+          "uat-scenario"
+        ],
+        "sources": [
+          "research/requirements-and-user-stories/lean-agile-atdd-pugh.md",
+          "research/testing/agile-testing-crispin-gregory.md",
+          "research/testing/gherkin-official-reference.md",
+          "research/testing/godog-official-docs.md",
+          "research/testing/playwright-official-docs.md",
+          "research/testing/pytest-official-docs.md",
+          "research/testing/software-testing-craftsman-jorgensen.md",
+          "research/testing/specification-by-example-adzic.md"
+        ],
         "status": "stable",
         "tags": [
           "bdd",
@@ -3332,7 +3351,7 @@
           "implement",
           "quality"
         ],
-        "version": "2.0.1"
+        "version": "3.0.1"
       },
       {
         "created": "2026-07-20",
@@ -3393,7 +3412,7 @@
           "retention",
           "rollout"
         ],
-        "version": "3.0.0"
+        "version": "3.1.0"
       },
       {
         "created": "2026-07-20",
@@ -3431,7 +3450,7 @@
           "progressive-delivery",
           "rollback"
         ],
-        "version": "1.2.0"
+        "version": "1.3.0"
       },
       {
         "created": "2026-06-25",
@@ -3648,7 +3667,7 @@
           "reconciliation",
           "rollback"
         ],
-        "version": "1.2.1"
+        "version": "1.3.0"
       },
       {
         "created": "2026-07-20",
@@ -3688,7 +3707,7 @@
           "trivy",
           "trunk-based-development"
         ],
-        "version": "1.2.0"
+        "version": "1.3.1"
       },
       {
         "created": "2026-06-25",
@@ -4613,7 +4632,7 @@
           "rpo",
           "rto"
         ],
-        "version": "1.2.1"
+        "version": "1.3.0"
       },
       {
         "created": "2026-06-25",
@@ -4897,7 +4916,7 @@
           "tenants",
           "values"
         ],
-        "version": "1.4.0"
+        "version": "1.5.0"
       },
       {
         "created": "2026-06-24",
@@ -5117,22 +5136,38 @@
         "dir": "skills/example-mapping",
         "domain": "testing",
         "has_assets": false,
-        "has_contract_test": true,
-        "has_evals": false,
-        "has_examples": false,
-        "has_references": false,
-        "has_resources": false,
-        "has_scripts": false,
+        "has_contract_test": false,
+        "has_evals": true,
+        "has_examples": true,
+        "has_references": true,
+        "has_resources": true,
+        "has_scripts": true,
         "has_steps": false,
-        "has_templates": false,
+        "has_templates": true,
         "name": "example-mapping",
         "owner": "requirements-analyst",
         "phase": "ideate",
         "produces": [
           "example-map"
         ],
-        "related": [],
-        "sources": [],
+        "related": [
+          "acceptance-criteria",
+          "bdd-feature-file",
+          "domain-storytelling",
+          "glossary-management",
+          "methodology-review",
+          "nfr-specification",
+          "requirements-analysis",
+          "test-pyramid",
+          "user-story-writing"
+        ],
+        "sources": [
+          "research/domain-driven-design/domain-storytelling-hofer-schwentner.md",
+          "research/requirements-and-user-stories/lean-agile-atdd-pugh.md",
+          "research/requirements-and-user-stories/user-stories-applied-cohn.md",
+          "research/testing/agile-testing-crispin-gregory.md",
+          "research/testing/specification-by-example-adzic.md"
+        ],
         "status": "stable",
         "tags": [
           "acceptance-criteria",
@@ -5140,9 +5175,10 @@
           "discovery",
           "example-mapping",
           "ideate",
+          "readiness",
           "three-amigos"
         ],
-        "version": "1.3.1"
+        "version": "2.0.0"
       },
       {
         "created": "2026-07-20",
@@ -5312,7 +5348,7 @@
           "governance",
           "ubiquitous-language"
         ],
-        "version": "1.20.0"
+        "version": "1.21.0"
       },
       {
         "created": "2026-07-31",
@@ -5397,49 +5433,70 @@
         "dir": "skills/go-chaos-test",
         "domain": "testing",
         "has_assets": false,
-        "has_contract_test": true,
-        "has_evals": false,
-        "has_examples": false,
+        "has_contract_test": false,
+        "has_evals": true,
+        "has_examples": true,
         "has_references": true,
-        "has_resources": false,
-        "has_scripts": false,
+        "has_resources": true,
+        "has_scripts": true,
         "has_steps": false,
-        "has_templates": false,
+        "has_templates": true,
         "name": "go-chaos-test",
         "owner": "test-strategist",
         "phase": "quality",
         "produces": [
-          "go-chaos-test"
+          "chaos-experiment-suite"
         ],
         "related": [
-          "alerting-rules-design",
-          "canary-deployment",
+          "ci-pipeline",
+          "disaster-recovery-plan",
           "glossary-management",
           "go-concurrency-patterns",
-          "go-event-consumer",
-          "go-event-publisher",
+          "go-e2e-test",
+          "go-error-handling",
+          "go-integration-test",
           "go-load-test",
+          "go-makefile",
+          "go-middleware",
           "integration-design",
-          "kubernetes-manifest",
-          "multi-tenancy-design"
+          "prometheus-metrics-design",
+          "python-chaos-test",
+          "slo-definition",
+          "test-fixture-design",
+          "test-pyramid"
         ],
-        "sources": [],
+        "sources": [
+          "research/devops-and-delivery/devops-handbook-kim-humble-debois-willis.md",
+          "research/devops-and-delivery/site-reliability-engineering-beyer-jones-petoff-murphy.md",
+          "research/software-architecture/building-microservices-newman.md",
+          "research/software-architecture/concurrency-in-go-cox-buday.md",
+          "research/testing/chaos-engineering-method-official-docs.md",
+          "research/testing/chaos-mesh-and-toxiproxy-details-official-docs.md",
+          "research/testing/chaos-mesh-official-docs.md",
+          "research/testing/go-resilience-fault-injection-official-docs.md",
+          "research/testing/go-toolchain-official-docs.md",
+          "research/testing/helm-official-docs.md",
+          "research/testing/kind-official-docs.md",
+          "research/testing/kubectl-official-docs.md",
+          "research/testing/toxiproxy-official-docs.md"
+        ],
         "status": "stable",
         "tags": [
-          "blast-radius",
+          "abort",
+          "bulkhead",
           "chaos",
           "chaos-mesh",
           "circuit-breaker",
-          "deadlock",
-          "dlq",
           "fault-injection",
-          "livelock",
+          "go",
+          "kind",
           "quality",
           "resilience",
           "retry",
+          "steady-state",
           "toxiproxy"
         ],
-        "version": "2.0.1"
+        "version": "3.2.0"
       },
       {
         "created": "2026-06-25",
@@ -5531,21 +5588,21 @@
           "implement",
           "worker-pool"
         ],
-        "version": "3.0.0"
+        "version": "3.0.1"
       },
       {
         "created": "2026-06-25",
         "dir": "skills/go-contract-test",
         "domain": "testing",
         "has_assets": false,
-        "has_contract_test": true,
-        "has_evals": false,
-        "has_examples": false,
+        "has_contract_test": false,
+        "has_evals": true,
+        "has_examples": true,
         "has_references": true,
-        "has_resources": false,
-        "has_scripts": false,
+        "has_resources": true,
+        "has_scripts": true,
         "has_steps": false,
-        "has_templates": false,
+        "has_templates": true,
         "name": "go-contract-test",
         "owner": "test-strategist",
         "phase": "implement",
@@ -5554,27 +5611,46 @@
         ],
         "related": [
           "api-contract-design",
+          "cd-pipeline",
+          "ci-pipeline",
           "context-map-patterns",
           "event-schema-design",
           "go-integration-test",
+          "go-makefile",
           "go-openapi-codegen",
           "go-unit-test",
+          "grpc-contract-design",
+          "integration-design",
+          "mock-generation",
+          "react-api-client",
+          "react-component-testing",
+          "test-fixture-design",
           "test-pyramid"
         ],
-        "sources": [],
+        "sources": [
+          "research/software-architecture/building-microservices-newman.md",
+          "research/testing/contract-testing-in-action-cruz-prescott.md",
+          "research/testing/github-actions-official-docs.md",
+          "research/testing/go-toolchain-official-docs.md",
+          "research/testing/oasdiff-official-docs.md",
+          "research/testing/pact-go-official-docs.md",
+          "research/testing/testing-web-apis-winteringham.md"
+        ],
         "status": "stable",
         "tags": [
           "can-i-deploy",
           "consumer-driven",
           "contract-test",
+          "event-schema",
+          "go",
           "implement",
+          "oasdiff",
           "openapi",
           "pact",
-          "provider-state",
-          "quality",
-          "schema"
+          "pact-broker",
+          "quality"
         ],
-        "version": "2.0.1"
+        "version": "3.1.0"
       },
       {
         "created": "2026-06-25",
@@ -5666,14 +5742,14 @@
         "dir": "skills/go-e2e-test",
         "domain": "testing",
         "has_assets": false,
-        "has_contract_test": true,
-        "has_evals": false,
-        "has_examples": false,
+        "has_contract_test": false,
+        "has_evals": true,
+        "has_examples": true,
         "has_references": true,
-        "has_resources": false,
-        "has_scripts": false,
+        "has_resources": true,
+        "has_scripts": true,
         "has_steps": false,
-        "has_templates": false,
+        "has_templates": true,
         "name": "go-e2e-test",
         "owner": "test-strategist",
         "phase": "quality",
@@ -5681,33 +5757,56 @@
           "go-e2e-test-suite"
         ],
         "related": [
+          "acceptance-criteria",
+          "blue-green-deployment",
           "cd-pipeline",
           "ci-pipeline",
           "disaster-recovery-plan",
           "distributed-tracing-design",
           "environment-config",
           "go-integration-test",
+          "go-load-test",
+          "go-makefile",
           "go-unit-test",
           "helm-chart",
-          "multi-tenancy-design",
+          "python-e2e-test",
           "react-e2e-testing",
+          "sdlc-config-management",
+          "test-fixture-design",
           "test-pyramid",
-          "user-journey-mapping"
+          "uat-plan"
         ],
-        "sources": [],
+        "sources": [
+          "research/devops-and-delivery/cloud-native-devops-kubernetes-arundel-domingus.md",
+          "research/devops-and-delivery/continuous-delivery-humble-farley.md",
+          "research/software-architecture/building-microservices-newman.md",
+          "research/testing/agile-testing-crispin-gregory.md",
+          "research/testing/github-actions-e2e-official-docs.md",
+          "research/testing/github-actions-official-docs.md",
+          "research/testing/go-toolchain-official-docs.md",
+          "research/testing/helm-official-docs.md",
+          "research/testing/kind-official-docs.md",
+          "research/testing/kubectl-official-docs.md",
+          "research/testing/opentelemetry-go-trace-context-official-docs.md",
+          "research/testing/testing-vv-dictionary-quigley.md",
+          "research/testing/testing-web-apis-winteringham.md",
+          "research/testing/unit-testing-khorikov.md"
+        ],
         "status": "stable",
         "tags": [
           "ci",
           "e2e",
-          "ephemeral-environment",
-          "flakiness",
+          "end-to-end",
           "go",
+          "helm",
+          "journey",
           "kind",
           "quality",
           "quarantine",
-          "shift-right"
+          "smoke",
+          "trace-correlation"
         ],
-        "version": "2.0.0"
+        "version": "3.1.0"
       },
       {
         "created": "2026-06-25",
@@ -5897,14 +5996,14 @@
         "dir": "skills/go-integration-test",
         "domain": "testing",
         "has_assets": false,
-        "has_contract_test": true,
-        "has_evals": false,
-        "has_examples": false,
+        "has_contract_test": false,
+        "has_evals": true,
+        "has_examples": true,
         "has_references": true,
-        "has_resources": false,
-        "has_scripts": false,
+        "has_resources": true,
+        "has_scripts": true,
         "has_steps": false,
-        "has_templates": false,
+        "has_templates": true,
         "name": "go-integration-test",
         "owner": "test-strategist",
         "phase": "implement",
@@ -5912,41 +6011,63 @@
           "go-integration-test"
         ],
         "related": [
+          "api-contract-design",
           "distributed-tracing-design",
+          "go-chaos-test",
+          "go-chi-handler",
+          "go-contract-test",
+          "go-e2e-test",
           "go-event-consumer",
           "go-event-publisher",
+          "go-makefile",
+          "go-middleware",
           "go-migration",
           "go-repository-pattern",
+          "go-service-layer",
           "go-unit-test",
-          "test-fixture-design"
+          "mock-generation",
+          "multi-tenancy-design",
+          "test-fixture-design",
+          "test-pyramid"
         ],
-        "sources": [],
+        "sources": [
+          "research/devops-and-delivery/continuous-delivery-humble-farley.md",
+          "research/software-architecture/concurrency-in-go-cox-buday.md",
+          "research/testing/go-coverage-official-docs.md",
+          "research/testing/go-toolchain-official-docs.md",
+          "research/testing/software-testing-craftsman-jorgensen.md",
+          "research/testing/testcontainers-go-official-docs.md",
+          "research/testing/testing-web-apis-winteringham.md",
+          "research/testing/unit-testing-khorikov.md"
+        ],
         "status": "stable",
         "tags": [
+          "api-behaviour",
           "ci",
           "go",
-          "hermetic",
           "implement",
           "integration-test",
+          "isolation",
+          "migrations",
           "postgres",
           "redpanda",
           "testcontainers"
         ],
-        "version": "2.0.0"
+        "version": "3.0.0"
       },
       {
         "created": "2026-06-25",
         "dir": "skills/go-load-test",
         "domain": "testing",
         "has_assets": false,
-        "has_contract_test": true,
-        "has_evals": false,
-        "has_examples": false,
+        "has_contract_test": false,
+        "has_evals": true,
+        "has_examples": true,
         "has_references": true,
-        "has_resources": false,
-        "has_scripts": false,
+        "has_resources": true,
+        "has_scripts": true,
         "has_steps": false,
-        "has_templates": false,
+        "has_templates": true,
         "name": "go-load-test",
         "owner": "test-strategist",
         "phase": "quality",
@@ -5954,30 +6075,51 @@
           "load-test-suite"
         ],
         "related": [
+          "alerting-rules-design",
+          "cd-pipeline",
+          "ci-pipeline",
           "environment-config",
           "go-chaos-test",
+          "go-concurrency-patterns",
           "go-e2e-test",
+          "go-integration-test",
+          "go-makefile",
           "go-middleware",
           "go-performance-test",
-          "integration-design",
+          "nfr-specification",
           "prometheus-metrics-design",
-          "slo-definition"
+          "python-load-test",
+          "slo-definition",
+          "test-fixture-design",
+          "test-pyramid"
         ],
-        "sources": [],
+        "sources": [
+          "research/devops-and-delivery/continuous-delivery-humble-farley.md",
+          "research/devops-and-delivery/site-reliability-engineering-beyer-jones-petoff-murphy.md",
+          "research/software-architecture/concurrency-in-go-cox-buday.md",
+          "research/software-architecture/designing-data-intensive-applications-kleppmann.md",
+          "research/testing/github-actions-e2e-official-docs.md",
+          "research/testing/k6-gating-and-running-official-docs.md",
+          "research/testing/k6-official-docs.md",
+          "research/testing/kind-official-docs.md",
+          "research/testing/load-test-environment-official-docs.md",
+          "research/testing/load-test-method-official-docs.md"
+        ],
         "status": "stable",
         "tags": [
+          "arrival-rate",
           "backpressure",
-          "circuit-breaker",
           "go",
           "k6",
-          "latency",
           "load-test",
+          "nfr",
+          "performance-environment",
           "quality",
-          "shift-right",
+          "rate-limit",
           "slo",
-          "throughput"
+          "thresholds"
         ],
-        "version": "2.0.1"
+        "version": "3.2.0"
       },
       {
         "created": "2026-06-25",
@@ -6020,7 +6162,7 @@
           "makefile",
           "race-detector"
         ],
-        "version": "2.0.0"
+        "version": "3.2.1"
       },
       {
         "created": "2026-06-25",
@@ -6153,14 +6295,14 @@
         "dir": "skills/go-mutation-test",
         "domain": "testing",
         "has_assets": false,
-        "has_contract_test": true,
-        "has_evals": false,
-        "has_examples": false,
+        "has_contract_test": false,
+        "has_evals": true,
+        "has_examples": true,
         "has_references": true,
-        "has_resources": false,
-        "has_scripts": false,
+        "has_resources": true,
+        "has_scripts": true,
         "has_steps": false,
-        "has_templates": false,
+        "has_templates": true,
         "name": "go-mutation-test",
         "owner": "test-strategist",
         "phase": "quality",
@@ -6168,24 +6310,41 @@
           "mutation-report"
         ],
         "related": [
+          "cd-pipeline",
+          "ci-pipeline",
+          "glossary-management",
+          "go-e2e-test",
           "go-makefile",
           "go-unit-test",
+          "mock-generation",
+          "python-mutation-test",
           "sdlc-config-management",
           "test-pyramid"
         ],
-        "sources": [],
+        "sources": [
+          "research/testing/github-actions-official-docs.md",
+          "research/testing/go-coverage-official-docs.md",
+          "research/testing/go-toolchain-official-docs.md",
+          "research/testing/gremlins-official-docs.md",
+          "research/testing/software-testing-craftsman-jorgensen.md",
+          "research/testing/testing-vv-dictionary-quigley.md",
+          "research/testing/unit-testing-khorikov.md"
+        ],
         "status": "stable",
         "tags": [
           "coverage",
+          "equivalent-mutant",
           "go",
           "gremlins",
-          "mutation-score",
+          "mutant-record",
           "mutation-testing",
           "quality",
+          "release-gate",
           "survived-mutant",
-          "test-quality"
+          "timed-out",
+          "waiver"
         ],
-        "version": "2.0.0"
+        "version": "3.0.5"
       },
       {
         "created": "2026-06-25",
@@ -6269,21 +6428,21 @@
           "pprof",
           "sync-pool"
         ],
-        "version": "2.0.0"
+        "version": "2.1.0"
       },
       {
         "created": "2026-06-25",
         "dir": "skills/go-performance-test",
         "domain": "testing",
         "has_assets": false,
-        "has_contract_test": true,
-        "has_evals": false,
-        "has_examples": false,
+        "has_contract_test": false,
+        "has_evals": true,
+        "has_examples": true,
         "has_references": true,
-        "has_resources": false,
-        "has_scripts": false,
+        "has_resources": true,
+        "has_scripts": true,
         "has_steps": false,
-        "has_templates": false,
+        "has_templates": true,
         "name": "go-performance-test",
         "owner": "test-strategist",
         "phase": "quality",
@@ -6291,27 +6450,39 @@
           "performance-regression-gate"
         ],
         "related": [
+          "cd-pipeline",
+          "ci-pipeline",
           "go-load-test",
           "go-makefile",
+          "go-mutation-test",
           "go-performance-optimization",
-          "multi-tenancy-design",
+          "nfr-specification",
+          "python-performance-test",
+          "sdlc-config-management",
           "slo-definition",
           "test-pyramid"
         ],
-        "sources": [],
+        "sources": [
+          "research/devops-and-delivery/continuous-delivery-humble-farley.md",
+          "research/testing/benchstat-official-docs.md",
+          "research/testing/github-actions-official-docs.md",
+          "research/testing/go-benchmark-comparison-official-docs.md",
+          "research/testing/go-toolchain-official-docs.md"
+        ],
         "status": "stable",
         "tags": [
-          "baseline",
+          "b-loop",
           "benchmark",
           "benchstat",
-          "ci-gate",
           "go",
           "performance",
-          "performance-budget",
           "quality",
-          "regression"
+          "regression",
+          "release-gate",
+          "self-hosted-runner",
+          "side-by-side"
         ],
-        "version": "2.0.0"
+        "version": "3.0.1"
       },
       {
         "created": "2026-06-25",
@@ -6504,14 +6675,14 @@
         "dir": "skills/go-unit-test",
         "domain": "testing",
         "has_assets": false,
-        "has_contract_test": true,
-        "has_evals": false,
-        "has_examples": false,
+        "has_contract_test": false,
+        "has_evals": true,
+        "has_examples": true,
         "has_references": true,
-        "has_resources": false,
-        "has_scripts": false,
+        "has_resources": true,
+        "has_scripts": true,
         "has_steps": false,
-        "has_templates": false,
+        "has_templates": true,
         "name": "go-unit-test",
         "owner": "test-strategist",
         "phase": "implement",
@@ -6519,31 +6690,41 @@
           "go-test-file"
         ],
         "related": [
+          "go-chi-handler",
           "go-domain-model",
+          "go-error-handling",
           "go-integration-test",
+          "go-makefile",
           "go-mutation-test",
           "go-repository-pattern",
           "mock-generation",
-          "test-fixture-design"
+          "test-fixture-design",
+          "test-pyramid"
         ],
-        "sources": [],
+        "sources": [
+          "research/software-architecture/100-go-mistakes-harsanyi.md",
+          "research/software-architecture/the-go-programming-language-donovan-kernighan.md",
+          "research/testing/go-coverage-official-docs.md",
+          "research/testing/go-toolchain-official-docs.md",
+          "research/testing/moq-official-docs.md",
+          "research/testing/software-testing-craftsman-jorgensen.md",
+          "research/testing/unit-testing-khorikov.md"
+        ],
         "status": "stable",
         "tags": [
           "assertions",
-          "complexity-quadrants",
           "coverage",
-          "fixtures",
           "flakiness",
-          "four-pillars",
           "fuzzing",
           "go",
+          "gobco",
           "implement",
-          "mocking-philosophy",
+          "synctest",
           "table-driven",
           "tdd",
           "unit-test"
         ],
-        "version": "3.0.0"
+        "version": "5.1.1"
       },
       {
         "created": "2026-07-31",
@@ -7162,7 +7343,7 @@
           "solid",
           "tdd"
         ],
-        "version": "1.2.1"
+        "version": "1.2.2"
       },
       {
         "created": "2026-07-20",
@@ -7269,14 +7450,14 @@
         "dir": "skills/mock-generation",
         "domain": "testing",
         "has_assets": false,
-        "has_contract_test": true,
-        "has_evals": false,
-        "has_examples": false,
+        "has_contract_test": false,
+        "has_evals": true,
+        "has_examples": true,
         "has_references": true,
-        "has_resources": false,
-        "has_scripts": false,
+        "has_resources": true,
+        "has_scripts": true,
         "has_steps": false,
-        "has_templates": false,
+        "has_templates": true,
         "name": "mock-generation",
         "owner": "test-strategist",
         "phase": "implement",
@@ -7284,29 +7465,40 @@
           "go-test-doubles"
         ],
         "related": [
+          "go-contract-test",
           "go-integration-test",
+          "go-makefile",
+          "go-mutation-test",
           "go-project-structure",
           "go-unit-test",
+          "multi-tenancy-design",
+          "python-unit-test",
           "react-component-testing",
-          "test-fixture-design"
+          "test-fixture-design",
+          "test-pyramid"
         ],
-        "sources": [],
+        "sources": [
+          "research/software-architecture/architecture-patterns-with-python-percival-gregory.md",
+          "research/testing/contract-testing-in-action-cruz-prescott.md",
+          "research/testing/go-coverage-official-docs.md",
+          "research/testing/gremlins-official-docs.md",
+          "research/testing/moq-official-docs.md",
+          "research/testing/unit-testing-khorikov.md"
+        ],
         "status": "stable",
         "tags": [
           "fakes",
           "go",
-          "gomock",
           "implement",
           "interface-isolation",
           "managed-dependency",
-          "mockery",
           "mocks",
           "moq",
           "stubs",
           "test-doubles",
           "unmanaged-dependency"
         ],
-        "version": "2.0.0"
+        "version": "4.0.0"
       },
       {
         "created": "2026-06-24",
@@ -7451,6 +7643,7 @@
           "methodology-review",
           "okr-authoring",
           "platform-engineering-design",
+          "python-load-test",
           "requirements-analysis",
           "slo-definition"
         ],
@@ -7474,7 +7667,7 @@
           "trade-off",
           "utility-tree"
         ],
-        "version": "3.0.0"
+        "version": "3.0.1"
       },
       {
         "created": "2026-06-24",
@@ -7849,7 +8042,7 @@
           "red-method",
           "use-method"
         ],
-        "version": "2.1.0"
+        "version": "2.2.0"
       },
       {
         "created": "2026-07-31",
@@ -7979,82 +8172,148 @@
         "dir": "skills/python-chaos-test",
         "domain": "testing",
         "has_assets": false,
-        "has_contract_test": true,
-        "has_evals": false,
-        "has_examples": false,
+        "has_contract_test": false,
+        "has_evals": true,
+        "has_examples": true,
         "has_references": true,
-        "has_resources": false,
-        "has_scripts": false,
+        "has_resources": true,
+        "has_scripts": true,
         "has_steps": false,
-        "has_templates": false,
+        "has_templates": true,
         "name": "python-chaos-test",
-        "owner": "backend-engineer",
+        "owner": "test-strategist",
         "phase": "quality",
         "produces": [
-          "python-chaos-test"
+          "chaos-experiment-suite"
         ],
         "related": [
+          "ci-pipeline",
           "disaster-recovery-plan",
+          "glossary-management",
           "go-chaos-test",
-          "python-integration-test"
+          "integration-design",
+          "python-async-concurrency",
+          "python-e2e-test",
+          "python-error-handling",
+          "python-integration-test",
+          "python-load-test",
+          "python-makefile",
+          "python-middleware",
+          "python-unit-test",
+          "slo-definition",
+          "test-fixture-design",
+          "test-pyramid"
         ],
-        "sources": [],
+        "sources": [
+          "research/devops-and-delivery/devops-handbook-kim-humble-debois-willis.md",
+          "research/devops-and-delivery/site-reliability-engineering-beyer-jones-petoff-murphy.md",
+          "research/software-architecture/building-microservices-newman.md",
+          "research/software-architecture/python-backend-development-halstead.md",
+          "research/testing/chaos-engineering-method-official-docs.md",
+          "research/testing/chaos-mesh-and-toxiproxy-details-official-docs.md",
+          "research/testing/chaos-mesh-official-docs.md",
+          "research/testing/httpx-guards-and-polling-official-docs.md",
+          "research/testing/kind-official-docs.md",
+          "research/testing/pytest-asyncio-official-docs.md",
+          "research/testing/pytest-e2e-mechanics-official-docs.md",
+          "research/testing/python-resilience-libraries-official-docs.md",
+          "research/testing/python-service-saturation-official-docs.md",
+          "research/testing/toxiproxy-official-docs.md"
+        ],
         "status": "stable",
         "tags": [
+          "abort",
           "asyncio",
-          "blast-radius",
+          "bulkhead",
           "chaos",
+          "chaos-mesh",
           "circuit-breaker",
-          "consumer-recovery",
+          "event-loop",
           "fault-injection",
+          "httpx",
+          "kind",
+          "pytest",
           "python",
           "quality",
           "resilience",
-          "tenant",
-          "testcontainers",
+          "retry",
+          "steady-state",
           "toxiproxy"
         ],
-        "version": "1.0.1"
+        "version": "2.1.0"
       },
       {
         "created": "2026-07-31",
         "dir": "skills/python-contract-test",
         "domain": "testing",
         "has_assets": false,
-        "has_contract_test": true,
-        "has_evals": false,
-        "has_examples": false,
+        "has_contract_test": false,
+        "has_evals": true,
+        "has_examples": true,
         "has_references": true,
-        "has_resources": false,
-        "has_scripts": false,
+        "has_resources": true,
+        "has_scripts": true,
         "has_steps": false,
-        "has_templates": false,
+        "has_templates": true,
         "name": "python-contract-test",
-        "owner": "backend-engineer",
-        "phase": "quality",
+        "owner": "test-strategist",
+        "phase": "implement",
         "produces": [
           "python-contract-test"
         ],
         "related": [
           "api-contract-design",
+          "cd-pipeline",
+          "ci-pipeline",
+          "context-map-patterns",
           "event-schema-design",
           "go-contract-test",
-          "python-openapi-codegen"
+          "grpc-contract-design",
+          "integration-design",
+          "mock-generation",
+          "python-integration-test",
+          "python-makefile",
+          "python-openapi-codegen",
+          "python-project-structure",
+          "python-unit-test",
+          "react-api-client",
+          "react-component-testing",
+          "security-implementation",
+          "test-fixture-design",
+          "test-pyramid"
         ],
-        "sources": [],
+        "sources": [
+          "research/software-architecture/building-microservices-newman.md",
+          "research/software-architecture/python-backend-development-halstead.md",
+          "research/testing/contract-testing-in-action-cruz-prescott.md",
+          "research/testing/github-actions-official-docs.md",
+          "research/testing/jsonschema-official-docs.md",
+          "research/testing/oasdiff-official-docs.md",
+          "research/testing/openapi-conformance-python-official-docs.md",
+          "research/testing/pact-python-official-docs.md",
+          "research/testing/pytest-official-docs.md",
+          "research/testing/python-testing-with-pytest-okken.md",
+          "research/testing/respx-httpx-official-docs.md",
+          "research/testing/testing-web-apis-winteringham.md"
+        ],
         "status": "stable",
         "tags": [
+          "can-i-deploy",
           "consumer-driven",
           "contract-test",
           "event-schema",
-          "no-broker",
+          "implement",
+          "oasdiff",
           "openapi",
-          "pytest",
+          "openapi-core",
+          "pact",
+          "pact-broker",
+          "pact-python",
           "python",
           "quality",
-          "schema-conformance"
+          "respx"
         ],
-        "version": "1.0.0"
+        "version": "2.0.1"
       },
       {
         "created": "2026-07-31",
@@ -8137,49 +8396,83 @@
           "python",
           "value-object"
         ],
-        "version": "1.0.0"
+        "version": "1.1.0"
       },
       {
         "created": "2026-07-31",
         "dir": "skills/python-e2e-test",
         "domain": "testing",
         "has_assets": false,
-        "has_contract_test": true,
-        "has_evals": false,
-        "has_examples": false,
+        "has_contract_test": false,
+        "has_evals": true,
+        "has_examples": true,
         "has_references": true,
-        "has_resources": false,
-        "has_scripts": false,
+        "has_resources": true,
+        "has_scripts": true,
         "has_steps": false,
-        "has_templates": false,
+        "has_templates": true,
         "name": "python-e2e-test",
-        "owner": "backend-engineer",
+        "owner": "test-strategist",
         "phase": "quality",
         "produces": [
           "python-e2e-test-suite"
         ],
         "related": [
+          "acceptance-criteria",
+          "blue-green-deployment",
+          "cd-pipeline",
+          "ci-pipeline",
+          "disaster-recovery-plan",
+          "distributed-tracing-design",
+          "environment-config",
           "go-e2e-test",
-          "python-fastapi-handler",
+          "helm-chart",
+          "python-contract-test",
           "python-integration-test",
-          "uat-scenario"
+          "python-load-test",
+          "python-makefile",
+          "python-unit-test",
+          "react-e2e-testing",
+          "sdlc-config-management",
+          "test-fixture-design",
+          "test-pyramid",
+          "uat-plan"
         ],
-        "sources": [],
+        "sources": [
+          "research/devops-and-delivery/continuous-delivery-humble-farley.md",
+          "research/software-architecture/python-backend-development-halstead.md",
+          "research/testing/agile-testing-crispin-gregory.md",
+          "research/testing/github-actions-e2e-official-docs.md",
+          "research/testing/helm-official-docs.md",
+          "research/testing/httpx-guards-and-polling-official-docs.md",
+          "research/testing/kind-official-docs.md",
+          "research/testing/kubectl-official-docs.md",
+          "research/testing/opentelemetry-go-trace-context-official-docs.md",
+          "research/testing/opentelemetry-python-official-docs.md",
+          "research/testing/pytest-asyncio-official-docs.md",
+          "research/testing/pytest-e2e-mechanics-official-docs.md",
+          "research/testing/pytest-official-docs.md",
+          "research/testing/python-testing-with-pytest-okken.md",
+          "research/testing/respx-httpx-official-docs.md",
+          "research/testing/testing-web-apis-winteringham.md",
+          "research/testing/unit-testing-khorikov.md"
+        ],
         "status": "stable",
         "tags": [
-          "aiokafka",
           "ci",
           "e2e",
           "end-to-end",
-          "flakiness",
           "httpx",
+          "journey",
           "kind",
           "pytest",
           "python",
           "quality",
-          "quarantine"
+          "quarantine",
+          "smoke",
+          "trace-correlation"
         ],
-        "version": "1.0.0"
+        "version": "2.1.0"
       },
       {
         "created": "2026-07-31",
@@ -8264,7 +8557,7 @@
           "tenant",
           "worker-pool"
         ],
-        "version": "1.0.0"
+        "version": "1.1.0"
       },
       {
         "created": "2026-07-31",
@@ -8397,83 +8690,136 @@
         "dir": "skills/python-integration-test",
         "domain": "testing",
         "has_assets": false,
-        "has_contract_test": true,
-        "has_evals": false,
-        "has_examples": false,
+        "has_contract_test": false,
+        "has_evals": true,
+        "has_examples": true,
         "has_references": true,
-        "has_resources": false,
-        "has_scripts": false,
+        "has_resources": true,
+        "has_scripts": true,
         "has_steps": false,
-        "has_templates": false,
+        "has_templates": true,
         "name": "python-integration-test",
-        "owner": "backend-engineer",
-        "phase": "quality",
+        "owner": "test-strategist",
+        "phase": "implement",
         "produces": [
           "python-integration-test"
         ],
         "related": [
+          "ci-pipeline",
           "go-integration-test",
+          "mock-generation",
+          "multi-tenancy-design",
+          "python-contract-test",
+          "python-e2e-test",
           "python-event-consumer",
+          "python-event-publisher",
+          "python-fastapi-handler",
+          "python-makefile",
+          "python-middleware",
           "python-migration",
-          "python-repository-pattern"
+          "python-mongodb-repository",
+          "python-repository-pattern",
+          "python-service-layer",
+          "python-unit-test",
+          "security-implementation",
+          "test-fixture-design",
+          "test-pyramid"
         ],
-        "sources": [],
+        "sources": [
+          "research/devops-and-delivery/continuous-delivery-humble-farley.md",
+          "research/software-architecture/architecture-patterns-with-python-percival-gregory.md",
+          "research/testing/pytest-asyncio-official-docs.md",
+          "research/testing/pytest-official-docs.md",
+          "research/testing/python-testing-with-pytest-okken.md",
+          "research/testing/testcontainers-python-official-docs.md",
+          "research/testing/testing-web-apis-winteringham.md",
+          "research/testing/unit-testing-khorikov.md"
+        ],
         "status": "stable",
         "tags": [
           "aiokafka",
           "alembic",
+          "api-behaviour",
           "asyncpg",
+          "ci",
+          "implement",
           "integration-test",
+          "isolation",
           "postgres",
           "pytest-asyncio",
           "python",
-          "quality",
           "redpanda",
-          "tenant",
           "testcontainers"
         ],
-        "version": "1.0.0"
+        "version": "2.1.0"
       },
       {
         "created": "2026-07-31",
         "dir": "skills/python-load-test",
         "domain": "testing",
         "has_assets": false,
-        "has_contract_test": true,
-        "has_evals": false,
-        "has_examples": false,
+        "has_contract_test": false,
+        "has_evals": true,
+        "has_examples": true,
         "has_references": true,
-        "has_resources": false,
-        "has_scripts": false,
+        "has_resources": true,
+        "has_scripts": true,
         "has_steps": false,
-        "has_templates": false,
+        "has_templates": true,
         "name": "python-load-test",
-        "owner": "backend-engineer",
+        "owner": "test-strategist",
         "phase": "quality",
         "produces": [
           "load-test-suite"
         ],
         "related": [
+          "alerting-rules-design",
+          "cd-pipeline",
+          "ci-pipeline",
+          "environment-config",
           "go-load-test",
           "nfr-specification",
+          "prometheus-metrics-design",
+          "python-chaos-test",
+          "python-dockerfile",
+          "python-e2e-test",
+          "python-integration-test",
+          "python-makefile",
+          "python-middleware",
           "python-performance-test",
-          "slo-definition"
+          "python-service-layer",
+          "python-service-skeleton",
+          "slo-definition",
+          "test-fixture-design",
+          "test-pyramid"
         ],
-        "sources": [],
+        "sources": [
+          "research/devops-and-delivery/continuous-delivery-humble-farley.md",
+          "research/devops-and-delivery/site-reliability-engineering-beyer-jones-petoff-murphy.md",
+          "research/software-architecture/python-backend-development-halstead.md",
+          "research/testing/k6-gating-and-running-official-docs.md",
+          "research/testing/k6-official-docs.md",
+          "research/testing/load-test-environment-official-docs.md",
+          "research/testing/load-test-method-official-docs.md",
+          "research/testing/python-service-saturation-official-docs.md"
+        ],
         "status": "stable",
         "tags": [
-          "backpressure",
+          "arrival-rate",
+          "asyncpg",
+          "fastapi",
           "k6",
-          "latency",
           "load-test",
-          "locust",
+          "nfr",
+          "performance-environment",
           "python",
           "quality",
-          "shift-right",
+          "rate-limit",
           "slo",
-          "throughput"
+          "thresholds",
+          "uvicorn"
         ],
-        "version": "1.0.1"
+        "version": "2.0.1"
       },
       {
         "created": "2026-07-31",
@@ -8519,7 +8865,7 @@
           "taskfile",
           "uv"
         ],
-        "version": "1.0.0"
+        "version": "2.1.0"
       },
       {
         "created": "2026-07-31",
@@ -8559,7 +8905,7 @@
           "rate-limit",
           "starlette"
         ],
-        "version": "1.0.0"
+        "version": "1.0.1"
       },
       {
         "created": "2026-07-31",
@@ -8599,7 +8945,7 @@
           "python",
           "zero-downtime"
         ],
-        "version": "1.0.0"
+        "version": "1.1.0"
       },
       {
         "created": "2026-07-31",
@@ -8645,40 +8991,54 @@
         "dir": "skills/python-mutation-test",
         "domain": "testing",
         "has_assets": false,
-        "has_contract_test": true,
-        "has_evals": false,
-        "has_examples": false,
+        "has_contract_test": false,
+        "has_evals": true,
+        "has_examples": true,
         "has_references": true,
-        "has_resources": false,
-        "has_scripts": false,
+        "has_resources": true,
+        "has_scripts": true,
         "has_steps": false,
-        "has_templates": false,
+        "has_templates": true,
         "name": "python-mutation-test",
-        "owner": "backend-engineer",
+        "owner": "test-strategist",
         "phase": "quality",
         "produces": [
           "mutation-report"
         ],
         "related": [
+          "cd-pipeline",
+          "ci-pipeline",
           "go-mutation-test",
+          "python-makefile",
+          "python-project-structure",
           "python-unit-test",
+          "sdlc-config-management",
           "test-pyramid"
         ],
-        "sources": [],
+        "sources": [
+          "research/testing/github-actions-official-docs.md",
+          "research/testing/mutmut-official-docs.md",
+          "research/testing/pytest-official-docs.md",
+          "research/testing/python-testing-with-pytest-okken.md",
+          "research/testing/testing-vv-dictionary-quigley.md",
+          "research/testing/unit-testing-khorikov.md"
+        ],
         "status": "stable",
         "tags": [
-          "cosmic-ray",
           "coverage",
-          "mutation-score",
+          "equivalent-mutant",
+          "mutant-record",
           "mutation-testing",
           "mutmut",
           "pytest",
           "python",
           "quality",
+          "release-gate",
           "survived-mutant",
-          "test-quality"
+          "timeout",
+          "waiver"
         ],
-        "version": "1.0.0"
+        "version": "2.0.1"
       },
       {
         "created": "2026-07-31",
@@ -8717,7 +9077,7 @@
           "python",
           "starlette"
         ],
-        "version": "1.0.0"
+        "version": "1.1.0"
       },
       {
         "created": "2026-07-31",
@@ -8741,6 +9101,7 @@
         "related": [
           "go-performance-optimization",
           "python-async-concurrency",
+          "python-performance-test",
           "python-service-layer"
         ],
         "sources": [],
@@ -8760,47 +9121,69 @@
           "scalene",
           "tracemalloc"
         ],
-        "version": "1.0.0"
+        "version": "1.1.0"
       },
       {
         "created": "2026-07-31",
         "dir": "skills/python-performance-test",
         "domain": "testing",
         "has_assets": false,
-        "has_contract_test": true,
-        "has_evals": false,
-        "has_examples": false,
+        "has_contract_test": false,
+        "has_evals": true,
+        "has_examples": true,
         "has_references": true,
-        "has_resources": false,
-        "has_scripts": false,
+        "has_resources": true,
+        "has_scripts": true,
         "has_steps": false,
-        "has_templates": false,
+        "has_templates": true,
         "name": "python-performance-test",
-        "owner": "backend-engineer",
+        "owner": "test-strategist",
         "phase": "quality",
         "produces": [
           "performance-regression-gate"
         ],
         "related": [
+          "cd-pipeline",
+          "ci-pipeline",
           "go-performance-test",
+          "mock-generation",
+          "nfr-specification",
           "python-load-test",
-          "python-performance-optimization"
+          "python-makefile",
+          "python-performance-optimization",
+          "python-project-structure",
+          "python-unit-test",
+          "sdlc-config-management",
+          "slo-definition",
+          "test-pyramid"
         ],
-        "sources": [],
+        "sources": [
+          "research/testing/benchstat-official-docs.md",
+          "research/testing/github-actions-official-docs.md",
+          "research/testing/go-benchmark-comparison-official-docs.md",
+          "research/testing/pytest-asyncio-official-docs.md",
+          "research/testing/pytest-benchmark-official-docs.md",
+          "research/testing/pytest-official-docs.md",
+          "research/testing/python-benchmark-comparison-official-docs.md",
+          "research/testing/python-testing-with-pytest-okken.md"
+        ],
         "status": "stable",
         "tags": [
           "async",
-          "baseline",
           "benchmark",
-          "ci-gate",
+          "mann-whitney",
           "performance",
           "pytest-benchmark",
           "python",
           "quality",
           "regression",
-          "throughput"
+          "release-gate",
+          "scipy",
+          "self-hosted-runner",
+          "side-by-side",
+          "tracemalloc"
         ],
-        "version": "1.0.0"
+        "version": "2.0.3"
       },
       {
         "created": "2026-07-31",
@@ -8878,7 +9261,7 @@
           "repository",
           "tenant"
         ],
-        "version": "1.0.0"
+        "version": "1.1.0"
       },
       {
         "created": "2026-07-31",
@@ -8920,7 +9303,7 @@
           "taskgroup",
           "unit-of-work"
         ],
-        "version": "1.0.0"
+        "version": "1.2.0"
       },
       {
         "created": "2026-07-31",
@@ -8967,43 +9350,60 @@
         "dir": "skills/python-unit-test",
         "domain": "testing",
         "has_assets": false,
-        "has_contract_test": true,
-        "has_evals": false,
-        "has_examples": false,
+        "has_contract_test": false,
+        "has_evals": true,
+        "has_examples": true,
         "has_references": true,
-        "has_resources": false,
-        "has_scripts": false,
+        "has_resources": true,
+        "has_scripts": true,
         "has_steps": false,
-        "has_templates": false,
+        "has_templates": true,
         "name": "python-unit-test",
-        "owner": "backend-engineer",
-        "phase": "quality",
+        "owner": "test-strategist",
+        "phase": "implement",
         "produces": [
           "pytest-suite"
         ],
         "related": [
           "go-unit-test",
+          "mock-generation",
+          "python-contract-test",
           "python-domain-model",
+          "python-integration-test",
+          "python-makefile",
+          "python-mutation-test",
+          "python-project-structure",
+          "python-repository-pattern",
           "python-service-layer",
-          "test-fixture-design"
+          "test-fixture-design",
+          "test-pyramid"
         ],
-        "sources": [],
+        "sources": [
+          "research/software-architecture/architecture-patterns-with-python-percival-gregory.md",
+          "research/testing/coverage-official-docs.md",
+          "research/testing/hypothesis-official-docs.md",
+          "research/testing/pytest-asyncio-official-docs.md",
+          "research/testing/pytest-official-docs.md",
+          "research/testing/python-testing-with-pytest-okken.md",
+          "research/testing/software-testing-craftsman-jorgensen.md",
+          "research/testing/unit-testing-khorikov.md"
+        ],
         "status": "stable",
         "tags": [
-          "aaa",
+          "branch-coverage",
           "coverage",
-          "fakes-over-mocks",
+          "fakes",
           "fixtures",
-          "four-pillars",
+          "hypothesis",
+          "implement",
           "parametrize",
           "pytest",
           "pytest-asyncio",
           "python",
-          "quality",
           "tdd",
           "unit-test"
         ],
-        "version": "1.0.0"
+        "version": "2.2.0"
       },
       {
         "created": "2026-06-25",
@@ -9028,9 +9428,12 @@
           "react-component-design",
           "react-component-testing",
           "react-dashboard-components",
+          "react-e2e-testing",
           "react-graph-visualization"
         ],
-        "sources": [],
+        "sources": [
+          "research/testing/wcag-22-official-docs.md"
+        ],
         "status": "stable",
         "tags": [
           "accessibility",
@@ -9042,7 +9445,7 @@
           "react",
           "wcag"
         ],
-        "version": "2.0.0"
+        "version": "2.1.0"
       },
       {
         "created": "2026-06-25",
@@ -9129,21 +9532,21 @@
           "prop-design",
           "react"
         ],
-        "version": "2.0.0"
+        "version": "2.0.1"
       },
       {
         "created": "2026-06-25",
         "dir": "skills/react-component-testing",
         "domain": "testing",
         "has_assets": false,
-        "has_contract_test": true,
-        "has_evals": false,
-        "has_examples": false,
+        "has_contract_test": false,
+        "has_evals": true,
+        "has_examples": true,
         "has_references": true,
-        "has_resources": false,
-        "has_scripts": false,
+        "has_resources": true,
+        "has_scripts": true,
         "has_steps": false,
-        "has_templates": false,
+        "has_templates": true,
         "name": "react-component-testing",
         "owner": "frontend-engineer",
         "phase": "implement",
@@ -9151,27 +9554,59 @@
           "react-component-tests"
         ],
         "related": [
-          "go-unit-test",
+          "acceptance-criteria",
+          "api-contract-design",
+          "bdd-feature-file",
+          "cd-pipeline",
+          "ci-pipeline",
+          "go-mutation-test",
+          "microfrontend-architecture",
+          "mock-generation",
+          "python-mutation-test",
           "react-accessibility",
-          "react-api-client"
+          "react-api-client",
+          "react-component-design",
+          "react-dockerfile",
+          "react-e2e-testing",
+          "react-observability",
+          "react-project-structure",
+          "react-routing",
+          "react-state-management",
+          "sdlc-config-management",
+          "test-fixture-design",
+          "test-pyramid",
+          "uat-plan",
+          "ui-component-spec"
         ],
-        "sources": [],
+        "sources": [
+          "research/frontend-engineering/react-design-patterns-roldan.md",
+          "research/testing/agile-testing-crispin-gregory.md",
+          "research/testing/jest-axe-axe-core-official-docs.md",
+          "research/testing/msw-official-docs.md",
+          "research/testing/react-component-testing-official-docs.md",
+          "research/testing/stryker-js-official-docs.md",
+          "research/testing/testing-library-official-docs.md",
+          "research/testing/unit-testing-khorikov.md",
+          "research/testing/vitest-official-docs.md"
+        ],
         "status": "stable",
         "tags": [
+          "coverage",
           "frontend",
           "implement",
           "jest-axe",
           "msw",
-          "query-priority",
+          "mutation-testing",
           "react",
           "react-testing-library",
-          "snapshot-testing",
+          "strykerjs",
           "tdd",
           "testing",
           "user-event",
-          "vitest"
+          "vitest",
+          "wcag-2-2"
         ],
-        "version": "2.0.0"
+        "version": "3.0.4"
       },
       {
         "created": "2026-06-25",
@@ -9258,49 +9693,78 @@
           "static",
           "vite"
         ],
-        "version": "2.0.0"
+        "version": "2.1.0"
       },
       {
         "created": "2026-06-25",
         "dir": "skills/react-e2e-testing",
         "domain": "testing",
         "has_assets": false,
-        "has_contract_test": true,
-        "has_evals": false,
-        "has_examples": false,
+        "has_contract_test": false,
+        "has_evals": true,
+        "has_examples": true,
         "has_references": true,
-        "has_resources": false,
-        "has_scripts": false,
+        "has_resources": true,
+        "has_scripts": true,
         "has_steps": false,
-        "has_templates": false,
+        "has_templates": true,
         "name": "react-e2e-testing",
         "owner": "frontend-engineer",
-        "phase": "implement",
+        "phase": "quality",
         "produces": [
           "react-e2e-test-suite"
         ],
         "related": [
+          "acceptance-criteria",
+          "bdd-feature-file",
+          "cd-pipeline",
+          "ci-pipeline",
+          "environment-config",
           "go-e2e-test",
           "microfrontend-architecture",
+          "python-e2e-test",
           "react-accessibility",
+          "react-api-client",
           "react-component-testing",
-          "react-routing"
+          "react-dockerfile",
+          "react-routing",
+          "sdlc-config-management",
+          "secrets-management",
+          "test-fixture-design",
+          "test-pyramid",
+          "uat-plan",
+          "user-journey-mapping"
         ],
-        "sources": [],
+        "sources": [
+          "research/devops-and-delivery/continuous-delivery-humble-farley.md",
+          "research/testing/agile-testing-crispin-gregory.md",
+          "research/testing/github-actions-e2e-official-docs.md",
+          "research/testing/jest-axe-axe-core-official-docs.md",
+          "research/testing/kind-official-docs.md",
+          "research/testing/playwright-official-docs.md",
+          "research/testing/react-component-testing-official-docs.md",
+          "research/testing/react-e2e-testing-official-docs.md",
+          "research/testing/unit-testing-khorikov.md",
+          "research/testing/wcag-22-official-docs.md"
+        ],
         "status": "stable",
         "tags": [
-          "cross-remote",
+          "axe",
           "e2e",
-          "flakiness",
           "frontend",
-          "implement",
+          "kind",
           "microfrontend",
+          "module-federation",
           "playwright",
+          "quality",
+          "quarantine",
           "react",
+          "smoke",
           "testing",
-          "user-journey"
+          "visual-regression",
+          "wcag-2-2"
         ],
-        "version": "2.0.0"
+        "version": "3.1.1"
       },
       {
         "created": "2026-06-25",
@@ -9849,7 +10313,8 @@
         "related": [
           "artifact-manifest",
           "methodology-review",
-          "skill-authoring-standards"
+          "skill-authoring-standards",
+          "test-pyramid"
         ],
         "sources": [],
         "status": "stable",
@@ -9861,7 +10326,7 @@
           "sdlc-config",
           "tech-stack"
         ],
-        "version": "3.2.0"
+        "version": "4.0.1"
       },
       {
         "created": "2026-06-25",
@@ -10026,7 +10491,7 @@
           "progressive-disclosure",
           "skill-authoring"
         ],
-        "version": "2.2.0"
+        "version": "2.3.1"
       },
       {
         "created": "2026-07-20",
@@ -10053,7 +10518,8 @@
           "dora-metrics",
           "go-load-test",
           "nfr-specification",
-          "prometheus-metrics-design"
+          "prometheus-metrics-design",
+          "python-load-test"
         ],
         "sources": [],
         "status": "stable",
@@ -10068,7 +10534,7 @@
           "sli",
           "slo"
         ],
-        "version": "1.2.1"
+        "version": "1.3.0"
       },
       {
         "created": "2026-06-24",
@@ -10353,14 +10819,14 @@
         "dir": "skills/test-fixture-design",
         "domain": "testing",
         "has_assets": false,
-        "has_contract_test": true,
-        "has_evals": false,
-        "has_examples": false,
+        "has_contract_test": false,
+        "has_evals": true,
+        "has_examples": true,
         "has_references": true,
-        "has_resources": false,
-        "has_scripts": false,
+        "has_resources": true,
+        "has_scripts": true,
         "has_steps": false,
-        "has_templates": false,
+        "has_templates": true,
         "name": "test-fixture-design",
         "owner": "test-strategist",
         "phase": "implement",
@@ -10368,41 +10834,56 @@
           "go-test-fixtures"
         ],
         "related": [
+          "go-contract-test",
           "go-e2e-test",
           "go-integration-test",
           "go-unit-test",
-          "mock-generation"
+          "mock-generation",
+          "multi-tenancy-design",
+          "python-e2e-test",
+          "python-integration-test",
+          "python-unit-test",
+          "test-pyramid"
         ],
-        "sources": [],
+        "sources": [
+          "research/domain-driven-design/versioning-event-sourced-system-young.md",
+          "research/software-architecture/pragmatic-programmer-hunt-thomas.md",
+          "research/testing/go-toolchain-official-docs.md",
+          "research/testing/python-testing-with-pytest-okken.md",
+          "research/testing/testcontainers-go-official-docs.md",
+          "research/testing/testing-web-apis-winteringham.md",
+          "research/testing/unit-testing-khorikov.md"
+        ],
         "status": "stable",
         "tags": [
           "builder",
           "cleanup",
           "fixtures",
           "go",
+          "golden-files",
           "hermetic",
           "implement",
+          "isolation",
           "object-mother",
+          "python",
           "seeding",
-          "test-data",
-          "test-data-builder",
-          "testcontainers"
+          "test-data"
         ],
-        "version": "2.0.0"
+        "version": "3.0.1"
       },
       {
         "created": "2026-06-25",
         "dir": "skills/test-pyramid",
         "domain": "testing",
         "has_assets": false,
-        "has_contract_test": true,
-        "has_evals": false,
-        "has_examples": false,
+        "has_contract_test": false,
+        "has_evals": true,
+        "has_examples": true,
         "has_references": true,
-        "has_resources": false,
-        "has_scripts": false,
+        "has_resources": true,
+        "has_scripts": true,
         "has_steps": false,
-        "has_templates": false,
+        "has_templates": true,
         "name": "test-pyramid",
         "owner": "test-strategist",
         "phase": "implement",
@@ -10410,7 +10891,9 @@
           "test-strategy"
         ],
         "related": [
+          "acceptance-criteria",
           "bdd-feature-file",
+          "ci-pipeline",
           "compliance-verification",
           "go-chaos-test",
           "go-contract-test",
@@ -10420,16 +10903,48 @@
           "go-mutation-test",
           "go-performance-test",
           "go-unit-test",
+          "health-check-design",
           "mock-generation",
+          "nfr-specification",
+          "python-chaos-test",
+          "python-contract-test",
+          "python-e2e-test",
+          "python-integration-test",
+          "python-load-test",
+          "python-mutation-test",
+          "python-performance-test",
+          "python-unit-test",
+          "react-component-testing",
+          "react-e2e-testing",
           "security-implementation",
+          "slo-definition",
           "test-fixture-design",
           "uat-plan"
         ],
-        "sources": [],
+        "sources": [
+          "research/software-architecture/building-microservices-newman.md",
+          "research/testing/agile-testing-crispin-gregory.md",
+          "research/testing/contract-testing-in-action-cruz-prescott.md",
+          "research/testing/coverage-official-docs.md",
+          "research/testing/explore-it-hendrickson.md",
+          "research/testing/go-coverage-official-docs.md",
+          "research/testing/go-toolchain-official-docs.md",
+          "research/testing/gremlins-official-docs.md",
+          "research/testing/mutmut-official-docs.md",
+          "research/testing/playwright-official-docs.md",
+          "research/testing/software-testing-craftsman-jorgensen.md",
+          "research/testing/stryker-js-official-docs.md",
+          "research/testing/testing-vv-dictionary-quigley.md",
+          "research/testing/testing-web-apis-winteringham.md",
+          "research/testing/unit-testing-khorikov.md",
+          "research/testing/vitest-official-docs.md"
+        ],
         "status": "stable",
         "tags": [
           "coverage",
+          "flaky",
           "implement",
+          "mutation",
           "quality",
           "shift-left",
           "shift-right",
@@ -10437,7 +10952,7 @@
           "test-pyramid",
           "testing"
         ],
-        "version": "2.1.0"
+        "version": "3.2.3"
       },
       {
         "created": "2026-06-25",
@@ -10585,7 +11100,7 @@
           "uat",
           "walking-skeleton"
         ],
-        "version": "3.0.0"
+        "version": "3.0.1"
       },
       {
         "created": "2026-07-20",
@@ -10707,7 +11222,9 @@
           "ui-component-spec"
         ],
         "related": [],
-        "sources": [],
+        "sources": [
+          "research/testing/wcag-22-official-docs.md"
+        ],
         "status": "stable",
         "tags": [
           "accessibility",
@@ -10719,7 +11236,7 @@
           "ui-components",
           "ux"
         ],
-        "version": "2.2.0"
+        "version": "2.3.0"
       },
       {
         "created": "2026-06-25",
@@ -10864,7 +11381,7 @@
           "traceability",
           "user-story"
         ],
-        "version": "3.0.0"
+        "version": "3.1.0"
       },
       {
         "created": "2026-06-25",
@@ -11080,14 +11597,14 @@
   },
   "counts": {
     "agents": 13,
-    "artifacts": 187,
+    "artifacts": 186,
     "commands": 15,
     "domains": 14,
     "edges_agent_produces": 73,
-    "edges_agent_skills": 199,
+    "edges_agent_skills": 189,
     "edges_skill_produces": 195,
-    "edges_skill_related": 1164,
-    "edges_skill_sources": 271,
+    "edges_skill_related": 1409,
+    "edges_skill_sources": 492,
     "hooks": 11,
     "orphan_skills": 0,
     "skills": 190,
@@ -11099,20 +11616,20 @@
     "agents_with_produces": 5,
     "agents_with_status": 5,
     "commands_with_test": 15,
-    "research_files_cited": 72,
-    "skills_with_assets": 8,
-    "skills_with_contract_test": 137,
+    "research_files_cited": 138,
+    "skills_with_assets": 6,
+    "skills_with_contract_test": 113,
     "skills_with_domain": 190,
-    "skills_with_evals": 52,
-    "skills_with_examples": 52,
+    "skills_with_evals": 76,
+    "skills_with_examples": 76,
     "skills_with_produces": 190,
-    "skills_with_references": 185,
-    "skills_with_resources": 51,
-    "skills_with_scripts": 47,
-    "skills_with_sources": 53,
+    "skills_with_references": 186,
+    "skills_with_resources": 75,
+    "skills_with_scripts": 69,
+    "skills_with_sources": 79,
     "skills_with_status": 190,
     "skills_with_steps": 0,
-    "skills_with_templates": 50
+    "skills_with_templates": 74
   },
   "edges": {
     "agent_produces": [
@@ -12124,51 +12641,11 @@
       },
       {
         "agent": "test-strategist",
-        "skill": "go-chaos-test"
-      },
-      {
-        "agent": "test-strategist",
-        "skill": "go-contract-test"
-      },
-      {
-        "agent": "test-strategist",
-        "skill": "go-e2e-test"
-      },
-      {
-        "agent": "test-strategist",
-        "skill": "go-integration-test"
-      },
-      {
-        "agent": "test-strategist",
-        "skill": "go-load-test"
-      },
-      {
-        "agent": "test-strategist",
-        "skill": "go-mutation-test"
-      },
-      {
-        "agent": "test-strategist",
-        "skill": "go-performance-test"
-      },
-      {
-        "agent": "test-strategist",
-        "skill": "go-unit-test"
-      },
-      {
-        "agent": "test-strategist",
         "skill": "memory-recall"
       },
       {
         "agent": "test-strategist",
         "skill": "methodology-review"
-      },
-      {
-        "agent": "test-strategist",
-        "skill": "mock-generation"
-      },
-      {
-        "agent": "test-strategist",
-        "skill": "test-fixture-design"
       },
       {
         "agent": "test-strategist",
@@ -12449,7 +12926,7 @@
         "skill": "go-amqp-publisher"
       },
       {
-        "artifact": "go-chaos-test",
+        "artifact": "chaos-experiment-suite",
         "skill": "go-chaos-test"
       },
       {
@@ -12697,7 +13174,7 @@
         "skill": "python-async-concurrency"
       },
       {
-        "artifact": "python-chaos-test",
+        "artifact": "chaos-experiment-suite",
         "skill": "python-chaos-test"
       },
       {
@@ -12991,11 +13468,43 @@
     ],
     "skill_related": [
       {
+        "related": "bdd-feature-file",
+        "skill": "acceptance-criteria"
+      },
+      {
         "related": "example-mapping",
         "skill": "acceptance-criteria"
       },
       {
-        "related": "skill-authoring-standards",
+        "related": "glossary-management",
+        "skill": "acceptance-criteria"
+      },
+      {
+        "related": "methodology-review",
+        "skill": "acceptance-criteria"
+      },
+      {
+        "related": "nfr-specification",
+        "skill": "acceptance-criteria"
+      },
+      {
+        "related": "requirements-analysis",
+        "skill": "acceptance-criteria"
+      },
+      {
+        "related": "test-pyramid",
+        "skill": "acceptance-criteria"
+      },
+      {
+        "related": "uat-plan",
+        "skill": "acceptance-criteria"
+      },
+      {
+        "related": "uat-scenario",
+        "skill": "acceptance-criteria"
+      },
+      {
+        "related": "user-story-writing",
         "skill": "acceptance-criteria"
       },
       {
@@ -13253,6 +13762,46 @@
       {
         "related": "nfr-specification",
         "skill": "architecture-evaluation"
+      },
+      {
+        "related": "acceptance-criteria",
+        "skill": "bdd-feature-file"
+      },
+      {
+        "related": "example-mapping",
+        "skill": "bdd-feature-file"
+      },
+      {
+        "related": "glossary-management",
+        "skill": "bdd-feature-file"
+      },
+      {
+        "related": "go-e2e-test",
+        "skill": "bdd-feature-file"
+      },
+      {
+        "related": "methodology-review",
+        "skill": "bdd-feature-file"
+      },
+      {
+        "related": "nfr-specification",
+        "skill": "bdd-feature-file"
+      },
+      {
+        "related": "python-e2e-test",
+        "skill": "bdd-feature-file"
+      },
+      {
+        "related": "react-e2e-testing",
+        "skill": "bdd-feature-file"
+      },
+      {
+        "related": "test-pyramid",
+        "skill": "bdd-feature-file"
+      },
+      {
+        "related": "uat-scenario",
+        "skill": "bdd-feature-file"
       },
       {
         "related": "acceptance-sign-off",
@@ -14419,6 +14968,42 @@
         "skill": "event-storming-facilitation"
       },
       {
+        "related": "acceptance-criteria",
+        "skill": "example-mapping"
+      },
+      {
+        "related": "bdd-feature-file",
+        "skill": "example-mapping"
+      },
+      {
+        "related": "domain-storytelling",
+        "skill": "example-mapping"
+      },
+      {
+        "related": "glossary-management",
+        "skill": "example-mapping"
+      },
+      {
+        "related": "methodology-review",
+        "skill": "example-mapping"
+      },
+      {
+        "related": "nfr-specification",
+        "skill": "example-mapping"
+      },
+      {
+        "related": "requirements-analysis",
+        "skill": "example-mapping"
+      },
+      {
+        "related": "test-pyramid",
+        "skill": "example-mapping"
+      },
+      {
+        "related": "user-story-writing",
+        "skill": "example-mapping"
+      },
+      {
         "related": "blue-green-deployment",
         "skill": "feature-flag-design"
       },
@@ -14523,11 +15108,11 @@
         "skill": "go-amqp-publisher"
       },
       {
-        "related": "alerting-rules-design",
+        "related": "ci-pipeline",
         "skill": "go-chaos-test"
       },
       {
-        "related": "canary-deployment",
+        "related": "disaster-recovery-plan",
         "skill": "go-chaos-test"
       },
       {
@@ -14539,11 +15124,15 @@
         "skill": "go-chaos-test"
       },
       {
-        "related": "go-event-consumer",
+        "related": "go-e2e-test",
         "skill": "go-chaos-test"
       },
       {
-        "related": "go-event-publisher",
+        "related": "go-error-handling",
+        "skill": "go-chaos-test"
+      },
+      {
+        "related": "go-integration-test",
         "skill": "go-chaos-test"
       },
       {
@@ -14551,15 +15140,35 @@
         "skill": "go-chaos-test"
       },
       {
+        "related": "go-makefile",
+        "skill": "go-chaos-test"
+      },
+      {
+        "related": "go-middleware",
+        "skill": "go-chaos-test"
+      },
+      {
         "related": "integration-design",
         "skill": "go-chaos-test"
       },
       {
-        "related": "kubernetes-manifest",
+        "related": "prometheus-metrics-design",
         "skill": "go-chaos-test"
       },
       {
-        "related": "multi-tenancy-design",
+        "related": "python-chaos-test",
+        "skill": "go-chaos-test"
+      },
+      {
+        "related": "slo-definition",
+        "skill": "go-chaos-test"
+      },
+      {
+        "related": "test-fixture-design",
+        "skill": "go-chaos-test"
+      },
+      {
+        "related": "test-pyramid",
         "skill": "go-chaos-test"
       },
       {
@@ -14643,6 +15252,14 @@
         "skill": "go-contract-test"
       },
       {
+        "related": "cd-pipeline",
+        "skill": "go-contract-test"
+      },
+      {
+        "related": "ci-pipeline",
+        "skill": "go-contract-test"
+      },
+      {
         "related": "context-map-patterns",
         "skill": "go-contract-test"
       },
@@ -14655,11 +15272,39 @@
         "skill": "go-contract-test"
       },
       {
+        "related": "go-makefile",
+        "skill": "go-contract-test"
+      },
+      {
         "related": "go-openapi-codegen",
         "skill": "go-contract-test"
       },
       {
         "related": "go-unit-test",
+        "skill": "go-contract-test"
+      },
+      {
+        "related": "grpc-contract-design",
+        "skill": "go-contract-test"
+      },
+      {
+        "related": "integration-design",
+        "skill": "go-contract-test"
+      },
+      {
+        "related": "mock-generation",
+        "skill": "go-contract-test"
+      },
+      {
+        "related": "react-api-client",
+        "skill": "go-contract-test"
+      },
+      {
+        "related": "react-component-testing",
+        "skill": "go-contract-test"
+      },
+      {
+        "related": "test-fixture-design",
         "skill": "go-contract-test"
       },
       {
@@ -14715,6 +15360,14 @@
         "skill": "go-domain-model"
       },
       {
+        "related": "acceptance-criteria",
+        "skill": "go-e2e-test"
+      },
+      {
+        "related": "blue-green-deployment",
+        "skill": "go-e2e-test"
+      },
+      {
         "related": "cd-pipeline",
         "skill": "go-e2e-test"
       },
@@ -14739,6 +15392,14 @@
         "skill": "go-e2e-test"
       },
       {
+        "related": "go-load-test",
+        "skill": "go-e2e-test"
+      },
+      {
+        "related": "go-makefile",
+        "skill": "go-e2e-test"
+      },
+      {
         "related": "go-unit-test",
         "skill": "go-e2e-test"
       },
@@ -14747,7 +15408,7 @@
         "skill": "go-e2e-test"
       },
       {
-        "related": "multi-tenancy-design",
+        "related": "python-e2e-test",
         "skill": "go-e2e-test"
       },
       {
@@ -14755,11 +15416,19 @@
         "skill": "go-e2e-test"
       },
       {
+        "related": "sdlc-config-management",
+        "skill": "go-e2e-test"
+      },
+      {
+        "related": "test-fixture-design",
+        "skill": "go-e2e-test"
+      },
+      {
         "related": "test-pyramid",
         "skill": "go-e2e-test"
       },
       {
-        "related": "user-journey-mapping",
+        "related": "uat-plan",
         "skill": "go-e2e-test"
       },
       {
@@ -14899,7 +15568,27 @@
         "skill": "go-grpc-handler"
       },
       {
+        "related": "api-contract-design",
+        "skill": "go-integration-test"
+      },
+      {
         "related": "distributed-tracing-design",
+        "skill": "go-integration-test"
+      },
+      {
+        "related": "go-chaos-test",
+        "skill": "go-integration-test"
+      },
+      {
+        "related": "go-chi-handler",
+        "skill": "go-integration-test"
+      },
+      {
+        "related": "go-contract-test",
+        "skill": "go-integration-test"
+      },
+      {
+        "related": "go-e2e-test",
         "skill": "go-integration-test"
       },
       {
@@ -14911,6 +15600,14 @@
         "skill": "go-integration-test"
       },
       {
+        "related": "go-makefile",
+        "skill": "go-integration-test"
+      },
+      {
+        "related": "go-middleware",
+        "skill": "go-integration-test"
+      },
+      {
         "related": "go-migration",
         "skill": "go-integration-test"
       },
@@ -14919,12 +15616,40 @@
         "skill": "go-integration-test"
       },
       {
+        "related": "go-service-layer",
+        "skill": "go-integration-test"
+      },
+      {
         "related": "go-unit-test",
+        "skill": "go-integration-test"
+      },
+      {
+        "related": "mock-generation",
+        "skill": "go-integration-test"
+      },
+      {
+        "related": "multi-tenancy-design",
         "skill": "go-integration-test"
       },
       {
         "related": "test-fixture-design",
         "skill": "go-integration-test"
+      },
+      {
+        "related": "test-pyramid",
+        "skill": "go-integration-test"
+      },
+      {
+        "related": "alerting-rules-design",
+        "skill": "go-load-test"
+      },
+      {
+        "related": "cd-pipeline",
+        "skill": "go-load-test"
+      },
+      {
+        "related": "ci-pipeline",
+        "skill": "go-load-test"
       },
       {
         "related": "environment-config",
@@ -14935,7 +15660,19 @@
         "skill": "go-load-test"
       },
       {
+        "related": "go-concurrency-patterns",
+        "skill": "go-load-test"
+      },
+      {
         "related": "go-e2e-test",
+        "skill": "go-load-test"
+      },
+      {
+        "related": "go-integration-test",
+        "skill": "go-load-test"
+      },
+      {
+        "related": "go-makefile",
         "skill": "go-load-test"
       },
       {
@@ -14947,7 +15684,7 @@
         "skill": "go-load-test"
       },
       {
-        "related": "integration-design",
+        "related": "nfr-specification",
         "skill": "go-load-test"
       },
       {
@@ -14955,7 +15692,19 @@
         "skill": "go-load-test"
       },
       {
+        "related": "python-load-test",
+        "skill": "go-load-test"
+      },
+      {
         "related": "slo-definition",
+        "skill": "go-load-test"
+      },
+      {
+        "related": "test-fixture-design",
+        "skill": "go-load-test"
+      },
+      {
+        "related": "test-pyramid",
         "skill": "go-load-test"
       },
       {
@@ -15051,11 +15800,35 @@
         "skill": "go-mongodb-repository"
       },
       {
+        "related": "cd-pipeline",
+        "skill": "go-mutation-test"
+      },
+      {
+        "related": "ci-pipeline",
+        "skill": "go-mutation-test"
+      },
+      {
+        "related": "glossary-management",
+        "skill": "go-mutation-test"
+      },
+      {
+        "related": "go-e2e-test",
+        "skill": "go-mutation-test"
+      },
+      {
         "related": "go-makefile",
         "skill": "go-mutation-test"
       },
       {
         "related": "go-unit-test",
+        "skill": "go-mutation-test"
+      },
+      {
+        "related": "mock-generation",
+        "skill": "go-mutation-test"
+      },
+      {
+        "related": "python-mutation-test",
         "skill": "go-mutation-test"
       },
       {
@@ -15111,6 +15884,14 @@
         "skill": "go-performance-optimization"
       },
       {
+        "related": "cd-pipeline",
+        "skill": "go-performance-test"
+      },
+      {
+        "related": "ci-pipeline",
+        "skill": "go-performance-test"
+      },
+      {
         "related": "go-load-test",
         "skill": "go-performance-test"
       },
@@ -15119,11 +15900,23 @@
         "skill": "go-performance-test"
       },
       {
+        "related": "go-mutation-test",
+        "skill": "go-performance-test"
+      },
+      {
         "related": "go-performance-optimization",
         "skill": "go-performance-test"
       },
       {
-        "related": "multi-tenancy-design",
+        "related": "nfr-specification",
+        "skill": "go-performance-test"
+      },
+      {
+        "related": "python-performance-test",
+        "skill": "go-performance-test"
+      },
+      {
+        "related": "sdlc-config-management",
         "skill": "go-performance-test"
       },
       {
@@ -15267,11 +16060,23 @@
         "skill": "go-service-skeleton"
       },
       {
+        "related": "go-chi-handler",
+        "skill": "go-unit-test"
+      },
+      {
         "related": "go-domain-model",
         "skill": "go-unit-test"
       },
       {
+        "related": "go-error-handling",
+        "skill": "go-unit-test"
+      },
+      {
         "related": "go-integration-test",
+        "skill": "go-unit-test"
+      },
+      {
+        "related": "go-makefile",
         "skill": "go-unit-test"
       },
       {
@@ -15288,6 +16093,10 @@
       },
       {
         "related": "test-fixture-design",
+        "skill": "go-unit-test"
+      },
+      {
+        "related": "test-pyramid",
         "skill": "go-unit-test"
       },
       {
@@ -15631,7 +16440,19 @@
         "skill": "message-broker-selection"
       },
       {
+        "related": "go-contract-test",
+        "skill": "mock-generation"
+      },
+      {
         "related": "go-integration-test",
+        "skill": "mock-generation"
+      },
+      {
+        "related": "go-makefile",
+        "skill": "mock-generation"
+      },
+      {
+        "related": "go-mutation-test",
         "skill": "mock-generation"
       },
       {
@@ -15643,11 +16464,23 @@
         "skill": "mock-generation"
       },
       {
+        "related": "multi-tenancy-design",
+        "skill": "mock-generation"
+      },
+      {
+        "related": "python-unit-test",
+        "skill": "mock-generation"
+      },
+      {
         "related": "react-component-testing",
         "skill": "mock-generation"
       },
       {
         "related": "test-fixture-design",
+        "skill": "mock-generation"
+      },
+      {
+        "related": "test-pyramid",
         "skill": "mock-generation"
       },
       {
@@ -15808,6 +16641,10 @@
       },
       {
         "related": "platform-engineering-design",
+        "skill": "nfr-specification"
+      },
+      {
+        "related": "python-load-test",
         "skill": "nfr-specification"
       },
       {
@@ -16015,7 +16852,15 @@
         "skill": "python-async-concurrency"
       },
       {
+        "related": "ci-pipeline",
+        "skill": "python-chaos-test"
+      },
+      {
         "related": "disaster-recovery-plan",
+        "skill": "python-chaos-test"
+      },
+      {
+        "related": "glossary-management",
         "skill": "python-chaos-test"
       },
       {
@@ -16023,11 +16868,67 @@
         "skill": "python-chaos-test"
       },
       {
+        "related": "integration-design",
+        "skill": "python-chaos-test"
+      },
+      {
+        "related": "python-async-concurrency",
+        "skill": "python-chaos-test"
+      },
+      {
+        "related": "python-e2e-test",
+        "skill": "python-chaos-test"
+      },
+      {
+        "related": "python-error-handling",
+        "skill": "python-chaos-test"
+      },
+      {
         "related": "python-integration-test",
         "skill": "python-chaos-test"
       },
       {
+        "related": "python-load-test",
+        "skill": "python-chaos-test"
+      },
+      {
+        "related": "python-makefile",
+        "skill": "python-chaos-test"
+      },
+      {
+        "related": "python-middleware",
+        "skill": "python-chaos-test"
+      },
+      {
+        "related": "python-unit-test",
+        "skill": "python-chaos-test"
+      },
+      {
+        "related": "slo-definition",
+        "skill": "python-chaos-test"
+      },
+      {
+        "related": "test-fixture-design",
+        "skill": "python-chaos-test"
+      },
+      {
+        "related": "test-pyramid",
+        "skill": "python-chaos-test"
+      },
+      {
         "related": "api-contract-design",
+        "skill": "python-contract-test"
+      },
+      {
+        "related": "cd-pipeline",
+        "skill": "python-contract-test"
+      },
+      {
+        "related": "ci-pipeline",
+        "skill": "python-contract-test"
+      },
+      {
+        "related": "context-map-patterns",
         "skill": "python-contract-test"
       },
       {
@@ -16039,7 +16940,55 @@
         "skill": "python-contract-test"
       },
       {
+        "related": "grpc-contract-design",
+        "skill": "python-contract-test"
+      },
+      {
+        "related": "integration-design",
+        "skill": "python-contract-test"
+      },
+      {
+        "related": "mock-generation",
+        "skill": "python-contract-test"
+      },
+      {
+        "related": "python-integration-test",
+        "skill": "python-contract-test"
+      },
+      {
+        "related": "python-makefile",
+        "skill": "python-contract-test"
+      },
+      {
         "related": "python-openapi-codegen",
+        "skill": "python-contract-test"
+      },
+      {
+        "related": "python-project-structure",
+        "skill": "python-contract-test"
+      },
+      {
+        "related": "python-unit-test",
+        "skill": "python-contract-test"
+      },
+      {
+        "related": "react-api-client",
+        "skill": "python-contract-test"
+      },
+      {
+        "related": "react-component-testing",
+        "skill": "python-contract-test"
+      },
+      {
+        "related": "security-implementation",
+        "skill": "python-contract-test"
+      },
+      {
+        "related": "test-fixture-design",
+        "skill": "python-contract-test"
+      },
+      {
+        "related": "test-pyramid",
         "skill": "python-contract-test"
       },
       {
@@ -16067,11 +17016,43 @@
         "skill": "python-domain-model"
       },
       {
+        "related": "acceptance-criteria",
+        "skill": "python-e2e-test"
+      },
+      {
+        "related": "blue-green-deployment",
+        "skill": "python-e2e-test"
+      },
+      {
+        "related": "cd-pipeline",
+        "skill": "python-e2e-test"
+      },
+      {
+        "related": "ci-pipeline",
+        "skill": "python-e2e-test"
+      },
+      {
+        "related": "disaster-recovery-plan",
+        "skill": "python-e2e-test"
+      },
+      {
+        "related": "distributed-tracing-design",
+        "skill": "python-e2e-test"
+      },
+      {
+        "related": "environment-config",
+        "skill": "python-e2e-test"
+      },
+      {
         "related": "go-e2e-test",
         "skill": "python-e2e-test"
       },
       {
-        "related": "python-fastapi-handler",
+        "related": "helm-chart",
+        "skill": "python-e2e-test"
+      },
+      {
+        "related": "python-contract-test",
         "skill": "python-e2e-test"
       },
       {
@@ -16079,7 +17060,35 @@
         "skill": "python-e2e-test"
       },
       {
-        "related": "uat-scenario",
+        "related": "python-load-test",
+        "skill": "python-e2e-test"
+      },
+      {
+        "related": "python-makefile",
+        "skill": "python-e2e-test"
+      },
+      {
+        "related": "python-unit-test",
+        "skill": "python-e2e-test"
+      },
+      {
+        "related": "react-e2e-testing",
+        "skill": "python-e2e-test"
+      },
+      {
+        "related": "sdlc-config-management",
+        "skill": "python-e2e-test"
+      },
+      {
+        "related": "test-fixture-design",
+        "skill": "python-e2e-test"
+      },
+      {
+        "related": "test-pyramid",
+        "skill": "python-e2e-test"
+      },
+      {
+        "related": "uat-plan",
         "skill": "python-e2e-test"
       },
       {
@@ -16159,7 +17168,27 @@
         "skill": "python-grpc-handler"
       },
       {
+        "related": "ci-pipeline",
+        "skill": "python-integration-test"
+      },
+      {
         "related": "go-integration-test",
+        "skill": "python-integration-test"
+      },
+      {
+        "related": "mock-generation",
+        "skill": "python-integration-test"
+      },
+      {
+        "related": "multi-tenancy-design",
+        "skill": "python-integration-test"
+      },
+      {
+        "related": "python-contract-test",
+        "skill": "python-integration-test"
+      },
+      {
+        "related": "python-e2e-test",
         "skill": "python-integration-test"
       },
       {
@@ -16167,12 +17196,68 @@
         "skill": "python-integration-test"
       },
       {
+        "related": "python-event-publisher",
+        "skill": "python-integration-test"
+      },
+      {
+        "related": "python-fastapi-handler",
+        "skill": "python-integration-test"
+      },
+      {
+        "related": "python-makefile",
+        "skill": "python-integration-test"
+      },
+      {
+        "related": "python-middleware",
+        "skill": "python-integration-test"
+      },
+      {
         "related": "python-migration",
+        "skill": "python-integration-test"
+      },
+      {
+        "related": "python-mongodb-repository",
         "skill": "python-integration-test"
       },
       {
         "related": "python-repository-pattern",
         "skill": "python-integration-test"
+      },
+      {
+        "related": "python-service-layer",
+        "skill": "python-integration-test"
+      },
+      {
+        "related": "python-unit-test",
+        "skill": "python-integration-test"
+      },
+      {
+        "related": "security-implementation",
+        "skill": "python-integration-test"
+      },
+      {
+        "related": "test-fixture-design",
+        "skill": "python-integration-test"
+      },
+      {
+        "related": "test-pyramid",
+        "skill": "python-integration-test"
+      },
+      {
+        "related": "alerting-rules-design",
+        "skill": "python-load-test"
+      },
+      {
+        "related": "cd-pipeline",
+        "skill": "python-load-test"
+      },
+      {
+        "related": "ci-pipeline",
+        "skill": "python-load-test"
+      },
+      {
+        "related": "environment-config",
+        "skill": "python-load-test"
       },
       {
         "related": "go-load-test",
@@ -16183,11 +17268,55 @@
         "skill": "python-load-test"
       },
       {
+        "related": "prometheus-metrics-design",
+        "skill": "python-load-test"
+      },
+      {
+        "related": "python-chaos-test",
+        "skill": "python-load-test"
+      },
+      {
+        "related": "python-dockerfile",
+        "skill": "python-load-test"
+      },
+      {
+        "related": "python-e2e-test",
+        "skill": "python-load-test"
+      },
+      {
+        "related": "python-integration-test",
+        "skill": "python-load-test"
+      },
+      {
+        "related": "python-makefile",
+        "skill": "python-load-test"
+      },
+      {
+        "related": "python-middleware",
+        "skill": "python-load-test"
+      },
+      {
         "related": "python-performance-test",
         "skill": "python-load-test"
       },
       {
+        "related": "python-service-layer",
+        "skill": "python-load-test"
+      },
+      {
+        "related": "python-service-skeleton",
+        "skill": "python-load-test"
+      },
+      {
         "related": "slo-definition",
+        "skill": "python-load-test"
+      },
+      {
+        "related": "test-fixture-design",
+        "skill": "python-load-test"
+      },
+      {
+        "related": "test-pyramid",
         "skill": "python-load-test"
       },
       {
@@ -16243,11 +17372,31 @@
         "skill": "python-mongodb-repository"
       },
       {
+        "related": "cd-pipeline",
+        "skill": "python-mutation-test"
+      },
+      {
+        "related": "ci-pipeline",
+        "skill": "python-mutation-test"
+      },
+      {
         "related": "go-mutation-test",
         "skill": "python-mutation-test"
       },
       {
+        "related": "python-makefile",
+        "skill": "python-mutation-test"
+      },
+      {
+        "related": "python-project-structure",
+        "skill": "python-mutation-test"
+      },
+      {
         "related": "python-unit-test",
+        "skill": "python-mutation-test"
+      },
+      {
+        "related": "sdlc-config-management",
         "skill": "python-mutation-test"
       },
       {
@@ -16275,11 +17424,31 @@
         "skill": "python-performance-optimization"
       },
       {
+        "related": "python-performance-test",
+        "skill": "python-performance-optimization"
+      },
+      {
         "related": "python-service-layer",
         "skill": "python-performance-optimization"
       },
       {
+        "related": "cd-pipeline",
+        "skill": "python-performance-test"
+      },
+      {
+        "related": "ci-pipeline",
+        "skill": "python-performance-test"
+      },
+      {
         "related": "go-performance-test",
+        "skill": "python-performance-test"
+      },
+      {
+        "related": "mock-generation",
+        "skill": "python-performance-test"
+      },
+      {
+        "related": "nfr-specification",
         "skill": "python-performance-test"
       },
       {
@@ -16287,7 +17456,31 @@
         "skill": "python-performance-test"
       },
       {
+        "related": "python-makefile",
+        "skill": "python-performance-test"
+      },
+      {
         "related": "python-performance-optimization",
+        "skill": "python-performance-test"
+      },
+      {
+        "related": "python-project-structure",
+        "skill": "python-performance-test"
+      },
+      {
+        "related": "python-unit-test",
+        "skill": "python-performance-test"
+      },
+      {
+        "related": "sdlc-config-management",
+        "skill": "python-performance-test"
+      },
+      {
+        "related": "slo-definition",
+        "skill": "python-performance-test"
+      },
+      {
+        "related": "test-pyramid",
         "skill": "python-performance-test"
       },
       {
@@ -16351,7 +17544,35 @@
         "skill": "python-unit-test"
       },
       {
+        "related": "mock-generation",
+        "skill": "python-unit-test"
+      },
+      {
+        "related": "python-contract-test",
+        "skill": "python-unit-test"
+      },
+      {
         "related": "python-domain-model",
+        "skill": "python-unit-test"
+      },
+      {
+        "related": "python-integration-test",
+        "skill": "python-unit-test"
+      },
+      {
+        "related": "python-makefile",
+        "skill": "python-unit-test"
+      },
+      {
+        "related": "python-mutation-test",
+        "skill": "python-unit-test"
+      },
+      {
+        "related": "python-project-structure",
+        "skill": "python-unit-test"
+      },
+      {
+        "related": "python-repository-pattern",
         "skill": "python-unit-test"
       },
       {
@@ -16360,6 +17581,10 @@
       },
       {
         "related": "test-fixture-design",
+        "skill": "python-unit-test"
+      },
+      {
+        "related": "test-pyramid",
         "skill": "python-unit-test"
       },
       {
@@ -16372,6 +17597,10 @@
       },
       {
         "related": "react-dashboard-components",
+        "skill": "react-accessibility"
+      },
+      {
+        "related": "react-e2e-testing",
         "skill": "react-accessibility"
       },
       {
@@ -16427,7 +17656,39 @@
         "skill": "react-component-design"
       },
       {
-        "related": "go-unit-test",
+        "related": "acceptance-criteria",
+        "skill": "react-component-testing"
+      },
+      {
+        "related": "api-contract-design",
+        "skill": "react-component-testing"
+      },
+      {
+        "related": "bdd-feature-file",
+        "skill": "react-component-testing"
+      },
+      {
+        "related": "cd-pipeline",
+        "skill": "react-component-testing"
+      },
+      {
+        "related": "ci-pipeline",
+        "skill": "react-component-testing"
+      },
+      {
+        "related": "go-mutation-test",
+        "skill": "react-component-testing"
+      },
+      {
+        "related": "microfrontend-architecture",
+        "skill": "react-component-testing"
+      },
+      {
+        "related": "mock-generation",
+        "skill": "react-component-testing"
+      },
+      {
+        "related": "python-mutation-test",
         "skill": "react-component-testing"
       },
       {
@@ -16436,6 +17697,54 @@
       },
       {
         "related": "react-api-client",
+        "skill": "react-component-testing"
+      },
+      {
+        "related": "react-component-design",
+        "skill": "react-component-testing"
+      },
+      {
+        "related": "react-dockerfile",
+        "skill": "react-component-testing"
+      },
+      {
+        "related": "react-e2e-testing",
+        "skill": "react-component-testing"
+      },
+      {
+        "related": "react-observability",
+        "skill": "react-component-testing"
+      },
+      {
+        "related": "react-project-structure",
+        "skill": "react-component-testing"
+      },
+      {
+        "related": "react-routing",
+        "skill": "react-component-testing"
+      },
+      {
+        "related": "react-state-management",
+        "skill": "react-component-testing"
+      },
+      {
+        "related": "sdlc-config-management",
+        "skill": "react-component-testing"
+      },
+      {
+        "related": "test-fixture-design",
+        "skill": "react-component-testing"
+      },
+      {
+        "related": "test-pyramid",
+        "skill": "react-component-testing"
+      },
+      {
+        "related": "uat-plan",
+        "skill": "react-component-testing"
+      },
+      {
+        "related": "ui-component-spec",
         "skill": "react-component-testing"
       },
       {
@@ -16487,6 +17796,26 @@
         "skill": "react-dockerfile"
       },
       {
+        "related": "acceptance-criteria",
+        "skill": "react-e2e-testing"
+      },
+      {
+        "related": "bdd-feature-file",
+        "skill": "react-e2e-testing"
+      },
+      {
+        "related": "cd-pipeline",
+        "skill": "react-e2e-testing"
+      },
+      {
+        "related": "ci-pipeline",
+        "skill": "react-e2e-testing"
+      },
+      {
+        "related": "environment-config",
+        "skill": "react-e2e-testing"
+      },
+      {
         "related": "go-e2e-test",
         "skill": "react-e2e-testing"
       },
@@ -16495,7 +17824,15 @@
         "skill": "react-e2e-testing"
       },
       {
+        "related": "python-e2e-test",
+        "skill": "react-e2e-testing"
+      },
+      {
         "related": "react-accessibility",
+        "skill": "react-e2e-testing"
+      },
+      {
+        "related": "react-api-client",
         "skill": "react-e2e-testing"
       },
       {
@@ -16503,7 +17840,35 @@
         "skill": "react-e2e-testing"
       },
       {
+        "related": "react-dockerfile",
+        "skill": "react-e2e-testing"
+      },
+      {
         "related": "react-routing",
+        "skill": "react-e2e-testing"
+      },
+      {
+        "related": "sdlc-config-management",
+        "skill": "react-e2e-testing"
+      },
+      {
+        "related": "secrets-management",
+        "skill": "react-e2e-testing"
+      },
+      {
+        "related": "test-fixture-design",
+        "skill": "react-e2e-testing"
+      },
+      {
+        "related": "test-pyramid",
+        "skill": "react-e2e-testing"
+      },
+      {
+        "related": "uat-plan",
+        "skill": "react-e2e-testing"
+      },
+      {
+        "related": "user-journey-mapping",
         "skill": "react-e2e-testing"
       },
       {
@@ -16847,6 +18212,10 @@
         "skill": "sdlc-config-management"
       },
       {
+        "related": "test-pyramid",
+        "skill": "sdlc-config-management"
+      },
+      {
         "related": "cd-pipeline",
         "skill": "secrets-management"
       },
@@ -16944,6 +18313,10 @@
       },
       {
         "related": "prometheus-metrics-design",
+        "skill": "slo-definition"
+      },
+      {
+        "related": "python-load-test",
         "skill": "slo-definition"
       },
       {
@@ -17135,6 +18508,10 @@
         "skill": "system-context-diagram"
       },
       {
+        "related": "go-contract-test",
+        "skill": "test-fixture-design"
+      },
+      {
         "related": "go-e2e-test",
         "skill": "test-fixture-design"
       },
@@ -17151,7 +18528,35 @@
         "skill": "test-fixture-design"
       },
       {
+        "related": "multi-tenancy-design",
+        "skill": "test-fixture-design"
+      },
+      {
+        "related": "python-e2e-test",
+        "skill": "test-fixture-design"
+      },
+      {
+        "related": "python-integration-test",
+        "skill": "test-fixture-design"
+      },
+      {
+        "related": "python-unit-test",
+        "skill": "test-fixture-design"
+      },
+      {
+        "related": "test-pyramid",
+        "skill": "test-fixture-design"
+      },
+      {
+        "related": "acceptance-criteria",
+        "skill": "test-pyramid"
+      },
+      {
         "related": "bdd-feature-file",
+        "skill": "test-pyramid"
+      },
+      {
+        "related": "ci-pipeline",
         "skill": "test-pyramid"
       },
       {
@@ -17191,11 +18596,63 @@
         "skill": "test-pyramid"
       },
       {
+        "related": "health-check-design",
+        "skill": "test-pyramid"
+      },
+      {
         "related": "mock-generation",
         "skill": "test-pyramid"
       },
       {
+        "related": "nfr-specification",
+        "skill": "test-pyramid"
+      },
+      {
+        "related": "python-chaos-test",
+        "skill": "test-pyramid"
+      },
+      {
+        "related": "python-contract-test",
+        "skill": "test-pyramid"
+      },
+      {
+        "related": "python-e2e-test",
+        "skill": "test-pyramid"
+      },
+      {
+        "related": "python-integration-test",
+        "skill": "test-pyramid"
+      },
+      {
+        "related": "python-load-test",
+        "skill": "test-pyramid"
+      },
+      {
+        "related": "python-mutation-test",
+        "skill": "test-pyramid"
+      },
+      {
+        "related": "python-performance-test",
+        "skill": "test-pyramid"
+      },
+      {
+        "related": "python-unit-test",
+        "skill": "test-pyramid"
+      },
+      {
+        "related": "react-component-testing",
+        "skill": "test-pyramid"
+      },
+      {
+        "related": "react-e2e-testing",
+        "skill": "test-pyramid"
+      },
+      {
         "related": "security-implementation",
+        "skill": "test-pyramid"
+      },
+      {
+        "related": "slo-definition",
         "skill": "test-pyramid"
       },
       {
@@ -17649,6 +19106,30 @@
     ],
     "skill_sources": [
       {
+        "skill": "acceptance-criteria",
+        "source": "research/requirements-and-user-stories/it-requirements-lean-agile-hathaway.md"
+      },
+      {
+        "skill": "acceptance-criteria",
+        "source": "research/requirements-and-user-stories/lean-agile-atdd-pugh.md"
+      },
+      {
+        "skill": "acceptance-criteria",
+        "source": "research/requirements-and-user-stories/software-requirements-wiegers-beatty.md"
+      },
+      {
+        "skill": "acceptance-criteria",
+        "source": "research/requirements-and-user-stories/user-stories-applied-cohn.md"
+      },
+      {
+        "skill": "acceptance-criteria",
+        "source": "research/testing/gherkin-official-reference.md"
+      },
+      {
+        "skill": "acceptance-criteria",
+        "source": "research/testing/specification-by-example-adzic.md"
+      },
+      {
         "skill": "acceptance-sign-off",
         "source": "research/human-ai-collaboration/co-intelligence-mollick.md"
       },
@@ -17743,6 +19224,38 @@
       {
         "skill": "architecture-evaluation",
         "source": "research/software-architecture/software-architecture-in-practice-bass.md"
+      },
+      {
+        "skill": "bdd-feature-file",
+        "source": "research/requirements-and-user-stories/lean-agile-atdd-pugh.md"
+      },
+      {
+        "skill": "bdd-feature-file",
+        "source": "research/testing/agile-testing-crispin-gregory.md"
+      },
+      {
+        "skill": "bdd-feature-file",
+        "source": "research/testing/gherkin-official-reference.md"
+      },
+      {
+        "skill": "bdd-feature-file",
+        "source": "research/testing/godog-official-docs.md"
+      },
+      {
+        "skill": "bdd-feature-file",
+        "source": "research/testing/playwright-official-docs.md"
+      },
+      {
+        "skill": "bdd-feature-file",
+        "source": "research/testing/pytest-official-docs.md"
+      },
+      {
+        "skill": "bdd-feature-file",
+        "source": "research/testing/software-testing-craftsman-jorgensen.md"
+      },
+      {
+        "skill": "bdd-feature-file",
+        "source": "research/testing/specification-by-example-adzic.md"
       },
       {
         "skill": "beta-program-design",
@@ -18069,6 +19582,26 @@
         "source": "research/domain-driven-design/strategic-design-supplement.md"
       },
       {
+        "skill": "example-mapping",
+        "source": "research/domain-driven-design/domain-storytelling-hofer-schwentner.md"
+      },
+      {
+        "skill": "example-mapping",
+        "source": "research/requirements-and-user-stories/lean-agile-atdd-pugh.md"
+      },
+      {
+        "skill": "example-mapping",
+        "source": "research/requirements-and-user-stories/user-stories-applied-cohn.md"
+      },
+      {
+        "skill": "example-mapping",
+        "source": "research/testing/agile-testing-crispin-gregory.md"
+      },
+      {
+        "skill": "example-mapping",
+        "source": "research/testing/specification-by-example-adzic.md"
+      },
+      {
         "skill": "feedback-template",
         "source": "research/product-strategy-and-gtm/continuous-discovery-habits-torres.md"
       },
@@ -18121,6 +19654,262 @@
         "source": "research/product-strategy-and-gtm/running-lean-maurya.md"
       },
       {
+        "skill": "go-chaos-test",
+        "source": "research/devops-and-delivery/devops-handbook-kim-humble-debois-willis.md"
+      },
+      {
+        "skill": "go-chaos-test",
+        "source": "research/devops-and-delivery/site-reliability-engineering-beyer-jones-petoff-murphy.md"
+      },
+      {
+        "skill": "go-chaos-test",
+        "source": "research/software-architecture/building-microservices-newman.md"
+      },
+      {
+        "skill": "go-chaos-test",
+        "source": "research/software-architecture/concurrency-in-go-cox-buday.md"
+      },
+      {
+        "skill": "go-chaos-test",
+        "source": "research/testing/chaos-engineering-method-official-docs.md"
+      },
+      {
+        "skill": "go-chaos-test",
+        "source": "research/testing/chaos-mesh-and-toxiproxy-details-official-docs.md"
+      },
+      {
+        "skill": "go-chaos-test",
+        "source": "research/testing/chaos-mesh-official-docs.md"
+      },
+      {
+        "skill": "go-chaos-test",
+        "source": "research/testing/go-resilience-fault-injection-official-docs.md"
+      },
+      {
+        "skill": "go-chaos-test",
+        "source": "research/testing/go-toolchain-official-docs.md"
+      },
+      {
+        "skill": "go-chaos-test",
+        "source": "research/testing/helm-official-docs.md"
+      },
+      {
+        "skill": "go-chaos-test",
+        "source": "research/testing/kind-official-docs.md"
+      },
+      {
+        "skill": "go-chaos-test",
+        "source": "research/testing/kubectl-official-docs.md"
+      },
+      {
+        "skill": "go-chaos-test",
+        "source": "research/testing/toxiproxy-official-docs.md"
+      },
+      {
+        "skill": "go-contract-test",
+        "source": "research/software-architecture/building-microservices-newman.md"
+      },
+      {
+        "skill": "go-contract-test",
+        "source": "research/testing/contract-testing-in-action-cruz-prescott.md"
+      },
+      {
+        "skill": "go-contract-test",
+        "source": "research/testing/github-actions-official-docs.md"
+      },
+      {
+        "skill": "go-contract-test",
+        "source": "research/testing/go-toolchain-official-docs.md"
+      },
+      {
+        "skill": "go-contract-test",
+        "source": "research/testing/oasdiff-official-docs.md"
+      },
+      {
+        "skill": "go-contract-test",
+        "source": "research/testing/pact-go-official-docs.md"
+      },
+      {
+        "skill": "go-contract-test",
+        "source": "research/testing/testing-web-apis-winteringham.md"
+      },
+      {
+        "skill": "go-e2e-test",
+        "source": "research/devops-and-delivery/cloud-native-devops-kubernetes-arundel-domingus.md"
+      },
+      {
+        "skill": "go-e2e-test",
+        "source": "research/devops-and-delivery/continuous-delivery-humble-farley.md"
+      },
+      {
+        "skill": "go-e2e-test",
+        "source": "research/software-architecture/building-microservices-newman.md"
+      },
+      {
+        "skill": "go-e2e-test",
+        "source": "research/testing/agile-testing-crispin-gregory.md"
+      },
+      {
+        "skill": "go-e2e-test",
+        "source": "research/testing/github-actions-e2e-official-docs.md"
+      },
+      {
+        "skill": "go-e2e-test",
+        "source": "research/testing/github-actions-official-docs.md"
+      },
+      {
+        "skill": "go-e2e-test",
+        "source": "research/testing/go-toolchain-official-docs.md"
+      },
+      {
+        "skill": "go-e2e-test",
+        "source": "research/testing/helm-official-docs.md"
+      },
+      {
+        "skill": "go-e2e-test",
+        "source": "research/testing/kind-official-docs.md"
+      },
+      {
+        "skill": "go-e2e-test",
+        "source": "research/testing/kubectl-official-docs.md"
+      },
+      {
+        "skill": "go-e2e-test",
+        "source": "research/testing/opentelemetry-go-trace-context-official-docs.md"
+      },
+      {
+        "skill": "go-e2e-test",
+        "source": "research/testing/testing-vv-dictionary-quigley.md"
+      },
+      {
+        "skill": "go-e2e-test",
+        "source": "research/testing/testing-web-apis-winteringham.md"
+      },
+      {
+        "skill": "go-e2e-test",
+        "source": "research/testing/unit-testing-khorikov.md"
+      },
+      {
+        "skill": "go-integration-test",
+        "source": "research/devops-and-delivery/continuous-delivery-humble-farley.md"
+      },
+      {
+        "skill": "go-integration-test",
+        "source": "research/software-architecture/concurrency-in-go-cox-buday.md"
+      },
+      {
+        "skill": "go-integration-test",
+        "source": "research/testing/go-coverage-official-docs.md"
+      },
+      {
+        "skill": "go-integration-test",
+        "source": "research/testing/go-toolchain-official-docs.md"
+      },
+      {
+        "skill": "go-integration-test",
+        "source": "research/testing/software-testing-craftsman-jorgensen.md"
+      },
+      {
+        "skill": "go-integration-test",
+        "source": "research/testing/testcontainers-go-official-docs.md"
+      },
+      {
+        "skill": "go-integration-test",
+        "source": "research/testing/testing-web-apis-winteringham.md"
+      },
+      {
+        "skill": "go-integration-test",
+        "source": "research/testing/unit-testing-khorikov.md"
+      },
+      {
+        "skill": "go-load-test",
+        "source": "research/devops-and-delivery/continuous-delivery-humble-farley.md"
+      },
+      {
+        "skill": "go-load-test",
+        "source": "research/devops-and-delivery/site-reliability-engineering-beyer-jones-petoff-murphy.md"
+      },
+      {
+        "skill": "go-load-test",
+        "source": "research/software-architecture/concurrency-in-go-cox-buday.md"
+      },
+      {
+        "skill": "go-load-test",
+        "source": "research/software-architecture/designing-data-intensive-applications-kleppmann.md"
+      },
+      {
+        "skill": "go-load-test",
+        "source": "research/testing/github-actions-e2e-official-docs.md"
+      },
+      {
+        "skill": "go-load-test",
+        "source": "research/testing/k6-gating-and-running-official-docs.md"
+      },
+      {
+        "skill": "go-load-test",
+        "source": "research/testing/k6-official-docs.md"
+      },
+      {
+        "skill": "go-load-test",
+        "source": "research/testing/kind-official-docs.md"
+      },
+      {
+        "skill": "go-load-test",
+        "source": "research/testing/load-test-environment-official-docs.md"
+      },
+      {
+        "skill": "go-load-test",
+        "source": "research/testing/load-test-method-official-docs.md"
+      },
+      {
+        "skill": "go-mutation-test",
+        "source": "research/testing/github-actions-official-docs.md"
+      },
+      {
+        "skill": "go-mutation-test",
+        "source": "research/testing/go-coverage-official-docs.md"
+      },
+      {
+        "skill": "go-mutation-test",
+        "source": "research/testing/go-toolchain-official-docs.md"
+      },
+      {
+        "skill": "go-mutation-test",
+        "source": "research/testing/gremlins-official-docs.md"
+      },
+      {
+        "skill": "go-mutation-test",
+        "source": "research/testing/software-testing-craftsman-jorgensen.md"
+      },
+      {
+        "skill": "go-mutation-test",
+        "source": "research/testing/testing-vv-dictionary-quigley.md"
+      },
+      {
+        "skill": "go-mutation-test",
+        "source": "research/testing/unit-testing-khorikov.md"
+      },
+      {
+        "skill": "go-performance-test",
+        "source": "research/devops-and-delivery/continuous-delivery-humble-farley.md"
+      },
+      {
+        "skill": "go-performance-test",
+        "source": "research/testing/benchstat-official-docs.md"
+      },
+      {
+        "skill": "go-performance-test",
+        "source": "research/testing/github-actions-official-docs.md"
+      },
+      {
+        "skill": "go-performance-test",
+        "source": "research/testing/go-benchmark-comparison-official-docs.md"
+      },
+      {
+        "skill": "go-performance-test",
+        "source": "research/testing/go-toolchain-official-docs.md"
+      },
+      {
         "skill": "go-repository-pattern",
         "source": "research/domain-driven-design/learning-ddd-khononov.md"
       },
@@ -18143,6 +19932,34 @@
       {
         "skill": "go-repository-pattern",
         "source": "research/software-architecture/the-go-programming-language-donovan-kernighan.md"
+      },
+      {
+        "skill": "go-unit-test",
+        "source": "research/software-architecture/100-go-mistakes-harsanyi.md"
+      },
+      {
+        "skill": "go-unit-test",
+        "source": "research/software-architecture/the-go-programming-language-donovan-kernighan.md"
+      },
+      {
+        "skill": "go-unit-test",
+        "source": "research/testing/go-coverage-official-docs.md"
+      },
+      {
+        "skill": "go-unit-test",
+        "source": "research/testing/go-toolchain-official-docs.md"
+      },
+      {
+        "skill": "go-unit-test",
+        "source": "research/testing/moq-official-docs.md"
+      },
+      {
+        "skill": "go-unit-test",
+        "source": "research/testing/software-testing-craftsman-jorgensen.md"
+      },
+      {
+        "skill": "go-unit-test",
+        "source": "research/testing/unit-testing-khorikov.md"
       },
       {
         "skill": "grpc-contract-design",
@@ -18285,6 +20102,30 @@
         "source": "research/software-architecture/rabbitmq-in-depth-roy.md"
       },
       {
+        "skill": "mock-generation",
+        "source": "research/software-architecture/architecture-patterns-with-python-percival-gregory.md"
+      },
+      {
+        "skill": "mock-generation",
+        "source": "research/testing/contract-testing-in-action-cruz-prescott.md"
+      },
+      {
+        "skill": "mock-generation",
+        "source": "research/testing/go-coverage-official-docs.md"
+      },
+      {
+        "skill": "mock-generation",
+        "source": "research/testing/gremlins-official-docs.md"
+      },
+      {
+        "skill": "mock-generation",
+        "source": "research/testing/moq-official-docs.md"
+      },
+      {
+        "skill": "mock-generation",
+        "source": "research/testing/unit-testing-khorikov.md"
+      },
+      {
         "skill": "moscow-prioritization",
         "source": "research/product-strategy-and-gtm/lean-product-playbook-olsen.md"
       },
@@ -18403,6 +20244,410 @@
       {
         "skill": "pricing-and-packaging",
         "source": "research/product-strategy-and-gtm/the-mom-test-fitzpatrick.md"
+      },
+      {
+        "skill": "python-chaos-test",
+        "source": "research/devops-and-delivery/devops-handbook-kim-humble-debois-willis.md"
+      },
+      {
+        "skill": "python-chaos-test",
+        "source": "research/devops-and-delivery/site-reliability-engineering-beyer-jones-petoff-murphy.md"
+      },
+      {
+        "skill": "python-chaos-test",
+        "source": "research/software-architecture/building-microservices-newman.md"
+      },
+      {
+        "skill": "python-chaos-test",
+        "source": "research/software-architecture/python-backend-development-halstead.md"
+      },
+      {
+        "skill": "python-chaos-test",
+        "source": "research/testing/chaos-engineering-method-official-docs.md"
+      },
+      {
+        "skill": "python-chaos-test",
+        "source": "research/testing/chaos-mesh-and-toxiproxy-details-official-docs.md"
+      },
+      {
+        "skill": "python-chaos-test",
+        "source": "research/testing/chaos-mesh-official-docs.md"
+      },
+      {
+        "skill": "python-chaos-test",
+        "source": "research/testing/httpx-guards-and-polling-official-docs.md"
+      },
+      {
+        "skill": "python-chaos-test",
+        "source": "research/testing/kind-official-docs.md"
+      },
+      {
+        "skill": "python-chaos-test",
+        "source": "research/testing/pytest-asyncio-official-docs.md"
+      },
+      {
+        "skill": "python-chaos-test",
+        "source": "research/testing/pytest-e2e-mechanics-official-docs.md"
+      },
+      {
+        "skill": "python-chaos-test",
+        "source": "research/testing/python-resilience-libraries-official-docs.md"
+      },
+      {
+        "skill": "python-chaos-test",
+        "source": "research/testing/python-service-saturation-official-docs.md"
+      },
+      {
+        "skill": "python-chaos-test",
+        "source": "research/testing/toxiproxy-official-docs.md"
+      },
+      {
+        "skill": "python-contract-test",
+        "source": "research/software-architecture/building-microservices-newman.md"
+      },
+      {
+        "skill": "python-contract-test",
+        "source": "research/software-architecture/python-backend-development-halstead.md"
+      },
+      {
+        "skill": "python-contract-test",
+        "source": "research/testing/contract-testing-in-action-cruz-prescott.md"
+      },
+      {
+        "skill": "python-contract-test",
+        "source": "research/testing/github-actions-official-docs.md"
+      },
+      {
+        "skill": "python-contract-test",
+        "source": "research/testing/jsonschema-official-docs.md"
+      },
+      {
+        "skill": "python-contract-test",
+        "source": "research/testing/oasdiff-official-docs.md"
+      },
+      {
+        "skill": "python-contract-test",
+        "source": "research/testing/openapi-conformance-python-official-docs.md"
+      },
+      {
+        "skill": "python-contract-test",
+        "source": "research/testing/pact-python-official-docs.md"
+      },
+      {
+        "skill": "python-contract-test",
+        "source": "research/testing/pytest-official-docs.md"
+      },
+      {
+        "skill": "python-contract-test",
+        "source": "research/testing/python-testing-with-pytest-okken.md"
+      },
+      {
+        "skill": "python-contract-test",
+        "source": "research/testing/respx-httpx-official-docs.md"
+      },
+      {
+        "skill": "python-contract-test",
+        "source": "research/testing/testing-web-apis-winteringham.md"
+      },
+      {
+        "skill": "python-e2e-test",
+        "source": "research/devops-and-delivery/continuous-delivery-humble-farley.md"
+      },
+      {
+        "skill": "python-e2e-test",
+        "source": "research/software-architecture/python-backend-development-halstead.md"
+      },
+      {
+        "skill": "python-e2e-test",
+        "source": "research/testing/agile-testing-crispin-gregory.md"
+      },
+      {
+        "skill": "python-e2e-test",
+        "source": "research/testing/github-actions-e2e-official-docs.md"
+      },
+      {
+        "skill": "python-e2e-test",
+        "source": "research/testing/helm-official-docs.md"
+      },
+      {
+        "skill": "python-e2e-test",
+        "source": "research/testing/httpx-guards-and-polling-official-docs.md"
+      },
+      {
+        "skill": "python-e2e-test",
+        "source": "research/testing/kind-official-docs.md"
+      },
+      {
+        "skill": "python-e2e-test",
+        "source": "research/testing/kubectl-official-docs.md"
+      },
+      {
+        "skill": "python-e2e-test",
+        "source": "research/testing/opentelemetry-go-trace-context-official-docs.md"
+      },
+      {
+        "skill": "python-e2e-test",
+        "source": "research/testing/opentelemetry-python-official-docs.md"
+      },
+      {
+        "skill": "python-e2e-test",
+        "source": "research/testing/pytest-asyncio-official-docs.md"
+      },
+      {
+        "skill": "python-e2e-test",
+        "source": "research/testing/pytest-e2e-mechanics-official-docs.md"
+      },
+      {
+        "skill": "python-e2e-test",
+        "source": "research/testing/pytest-official-docs.md"
+      },
+      {
+        "skill": "python-e2e-test",
+        "source": "research/testing/python-testing-with-pytest-okken.md"
+      },
+      {
+        "skill": "python-e2e-test",
+        "source": "research/testing/respx-httpx-official-docs.md"
+      },
+      {
+        "skill": "python-e2e-test",
+        "source": "research/testing/testing-web-apis-winteringham.md"
+      },
+      {
+        "skill": "python-e2e-test",
+        "source": "research/testing/unit-testing-khorikov.md"
+      },
+      {
+        "skill": "python-integration-test",
+        "source": "research/devops-and-delivery/continuous-delivery-humble-farley.md"
+      },
+      {
+        "skill": "python-integration-test",
+        "source": "research/software-architecture/architecture-patterns-with-python-percival-gregory.md"
+      },
+      {
+        "skill": "python-integration-test",
+        "source": "research/testing/pytest-asyncio-official-docs.md"
+      },
+      {
+        "skill": "python-integration-test",
+        "source": "research/testing/pytest-official-docs.md"
+      },
+      {
+        "skill": "python-integration-test",
+        "source": "research/testing/python-testing-with-pytest-okken.md"
+      },
+      {
+        "skill": "python-integration-test",
+        "source": "research/testing/testcontainers-python-official-docs.md"
+      },
+      {
+        "skill": "python-integration-test",
+        "source": "research/testing/testing-web-apis-winteringham.md"
+      },
+      {
+        "skill": "python-integration-test",
+        "source": "research/testing/unit-testing-khorikov.md"
+      },
+      {
+        "skill": "python-load-test",
+        "source": "research/devops-and-delivery/continuous-delivery-humble-farley.md"
+      },
+      {
+        "skill": "python-load-test",
+        "source": "research/devops-and-delivery/site-reliability-engineering-beyer-jones-petoff-murphy.md"
+      },
+      {
+        "skill": "python-load-test",
+        "source": "research/software-architecture/python-backend-development-halstead.md"
+      },
+      {
+        "skill": "python-load-test",
+        "source": "research/testing/k6-gating-and-running-official-docs.md"
+      },
+      {
+        "skill": "python-load-test",
+        "source": "research/testing/k6-official-docs.md"
+      },
+      {
+        "skill": "python-load-test",
+        "source": "research/testing/load-test-environment-official-docs.md"
+      },
+      {
+        "skill": "python-load-test",
+        "source": "research/testing/load-test-method-official-docs.md"
+      },
+      {
+        "skill": "python-load-test",
+        "source": "research/testing/python-service-saturation-official-docs.md"
+      },
+      {
+        "skill": "python-mutation-test",
+        "source": "research/testing/github-actions-official-docs.md"
+      },
+      {
+        "skill": "python-mutation-test",
+        "source": "research/testing/mutmut-official-docs.md"
+      },
+      {
+        "skill": "python-mutation-test",
+        "source": "research/testing/pytest-official-docs.md"
+      },
+      {
+        "skill": "python-mutation-test",
+        "source": "research/testing/python-testing-with-pytest-okken.md"
+      },
+      {
+        "skill": "python-mutation-test",
+        "source": "research/testing/testing-vv-dictionary-quigley.md"
+      },
+      {
+        "skill": "python-mutation-test",
+        "source": "research/testing/unit-testing-khorikov.md"
+      },
+      {
+        "skill": "python-performance-test",
+        "source": "research/testing/benchstat-official-docs.md"
+      },
+      {
+        "skill": "python-performance-test",
+        "source": "research/testing/github-actions-official-docs.md"
+      },
+      {
+        "skill": "python-performance-test",
+        "source": "research/testing/go-benchmark-comparison-official-docs.md"
+      },
+      {
+        "skill": "python-performance-test",
+        "source": "research/testing/pytest-asyncio-official-docs.md"
+      },
+      {
+        "skill": "python-performance-test",
+        "source": "research/testing/pytest-benchmark-official-docs.md"
+      },
+      {
+        "skill": "python-performance-test",
+        "source": "research/testing/pytest-official-docs.md"
+      },
+      {
+        "skill": "python-performance-test",
+        "source": "research/testing/python-benchmark-comparison-official-docs.md"
+      },
+      {
+        "skill": "python-performance-test",
+        "source": "research/testing/python-testing-with-pytest-okken.md"
+      },
+      {
+        "skill": "python-unit-test",
+        "source": "research/software-architecture/architecture-patterns-with-python-percival-gregory.md"
+      },
+      {
+        "skill": "python-unit-test",
+        "source": "research/testing/coverage-official-docs.md"
+      },
+      {
+        "skill": "python-unit-test",
+        "source": "research/testing/hypothesis-official-docs.md"
+      },
+      {
+        "skill": "python-unit-test",
+        "source": "research/testing/pytest-asyncio-official-docs.md"
+      },
+      {
+        "skill": "python-unit-test",
+        "source": "research/testing/pytest-official-docs.md"
+      },
+      {
+        "skill": "python-unit-test",
+        "source": "research/testing/python-testing-with-pytest-okken.md"
+      },
+      {
+        "skill": "python-unit-test",
+        "source": "research/testing/software-testing-craftsman-jorgensen.md"
+      },
+      {
+        "skill": "python-unit-test",
+        "source": "research/testing/unit-testing-khorikov.md"
+      },
+      {
+        "skill": "react-accessibility",
+        "source": "research/testing/wcag-22-official-docs.md"
+      },
+      {
+        "skill": "react-component-testing",
+        "source": "research/frontend-engineering/react-design-patterns-roldan.md"
+      },
+      {
+        "skill": "react-component-testing",
+        "source": "research/testing/agile-testing-crispin-gregory.md"
+      },
+      {
+        "skill": "react-component-testing",
+        "source": "research/testing/jest-axe-axe-core-official-docs.md"
+      },
+      {
+        "skill": "react-component-testing",
+        "source": "research/testing/msw-official-docs.md"
+      },
+      {
+        "skill": "react-component-testing",
+        "source": "research/testing/react-component-testing-official-docs.md"
+      },
+      {
+        "skill": "react-component-testing",
+        "source": "research/testing/stryker-js-official-docs.md"
+      },
+      {
+        "skill": "react-component-testing",
+        "source": "research/testing/testing-library-official-docs.md"
+      },
+      {
+        "skill": "react-component-testing",
+        "source": "research/testing/unit-testing-khorikov.md"
+      },
+      {
+        "skill": "react-component-testing",
+        "source": "research/testing/vitest-official-docs.md"
+      },
+      {
+        "skill": "react-e2e-testing",
+        "source": "research/devops-and-delivery/continuous-delivery-humble-farley.md"
+      },
+      {
+        "skill": "react-e2e-testing",
+        "source": "research/testing/agile-testing-crispin-gregory.md"
+      },
+      {
+        "skill": "react-e2e-testing",
+        "source": "research/testing/github-actions-e2e-official-docs.md"
+      },
+      {
+        "skill": "react-e2e-testing",
+        "source": "research/testing/jest-axe-axe-core-official-docs.md"
+      },
+      {
+        "skill": "react-e2e-testing",
+        "source": "research/testing/kind-official-docs.md"
+      },
+      {
+        "skill": "react-e2e-testing",
+        "source": "research/testing/playwright-official-docs.md"
+      },
+      {
+        "skill": "react-e2e-testing",
+        "source": "research/testing/react-component-testing-official-docs.md"
+      },
+      {
+        "skill": "react-e2e-testing",
+        "source": "research/testing/react-e2e-testing-official-docs.md"
+      },
+      {
+        "skill": "react-e2e-testing",
+        "source": "research/testing/unit-testing-khorikov.md"
+      },
+      {
+        "skill": "react-e2e-testing",
+        "source": "research/testing/wcag-22-official-docs.md"
       },
       {
         "skill": "read-model-design",
@@ -18581,6 +20826,98 @@
         "source": "research/software-architecture/just-enough-software-architecture-fairbanks.md"
       },
       {
+        "skill": "test-fixture-design",
+        "source": "research/domain-driven-design/versioning-event-sourced-system-young.md"
+      },
+      {
+        "skill": "test-fixture-design",
+        "source": "research/software-architecture/pragmatic-programmer-hunt-thomas.md"
+      },
+      {
+        "skill": "test-fixture-design",
+        "source": "research/testing/go-toolchain-official-docs.md"
+      },
+      {
+        "skill": "test-fixture-design",
+        "source": "research/testing/python-testing-with-pytest-okken.md"
+      },
+      {
+        "skill": "test-fixture-design",
+        "source": "research/testing/testcontainers-go-official-docs.md"
+      },
+      {
+        "skill": "test-fixture-design",
+        "source": "research/testing/testing-web-apis-winteringham.md"
+      },
+      {
+        "skill": "test-fixture-design",
+        "source": "research/testing/unit-testing-khorikov.md"
+      },
+      {
+        "skill": "test-pyramid",
+        "source": "research/software-architecture/building-microservices-newman.md"
+      },
+      {
+        "skill": "test-pyramid",
+        "source": "research/testing/agile-testing-crispin-gregory.md"
+      },
+      {
+        "skill": "test-pyramid",
+        "source": "research/testing/contract-testing-in-action-cruz-prescott.md"
+      },
+      {
+        "skill": "test-pyramid",
+        "source": "research/testing/coverage-official-docs.md"
+      },
+      {
+        "skill": "test-pyramid",
+        "source": "research/testing/explore-it-hendrickson.md"
+      },
+      {
+        "skill": "test-pyramid",
+        "source": "research/testing/go-coverage-official-docs.md"
+      },
+      {
+        "skill": "test-pyramid",
+        "source": "research/testing/go-toolchain-official-docs.md"
+      },
+      {
+        "skill": "test-pyramid",
+        "source": "research/testing/gremlins-official-docs.md"
+      },
+      {
+        "skill": "test-pyramid",
+        "source": "research/testing/mutmut-official-docs.md"
+      },
+      {
+        "skill": "test-pyramid",
+        "source": "research/testing/playwright-official-docs.md"
+      },
+      {
+        "skill": "test-pyramid",
+        "source": "research/testing/software-testing-craftsman-jorgensen.md"
+      },
+      {
+        "skill": "test-pyramid",
+        "source": "research/testing/stryker-js-official-docs.md"
+      },
+      {
+        "skill": "test-pyramid",
+        "source": "research/testing/testing-vv-dictionary-quigley.md"
+      },
+      {
+        "skill": "test-pyramid",
+        "source": "research/testing/testing-web-apis-winteringham.md"
+      },
+      {
+        "skill": "test-pyramid",
+        "source": "research/testing/unit-testing-khorikov.md"
+      },
+      {
+        "skill": "test-pyramid",
+        "source": "research/testing/vitest-official-docs.md"
+      },
+      {
         "skill": "uat-plan",
         "source": "research/product-strategy-and-gtm/four-steps-to-the-epiphany-blank.md"
       },
@@ -18643,6 +20980,10 @@
       {
         "skill": "ubiquitous-language",
         "source": "research/domain-driven-design/strategic-design-supplement.md"
+      },
+      {
+        "skill": "ui-component-spec",
+        "source": "research/testing/wcag-22-official-docs.md"
       },
       {
         "skill": "user-persona",

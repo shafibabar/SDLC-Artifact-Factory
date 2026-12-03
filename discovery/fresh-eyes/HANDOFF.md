@@ -1,6 +1,6 @@
-# Cold start: Fresh-Eyes Wave 3 (testing), paused 2026-11-27
+# Cold start: Fresh-Eyes Wave 3 (testing), at close-out 2026-12-02
 
-Work moved to another machine and another Claude account. Everything needed is in this repository and on GitHub. `main` holds only this pointer; **no Wave 3 work is on `main`**.
+All 24 testing skills are rebuilt and merged into branch `fresh-eyes/wave-3-testing`. The close-out (#1503, PR #1532, merged into the wave branch 2026-12-02) applied every cross-skill follow-up and re-ran the evals; the PR from the wave branch to `main` is with the product owner for review. Follow-ups #1533 and #1534 are done and merged into the wave branch (2026-12-02). **No Wave 3 work is on `main` until the wave branch is merged.**
 
 ## Where the work is
 
@@ -10,48 +10,25 @@ Work moved to another machine and another Claude account. Everything needed is i
 | All finished Wave 3 work | branch `fresh-eyes/wave-3-testing` |
 | Decisions (authoritative, with every follow-up) | `.sdlc-memory/tree/self/decisions/D048.md` on that branch |
 | Audit findings | `discovery/fresh-eyes/wave-3-findings.md` and `wave-3/` on that branch |
-| Interrupted rebuild: `go-contract-test` | #1489, draft PR #1506, branch `issue-1489-wave-3-skill-go-contract-test-research-grounded-re`; notes in `discovery/fresh-eyes/handoff/go-contract-test-notes.md` on that branch. The skill is unchanged. |
+| Finished rebuild: `go-contract-test` | #1489, PR #1506, merged into the wave branch. The research notes from its interrupted first attempt are kept in `discovery/fresh-eyes/handoff/go-contract-test-notes.md`; its sections 11 and 12 are superseded by the decisions of 2026-11-28 in D048. |
 | Per-skill record (eval runs, diagnoses, grader changes) | comments on each sub-issue |
 | Original campaign plan (was only on the old machine) | `discovery/fresh-eyes/handoff/fresh-eyes-plan.md` |
 | Project-board tooling state (normally gitignored) | `discovery/fresh-eyes/handoff/github-project-state.json` |
 
 ## Status
 
-Done and merged into the wave branch (20 sub-issues, board status Done): setup (#1451, #1453, #1455), research (#1456–#1459, #1473, #1474), Python build-skill repair (#1477), and **10 of 24 skills**:
+- **Done:** 24 skills rebuilt (sub-issues #1456 to #1502 and follow-ups #1507, #1510, #1512, #1514, #1518); close-out batches 1 to 4 (test-pyramid, pipelines and deployment, chaos/makefiles/config/performance/NFR/SLO/Python build skills, WCAG 2.2 and the small fixes); catalog and gate green.
+- **Eval re-runs after the close-out edits (#1503):** pass: bdd-feature-file, go-chaos-test, go-e2e-test, go-unit-test, mock-generation, nfr-specification, python-chaos-test, python-contract-test, python-e2e-test, python-load-test, react-e2e-testing, uat-plan.
+- **Follow-ups done 2026-12-02 (option A for both), merged into the wave branch:**
+  - #1533 `python-unit-test` (PR #1536): two give-away cases replaced by harder ones written by a fresh subagent, frozen `e8b8abc`; evals pass 3/3, delta +0.89 (was about 0). Skill unchanged. Also fixed the eval runner on stock macOS (BSD `mktemp`).
+  - #1534 `test-pyramid` (PR #1537): `lean-plotkeeper-skip-the-heavy-testing` trimmed from 7 to 5 criteria (logged grader change); skill 3.2.3 adds the full exclusion rule and front-end 100% to the lines every answer states; evals pass 3/3, delta +1.00.
+- **Grader changes after freeze** (each logged on #1503): go-unit-test criterion 2, mock-generation criterion 5, three test-pyramid criteria and one more (all: the approved test-support class, or gobco used strictly, per D048).
+- **Deferred by decision:** circuit breaker, bulkhead and retry in the Go and Python build skills; front-end performance, load and chaos testing (later wave); new pipeline jobs and make targets (with the pipeline skills' rebuild); the agent pass after `main`; the #1477 Python build-skill leftovers; go-e2e ports reaching Helm values; TypeScript 7.
 
-| Skill | Eval runs | Eval cost | Final |
-|---|---|---|---|
-| test-pyramid | 6 | $16.37 | pass, delta +0.78 |
-| example-mapping | 2 | $5.75 | pass, +0.89 |
-| acceptance-criteria | 2 | $4.76 | pass, +1.00 |
-| bdd-feature-file | 2 | $5.85 | pass, +1.00 |
-| test-fixture-design | 4 | $10.23 | pass, +0.56 |
-| mock-generation | 2 | $5.84 | pass, +0.89 |
-| go-unit-test | 4 | $9.47 | pass, +0.78 |
-| python-unit-test | 2 | $6.24 | pass, +0.22 |
-| go-integration-test | 4 | $13.38 | pass, +0.56 |
-| python-integration-test | 2 | $6.98 | pass, +0.67 |
-| **Total** | | **$84.87** | |
+## Next steps
 
-Earlier chat and issue totals of $73.99, $87.90 and $98.37 were addition errors; $84.87 is the sum of the saved run results (which are gitignored and stay on the old machine).
-
-Remaining:
-
-1. **#1489** `go-contract-test` (in progress; six product-owner decisions listed on the issue are not yet asked).
-2. **#1507** Python coverage gate lists test-support code (decided, option B); re-evaluate `python-unit-test`. Separate branch.
-3. **#1490–#1502** the other 13 skills: python-contract, go/python e2e, load, chaos, mutation, performance, react-component, react-e2e.
-4. **#1503** close-out: follow-ups recorded on #1450 and #1503 (including re-running evals for `test-pyramid`, `go-unit-test`, `mock-generation`, edited after they passed), then a PR from the wave branch to `main` for the product owner's review.
-
-Estimate for the remaining eval spend: about $95–170, within the $450 wave ceiling (about $85 used).
-
-## Set up the new machine
-
-1. `git fetch origin`. If `main` has local changes, commit them to a branch or `git stash` them first; ask the product owner, never discard.
-2. `git checkout fresh-eyes/wave-3-testing && git pull`.
-3. Restore the board tooling state: `cp discovery/fresh-eyes/handoff/github-project-state.json scripts/github-project/.state.json` (get the file from `main` with `git show origin/main:discovery/fresh-eyes/handoff/github-project-state.json` if the branch lacks it). Without it, `exec_complete.py` does not know a sub-issue's base branch and will not merge it.
-4. Needed locally: `gh` signed in as the repository owner with `repo` and `project` scopes (`gh auth status`; `gh auth refresh -s repo,project`), Python 3 with `jsonschema`, the `claude` CLI (evals make real model calls on the signed-in account), Docker Desktop with WSL integration, and Node for the React skills. Go and Python test tools are downloaded into temporary folders by each rebuild; nothing is installed system-wide.
-5. Check the setup: `bash scripts/lint-all.sh` and `bash tests/run-smoke-tests.sh scripts schemas arch` (last green: 2183 passed on the wave branch).
-6. For #1489: `git checkout issue-1489-wave-3-skill-go-contract-test-research-grounded-re` and read the notes.
+1. The PR `fresh-eyes/wave-3-testing` to `main` is open for the product owner's review; it is never auto-merged.
+2. After `main`: the agent pass, then the Fresh-Eyes synthesis decides whether the paused Architecture Review campaign continues.
 
 ## How the work is run (product owner's working preferences)
 

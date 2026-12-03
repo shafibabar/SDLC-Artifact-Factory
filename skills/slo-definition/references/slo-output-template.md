@@ -39,7 +39,7 @@ owner: platform-engineer
 
 - NFR specification: `nfr-<product>.md` (version, date)
 - User journeys: list the journeys each SLO section protects
-- Baseline measurement: `go-load-test` run date, environment, peak RPS
+- Baseline measurement: `go-load-test` or `python-load-test` verdict run: date, designated performance environment, peak RPS (an indicative run in the throwaway cluster is not a baseline; write "not yet measured" until an environment is approved)
 
 ---
 
@@ -205,7 +205,7 @@ owner: platform-engineer
 ## Sources
 - NFR specification: `nfr-data-estate.md` v1.0.0
 - User journeys: compliance-officer dashboard view, audit export, real-time asset classification
-- Baseline: go-load-test run 2026-07-19, kind-local cluster, 500 RPS peak
+- Baseline: go-load-test verdict run 2026-07-19, designated performance environment, 500 RPS peak
 
 ## Reliability SLOs
 

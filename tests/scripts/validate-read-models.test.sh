@@ -14,7 +14,7 @@ cd "$SCRATCH_DIR"
 expect() { # expect <label> <file> <exit> [substring that must appear]
   local out code
   out="$("$VALIDATE" "$2" 2>&1)"; code=$?
-  if [ "$code" -eq "$3" ] && { [ -z "${4:-}" ] || echo "$out" | grep -qF -- "$4"; }; then
+  if [ "$code" -eq "$3" ] && { [ -z "${4:-}" ] || echo "$out" | grep -F -- "$4" >/dev/null; }; then
     _pass "validate-read-models: $1"
   else
     _fail "validate-read-models: $1" "exit $code; $(echo "$out" | grep -E 'FAIL|WARN' | head -5)"
@@ -139,7 +139,7 @@ expect "a projection with no events fails" noevents.md 1 "has an Events table"
 sed 's/^| VanStockBoard | a driver: which titles are on the van today | projection | 20 seconds |$/| VanStockBoard | a driver | simple read model | immediate |/' good.md > rungmis.md
 expect "a summary rung that differs from the block fails" rungmis.md 1 "the summary rung matches its block"
 
-sed 's/^| VanStockBoard | a driver: which titles are on the van today | projection | 20 seconds |$/&\n| OverdueLetters | staff | simple read model | immediate |/' good.md > orphan.md
+sed_multiline 's/^| VanStockBoard | a driver: which titles are on the van today | projection | 20 seconds |$/&\n| OverdueLetters | staff | simple read model | immediate |/' good.md > orphan.md
 expect "a summary row with no block fails" orphan.md 1 "missing: OverdueLetters"
 
 sed 's/^| \*\*Rung\*\* | projection |$/| **Rung** | full CQRS |/' good.md > rung.md

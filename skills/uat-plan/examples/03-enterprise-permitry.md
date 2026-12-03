@@ -27,7 +27,7 @@ created: 2027-01-25
 summary: Permitry Release 1 (council A) acceptance: UAT over 8 Musts, OAT, contractual (schedule 2) and regulatory (data protection), each with its own executor and sign-off line.
 profile: enterprise
 release: Release 1 — Walking Skeleton (council A)
-traces_to: ideate/moscow.md; ideate/story-map.md; ideate/acceptance-criteria/*.md; quality/features/*.feature; design/compliance-design.md; council A service agreement schedule 2
+traces_to: ideate/moscow.md; ideate/story-map.md; ideate/acceptance-criteria/*.md; implement/features/*.feature; design/compliance-design.md; council A service agreement schedule 2
 ---
 
 # UAT Plan — Permitry, Release 1 (council A)
@@ -44,14 +44,14 @@ traces_to: ideate/moscow.md; ideate/story-map.md; ideate/acceptance-criteria/*.m
 ## Scope Traceability
 | Must story | Acceptance criteria | Feature file | UAT scenarios | Risk |
 |---|---|---|---|---|
-| US-40 Officers sign in with council accounts | AC-US-40 | features/officer-sign-in.feature | UAT-40a | high |
-| US-11 Checklist for the application type | AC-US-11 | features/checklist.feature | UAT-11a, UAT-11b | normal |
-| US-70 Submit with documents | AC-US-70 | features/submit.feature | UAT-70a, UAT-70b | high: the pilot's upload High |
-| US-42 Applicants see only their own applications | AC-US-42 | features/applicant-isolation.feature | UAT-42a, UAT-42b | high: regulatory |
-| US-71 Track status online | AC-US-71 | features/status.feature | UAT-71a | high: contractual |
-| US-80 Queue of new applications | AC-US-80 | features/queue.feature | UAT-80a | normal |
-| US-81 Mark valid or invalid | AC-US-81 | features/validate.feature | UAT-81a, UAT-81b | normal |
-| US-82 Applicant told what is missing | AC-US-82 | features/missing-items.feature | UAT-82a | normal |
+| US-40 Officers sign in with council accounts | AC-US-40 | implement/features/US-40.feature | UAT-40a | high |
+| US-11 Checklist for the application type | AC-US-11 | implement/features/US-11.feature | UAT-11a, UAT-11b | normal |
+| US-70 Submit with documents | AC-US-70 | implement/features/US-70.feature | UAT-70a, UAT-70b | high: the pilot's upload High |
+| US-42 Applicants see only their own applications | AC-US-42 | implement/features/US-42.feature | UAT-42a, UAT-42b | high: regulatory |
+| US-71 Track status online | AC-US-71 | implement/features/US-71.feature | UAT-71a | high: contractual |
+| US-80 Queue of new applications | AC-US-80 | implement/features/US-80.feature | UAT-80a | normal |
+| US-81 Mark valid or invalid | AC-US-81 | implement/features/US-81.feature | UAT-81a, UAT-81b | normal |
+| US-82 Applicant told what is missing | AC-US-82 | implement/features/US-82.feature | UAT-82a | normal |
 
 ## Out of Scope
 Shoulds US-10, US-12, US-15; Could US-14; every Won't this time, including US-41 (cross-council isolation; it becomes a regulatory Must when council B goes live).

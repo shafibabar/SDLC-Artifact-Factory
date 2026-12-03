@@ -18,7 +18,7 @@ description: >
   scanning consistent with go-dockerfile's standard. Produces the
   deployable frontend image(s). Used by frontend-engineer during
   Implement; deployment manifests are platform-engineer's domain.
-version: 2.0.0
+version: 2.1.0
 phase: implement
 owner: frontend-engineer
 created: 2026-06-25

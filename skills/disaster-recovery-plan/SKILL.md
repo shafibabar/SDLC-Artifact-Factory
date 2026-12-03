@@ -11,7 +11,7 @@ description: >
   crypto-shredding interplay that keeps backups honoring per-subject erasure,
   the restore-test discipline that makes an untested backup not a backup, and
   per-tenant DR independence. Used by the platform-engineer during Deploy.
-version: 1.2.1
+version: 1.3.0
 phase: deploy
 owner: platform-engineer
 created: 2026-07-20
@@ -77,7 +77,7 @@ Backups must honor the same per-subject erasure guarantees as live data — a GD
 
 | Rule | Enforcement |
 |---|---|
-| Every backup mechanism has a scheduled restore drill | Quarterly minimum; weekly chaos experiments provide continuous verification between drills (see below) |
+| Every backup mechanism has a scheduled restore drill | Quarterly minimum; scheduled chaos experiments in the throwaway kind cluster provide continuous verification between drills (see below) |
 | Drills restore into an isolated environment, never production | DR drill environment torn down after, mirrors dev/staging disposability |
 | Drills measure, not assert | Wall-clock time from "declare disaster" to "service verified healthy" is recorded — that number *is* the RTO |
 | A failed or unmeasured drill blocks the "DR complete" claim | DR restore must be executed with measured RTO/RPO before first production deploy is DR-ready |
@@ -87,35 +87,35 @@ Worked drill script, step-by-step restore order, and drill record format: `refer
 
 ---
 
-## Continuous Fault Injection — Weekly Chaos Cadence
+## Continuous Fault Injection — Scheduled Chaos in the Throwaway Cluster
 
 A quarterly drill tests the whole system against a named failure class but leaves an **89-day gap** between drills during which failure assumptions are untested. Validated architecture at the moment of a drill can silently degrade — a new dependency added, a circuit breaker misconfigured, a replica count reduced — without any mechanism to surface the regression before the next quarterly exercise.
 
-**The Chaos Monkey model (DevOps Handbook Ch. 14)** closes this gap with a weekly cadence of small-blast-radius production experiments. Each experiment probes exactly one assumption: *this service recovers without user impact when one replica is killed*, or *this circuit breaker engages when the dependency is severed*. The goal is not to induce a widespread incident; it is to stress one specific assumption under controlled conditions.
+**The Chaos Monkey model (DevOps Handbook Ch. 14)** closes this gap with scheduled small-blast-radius experiments (nightly and by hand, as `go-chaos-test` runs them). Per D048 (chaos, point 3) there is **no standing production chaos**: the scheduled experiments run only in the run's own **throwaway kind cluster**, which `make chaos` creates and deletes (`go-chaos-test`, `python-chaos-test`). An experiment on production, or on any other shared system, needs the product owner's **signed chaos statement each time** (where, which faults, blast radius, abort conditions, impact); the runner refuses it otherwise. Each experiment probes exactly one assumption: *this service recovers without user impact when one replica is killed*, or *this circuit breaker engages when the dependency is severed*. The goal is not to induce a widespread incident; it is to stress one specific assumption under controlled conditions.
 
 **Every chaos experiment has four mandatory parts:**
 
 | Part | Content |
 |---|---|
-| **Hypothesis** | A single, falsifiable claim: "Killing replica N of service X in tenant-acme's namespace will cause no user-visible errors because the load balancer routes to remaining replicas within 5 seconds." |
-| **Blast radius controls** | Scope: one replica, one tenant namespace, one dependency path. Auto-rollback if error rate exceeds threshold; abort if any other tenant shows impact. |
+| **Hypothesis** | A single, falsifiable claim: "Killing replica N of service X in the throwaway cluster will cause no user-visible errors because the load balancer routes to remaining replicas within 5 seconds." |
+| **Blast radius controls** | Scope: the run's own throwaway cluster; within it one replica, one dependency path. Abort conditions and fault removal as `go-chaos-test` defines them. A signed production experiment adds the statement's limits: one tenant namespace, abort if any other tenant shows impact. |
 | **Observation** | Error rate, latency p99, circuit-breaker state transitions, time to recovery — from OpenTelemetry traces and Prometheus metrics, not manual observation. |
 | **Pass / Fail** | Pass: system behaved as the hypothesis predicted. Fail: the service did NOT recover as expected, or blast radius escaped its controls. |
 
-A **failed experiment generates corrective action items** using the same structure as a blameless postmortem (per `incident-management`): timeline, contributing factors, corrective actions with owners and due dates. A failed weekly experiment is a near-miss surfaced cheaply; left undiscovered, it becomes a quarterly-drill failure or a real incident.
+A **failed experiment generates corrective action items** using the same structure as a blameless postmortem (per `incident-management`): timeline, contributing factors, corrective actions with owners and due dates. A failed scheduled experiment is a near-miss surfaced cheaply; left undiscovered, it becomes a quarterly-drill failure or a real incident.
 
-**Bridge to `go-chaos-test`:** This skill (`disaster-recovery-plan`) owns the DR strategy and experiment schedule — *what experiments to run* and *when*. The `go-chaos-test` skill owns the implementation — *how to write chaos tests in Go* using testcontainers or chaos frameworks. The DR plan defines hypothesis and blast-radius controls; `go-chaos-test` implements the executable test. Both are required; neither replaces the other.
+**Bridge to `go-chaos-test`:** This skill (`disaster-recovery-plan`) owns the DR strategy and experiment schedule — *what experiments to run* and *when*. The `go-chaos-test` skill owns the implementation — *how to write and run the chaos experiments* (Go, or `python-chaos-test` for Python) in the throwaway kind cluster through `run-chaos-experiment.sh`. The DR plan defines hypothesis and blast-radius controls; `go-chaos-test` implements the executable test. Both are required; neither replaces the other.
 
-**Quarterly drill vs. weekly chaos experiment — not interchangeable:**
+**Quarterly drill vs. scheduled chaos experiment — not interchangeable:**
 
-| Dimension | Quarterly DR drill | Weekly chaos experiment |
+| Dimension | Quarterly DR drill | Scheduled chaos experiment |
 |---|---|---|
-| **Blast radius** | Large — full failure class (regional outage, cluster loss, data loss across a tenant) | Small — one replica, one dependency, one namespace |
-| **Schedule** | Quarterly, planned, measured against RTO/RPO | Weekly, lightweight, measured against a specific hypothesis |
+| **Blast radius** | Large — full failure class (regional outage, cluster loss, data loss across a tenant) | Small — one replica or one dependency, inside the run's own throwaway kind cluster |
+| **Schedule** | Quarterly, planned, measured against RTO/RPO | Nightly and by hand (`make chaos`) in the throwaway cluster, measured against a specific hypothesis |
 | **Purpose** | Prove recovery from the worst realistic failure class within stated RTO/RPO | Verify one failure assumption still holds; surface architectural drift |
 | **Failure consequence** | Escalated to the product owner (RTO/RPO breach is a commitment failure) | Corrective action items (near-miss postmortem per `incident-management`) |
 
-Both practices are necessary. The quarterly drill proves the system can survive a catastrophe. The weekly experiment proves it is not accumulating quiet fragility in the 89 days between catastrophe rehearsals.
+Both practices are necessary. The quarterly drill proves the system can survive a catastrophe. The scheduled experiment proves it is not accumulating quiet fragility in the 89 days between catastrophe rehearsals.
 
 ---
 
@@ -124,7 +124,7 @@ Both practices are necessary. The quarterly drill proves the system can survive 
 - **One tenant's restore never touches another tenant's infrastructure.** Each tenant stamp has its own PostgreSQL instance, WAL archive, and Redpanda cluster.
 - **Drills rotate through tenants, not just one reference tenant.** A large tenant's restore time can differ meaningfully from a canary tenant; the drill record shows restores across the tenant size spectrum.
 - **A tenant-stamp-loss drill is the sharpest test of independence** — restoring one tenant's entire stamp while the fleet keeps running is the practical proof that physical isolation holds under the worst realistic single-tenant incident.
-- **Weekly chaos experiments scope to one tenant namespace** — blast-radius controls explicitly prevent cross-tenant impact; any escape is an immediate abort condition.
+- **Scheduled chaos experiments never touch a tenant's environment** — they run in the throwaway kind cluster. A production experiment needs the product owner's signed chaos statement each time, scoped to one tenant namespace; any escape is an immediate abort condition.
 
 ---
 
@@ -138,7 +138,7 @@ Both practices are necessary. The quarterly drill proves the system can survive 
 | Outbox-based re-materialisation | Redpanda topics rebuilt from the Transactional Outbox | Broker-level backup treated as the event system's source of truth |
 | Crypto-shred honored | Restored backups correctly show shredded subjects as unreadable | Restore procedure that recovers erased data via an old key |
 | Quarterly drills with records | Every mechanism has a measured drill; failed drills documented; numbers are drill-derived | RTO/RPO stated as estimates with no drill evidence |
-| Continuous fault injection | Weekly chaos experiments with stated hypothesis and blast-radius controls; failures become corrective actions | Quarterly drills only, 89-day gap unaddressed |
+| Continuous fault injection | Scheduled chaos experiments in the throwaway kind cluster with stated hypothesis and blast-radius controls; failures become corrective actions | Standing production chaos, a production experiment without a signed statement, or quarterly drills only (89-day gap unaddressed) |
 | Tenant independence | Drills and chaos experiments demonstrate isolated blast radius | Restore procedures with shared blast radius across tenants |
 
 ---
@@ -152,7 +152,7 @@ Both practices are necessary. The quarterly drill proves the system can survive 
 - **Drill environments that touch production** — restoring into a live tenant's namespace risks corrupting the very data the drill is supposed to protect.
 - **One reference tenant drilled forever** — always drilling the same small canary tenant proves nothing about whether a large tenant's PITR restore fits inside the RTO.
 - **Hiding failed drills** — a DR document that only records passing drills either cherry-picks or has never actually found a gap.
-- **Relying on quarterly drills alone** — the 89-day gap between drills is enough time for silent architectural drift to invalidate assumptions the last drill verified; a weekly chaos cadence closes this gap.
+- **Relying on quarterly drills alone** — the 89-day gap between drills is enough time for silent architectural drift to invalidate assumptions the last drill verified; scheduled chaos experiments in the throwaway cluster close this gap.
 - **Chaos experiments without hypothesis or controls** — injecting failure without a specific hypothesis produces noise; without blast-radius controls a small experiment can become a real incident.
 
 Output format template and artifact schema: `references/dr-drill-guide.md`.

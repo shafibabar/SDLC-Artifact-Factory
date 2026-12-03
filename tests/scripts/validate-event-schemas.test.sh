@@ -14,7 +14,7 @@ cd "$SCRATCH_DIR"
 expect() { # expect <label> <file> <exit> [substring that must appear]
   local out code
   out="$("$VALIDATE" "$2" 2>&1)"; code=$?
-  if [ "$code" -eq "$3" ] && { [ -z "${4:-}" ] || echo "$out" | grep -qF -- "$4"; }; then
+  if [ "$code" -eq "$3" ] && { [ -z "${4:-}" ] || echo "$out" | grep -F -- "$4" >/dev/null; }; then
     _pass "validate-event-schemas: $1"
   else
     _fail "validate-event-schemas: $1" "exit $code; $(echo "$out" | grep -E 'FAIL|WARN' | head -5)"
@@ -99,7 +99,7 @@ expect "a deploy version in source fails" srcver.md 1 "FAIL: org.hivewatch.apiar
 sed 's/| \*\*Compatibility\*\* | BACKWARD |/| **Compatibility** | NONE |/' good.md > none.md
 expect "NONE compatibility fails" none.md 1 "FAIL: org.hivewatch.apiary.hive.weighed: compatibility is not NONE"
 
-sed 's/| hiveId | string | yes | — | the hive |/| hiveId | string | yes | — | the hive |\n| eventId | string | yes | — | dedup |/' good.md > envfield.md
+sed_multiline 's/| hiveId | string | yes | — | the hive |/| hiveId | string | yes | — | the hive |\n| eventId | string | yes | — | dedup |/' good.md > envfield.md
 expect "an envelope attribute in the payload fails" envfield.md 1 "FAIL: org.hivewatch.apiary.hive.weighed: payload field 'eventId' is not an envelope attribute"
 
 sed 's/| scaleModel | string | no | absent = model not recorded | calibration |/| scaleModel | string | no | | calibration |/' good.md > nodefault.md

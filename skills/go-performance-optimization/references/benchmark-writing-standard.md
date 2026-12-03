@@ -4,7 +4,7 @@ Full standard referenced from `SKILL.md`'s "Benchmark-Writing Standard" section.
 Self-contained — reads without the parent body already in context. Covers `testing.B`
 conventions, why `b.ReportAllocs()` is always on, and how to compare a before/after pair
 via `benchstat` — plus the precise, non-duplicating boundary with `go-makefile`'s
-dev-time `bench` target and `go-performance-test`'s CI-gated regression comparison, both
+dev-time `bench` target and `go-performance-test`'s side-by-side regression comparison, both
 of which use this identical machinery for different jobs.
 
 ---
@@ -12,23 +12,33 @@ of which use this identical machinery for different jobs.
 ## `testing.B` Conventions
 
 ```go
+//go:build perf
+
+package envelope
+
+import (
+    "encoding/json"
+    "testing"
+)
+
 func BenchmarkClassifyEnvelopeMarshal(b *testing.B) {
-    env := sampleEnvelope()      // setup OUTSIDE the timed loop
+    env := sampleEnvelope()      // setup BEFORE the loop is not timed
     b.ReportAllocs()             // always on — see below
-    b.ResetTimer()               // excludes setup from the measurement
-    for i := 0; i < b.N; i++ {
+    for b.Loop() {
         _, _ = json.Marshal(env)
     }
 }
 ```
 
-- **Setup goes before `b.ResetTimer()`, always.** Fixture construction, sample data
-  generation, or a database connection counted inside the timed loop dominates the
-  measurement and makes the benchmark meaningless — this is the single most common
-  benchmark-writing mistake.
-- **`b.ResetTimer()` immediately after setup, `b.StopTimer()`/`b.StartTimer()`** around
-  any per-iteration setup that genuinely can't be hoisted out of the loop (rare — prefer
-  restructuring the benchmark so setup is fully outside it whenever possible).
+- **The `perf` build tag.** Every benchmark lives in a `_test.go` file whose first line is
+  `//go:build perf`; run it with `-tags perf`.
+- **Setup goes before `for b.Loop()`, always** (Go 1.24 and later). Fixture construction,
+  sample data generation, or a database connection counted inside the timed loop dominates
+  the measurement and makes the benchmark meaningless — this is the single most common
+  benchmark-writing mistake. `b.Loop` leaves the setup before it untimed, so no
+  `b.ResetTimer()` is needed; use `b.StopTimer()`/`b.StartTimer()` only around per-iteration
+  setup that genuinely can't be hoisted out of the loop. Never mix `b.Loop()` with a `b.N`
+  loop.
 - **Deterministic fixtures only** — no randomness, no network calls, no wall-clock
   dependence inside the timed loop. A non-deterministic benchmark produces noise that
   looks like a regression on one run and an improvement on the next, defeating the entire
@@ -36,11 +46,9 @@ func BenchmarkClassifyEnvelopeMarshal(b *testing.B) {
 - **Benchmark a meaningful unit of work** — a handler, a serialization path, a query, a
   batch-drain — not a trivial getter or a single arithmetic operation where the loop
   overhead itself dominates whatever you're trying to measure.
-- **Don't let the compiler delete the work being measured.** If a benchmark's result is
-  computed and never used, the optimizer may prove the call has no observable effect and
-  elide it, silently benchmarking an empty loop. Assign the result to a package-level
-  sink variable, or check its error (as the example above does), so the compiler can't
-  remove it.
+- **Keep the measured call inside the braces of `for b.Loop()`.** The compiler can delete
+  a call whose result is never used and silently benchmark an empty loop; a call written
+  inside a loop whose condition is exactly `b.Loop()` is kept alive.
 
 ```
 BenchmarkClassifyEnvelopeMarshal-8   1_250_000   954 ns/op   320 B/op   4 allocs/op
@@ -68,9 +76,9 @@ background processes) routinely exceeds the size of a real, meaningful regressio
 improvement. Always compare statistically, across multiple runs:
 
 ```bash
-go test -run=^$ -bench=. -benchmem -count=10 ./... > old.txt   # before the change
+go test -tags perf -run=^$ -bench=. -benchmem -count=10 ./... > old.txt   # before the change
 # ...apply the optimization...
-go test -run=^$ -bench=. -benchmem -count=10 ./... > new.txt   # after the change
+go test -tags perf -run=^$ -bench=. -benchmem -count=10 ./... > new.txt   # after the change
 benchstat old.txt new.txt
 ```
 
@@ -97,13 +105,13 @@ rather than restates the other two:
 
 | | This skill (`go-performance-optimization`) | `go-makefile` | `go-performance-test` |
 |---|---|---|---|
-| What runs | The exact before/after pair above, written and run by hand while actively optimizing one hot path | `make bench` — a single, unreplicated `go test -bench=. -benchmem ./...` pass, no `-race` | `go test -bench=. -benchmem -count=10 ./...` piped through `benchstat` against a **committed baseline**, as its own dedicated CI job |
-| Purpose | Prove *this specific change* helped, with evidence, before it merges | Immediate, noisy, directionally-useful "did the number I just changed go down" feedback during active work | Catch a regression on **every subsequent change**, automatically, statistically |
-| Owns | The optimization workflow and the PR-level measure-first gate | The single-run dev-time target only — no statistical comparison logic | The baseline file, the `-count=10` sweep, the `p<0.05` merge-blocking threshold |
+| What runs | The exact before/after pair above, written and run by hand while actively optimizing one hot path | `make bench` — a single, unreplicated `go test -tags perf -bench=. -benchmem ./...` pass, no `-race` | Old and new code benchmarked side by side in one job, on the same machine, alternating round by round, judged by `benchstat`, in its own workflow |
+| Purpose | Prove *this specific change* helped, with evidence, before it merges | Immediate, noisy, directionally-useful "did the number I just changed go down" feedback during active work | Catch a slowdown, automatically, statistically: reported on pull requests, blocking before each release |
+| Owns | The optimization workflow and the PR-level measure-first gate | The single-run dev-time target only — no statistical comparison logic | The side-by-side run, the significance test and its correction, the allowed slowdown percentage and the verdict |
 
-Do not re-implement `go-performance-test`'s baseline/threshold logic here, and do not
+Do not re-implement `go-performance-test`'s comparison or verdict logic here, and do not
 treat `go-makefile`'s single `bench` run as sufficient evidence for the measure-first
 gate above — a single run is exactly the noise this file's `benchstat` section warns
-against. The benchmark written under this standard may later become one of
-`go-performance-test`'s permanently tracked operations; that enrollment decision belongs
-to that skill, not this one.
+against. A benchmark written under this standard is judged by `go-performance-test` on
+later changes when it covers a hot path tied to a stated requirement or one a profile
+shows to be hot; that choice belongs to that skill, not this one.

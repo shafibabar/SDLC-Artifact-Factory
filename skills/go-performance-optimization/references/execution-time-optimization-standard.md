@@ -77,8 +77,8 @@ about why a change "should" be faster.** A pull request whose only justification
 avoids an allocation" or "this should be faster" with no attached before/after numbers is
 rejected on that basis alone, the same standing a bug fix with no regression test has in
 this repo. This is a review-time gate applied to the specific PR making the change — a
-different, and complementary, thing from `go-performance-test`'s automated CI gate, which
-continuously re-checks every *subsequent* change against a committed baseline. This gate
+different, and complementary, thing from `go-performance-test`'s automated comparison, which
+benchmarks old and new code side by side on every *subsequent* change. This gate
 answers "did this specific change actually help, with evidence"; that one answers "has
 anything regressed since." Both matter; neither substitutes for the other.
 

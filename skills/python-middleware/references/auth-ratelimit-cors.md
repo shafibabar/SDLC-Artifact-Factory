@@ -175,15 +175,17 @@ on shutdown.
 
 ### The honest multi-worker caveat
 
-This in-memory bucket is **per Python process**. `uvicorn --workers N` (or
-`gunicorn -k uvicorn.workers.UvicornWorker -w N`) runs N separate OS processes, each
+This in-memory bucket is **per Python process**. `uvicorn --workers N` (or Gunicorn
+with the worker class of the separate `uvicorn-worker` package, which replaces the
+deprecated `uvicorn.workers` module; its class path needs a source before it is written
+here) runs N separate OS processes, each
 with its own `_TokenBucketStore` and its own bucket map — there is no shared memory
 between them (the GIL is irrelevant here; these are distinct interpreters, not threads).
 A subject's requests are load-balanced across all N workers, so the effective limit is
 **multiplied by the worker count**: 4 workers at `rate=10` lets a single subject through
 at roughly 40 req/s, not 10. The in-memory limiter is therefore correct only for a
-single-worker deployment (or a deployment where per-tenant physical isolation already
-pins one tenant to one process). For a multi-worker service that must enforce a global
+single-process deployment, or one whose tenancy model pins each tenant to one process:
+read the model from `multi-tenancy-design` (there is no default). For a multi-worker service that must enforce a global
 per-subject limit, move the bucket state to a shared store (a Redis `INCR`-with-expiry
 or a Lua token-bucket script) so all workers debit the same counter — accept the added
 network hop and the extra dependency only when a genuinely global limit is required.

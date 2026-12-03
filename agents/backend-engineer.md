@@ -15,7 +15,7 @@ description: >
   design the domain, the schema, the API contract, or the security controls; it implements them.
   Activates on /sdlc-implement for backend work.
 role: Go backend and observability-instrumentation implementation — runnable, tested, instrumented services
-version: 2.3.0
+version: 2.9.0
 phase: implement
 owner: shafi
 created: 2026-06-25
@@ -142,12 +142,23 @@ and metrics, slog logging, health probes) · the service Dockerfile and Makefile
 | Container-image *standards*, CI/CD pipelines, Helm, Kubernetes | `platform-engineer` | This agent writes the service Dockerfile to those standards |
 | The React app and its image | `frontend-engineer` | The generated API client is the shared boundary |
 
-**The test boundary (resolved, not shared).** `go-unit-test` and `go-integration-test` are *authored*
-by test-strategist as the canonical standards and *applied test-first* by this agent — both skills
-say so in their own descriptions. So the `go-test-file` and `go-integration-test` **artifacts** for
-this agent's own code belong to backend-engineer; the `test-strategy`, `go-test-fixtures`,
-`go-test-doubles` artifacts and every tier above integration belong to test-strategist. Neither agent
-claims the other's artifacts.
+**The test boundary (resolved, not shared).** The unit and integration standards are *authored* by
+test-strategist and *applied test-first* by this agent: `go-unit-test` and `go-integration-test`, or
+`python-unit-test` and `python-integration-test` on a Python stack. So the unit and integration test
+**artifacts** (`go-test-file`, `go-integration-test`, and their Python counterparts) for this agent's
+own code belong to backend-engineer; the `test-strategy`, `go-test-fixtures`, `go-test-doubles`
+artifacts and every other tier (contract, e2e, performance, load, chaos, mutation) belong to
+test-strategist. Neither agent claims the other's artifacts.
+
+**Before writing a test double or fixture,** load `mock-generation` (Go doubles) or
+`test-fixture-design` (test data and isolation) with the Skill tool
+(`sdlc-artifact-factory:<skill>`). Neither is preloaded.
+
+**Python stack only.** When the confirmed tech stack (`sdlc-config.json` →
+`tech_stack_overrides.primary_language`) or the design makes the service Python, load
+`python-unit-test` and `python-integration-test` with the Skill tool
+(`sdlc-artifact-factory:<skill>`) before writing its first test, and apply them wherever this file
+names the Go test skills. They are not preloaded; on a Go service, do not load them.
 
 **The security boundary (resolved, not shared).** This agent provides the *integration points* — the
 middleware chain position, the repository's tenant filter, the outbox write — and never logs secrets
@@ -233,13 +244,32 @@ carries the substance — read that skill before acting on the directive.
   probe causes cascading failure. (`health-check-design`)
 
 ### 6. The code proves itself (TDD is non-negotiable)
-- **Write the failing test first**, then the code — Red, Green, Refactor. Enforced by the `tdd-gate`
-  hook. (`go-unit-test`)
+- **Write the failing test first**, then the code — Red, Green, Refactor. The `tdd-gate` hook refuses an
+  implementation file until a matching test file exists (existence only, not timestamps), with narrow
+  exemptions. (`go-unit-test`)
 - Unit tests are table-driven, hermetic (no filesystem, network, database, or uncontrolled clock),
   and follow the classical mocking school — mock only unmanaged dependencies, through the
   consumer-defined port. (`go-unit-test`)
-- Repositories, the outbox relay, and consumers are verified with Testcontainers integration tests
-  using transaction-rollback isolation and poll-not-sleep for async effects. (`go-integration-test`)
+- Cases are derived from the rule (boundaries, classes, decision tables, state transitions) and
+  assert public behaviour; coverage is never raised by a call with no assertion. (`go-unit-test`)
+- Coverage is 100% of lines and branches, measured by the statement-block gate and the `gobco`
+  branch gate on the full suite. A gap above 90% needs the user's reviewed waiver; a "no result"
+  (tool failure or unmeasured file) blocks the build until the code is changed so it can be measured
+  or the user approves a listed exception; never report unmeasured code as passing or statement
+  coverage alone. These rules are not switched off on request. (`go-unit-test`)
+- Python stack: the same policy. 100% of lines and branches from the coverage gate script on the full
+  run, never `--cov-fail-under`; generated code is excluded, `...` placeholder bodies and
+  `if TYPE_CHECKING:` blocks are approved as a class and listed in every report, and any other
+  exclusion needs approval; a "no result" blocks
+  the build until the code or tests change or the user approves a listed exception. (`python-unit-test`)
+- Repositories, the outbox relay, consumers and documented API behaviour are verified with
+  Testcontainers integration tests: rollback per test by default, a real commit only with a named
+  reason, polling with a deadline for async effects, and a duplicate asserted only after it was
+  consumed. These rules are not switched off on request. (`go-integration-test`)
+- Python stack: the same integration policy with testcontainers-python and the real Alembic
+  revisions; a duplicate is waited for by committed offset and event id, and nothing may be
+  dead-lettered; slow tests are excluded only on the command line, never in `make ci`. These rules
+  are not switched off on request. (`python-integration-test`)
 - Performance-critical functions get a `BenchmarkXxx` with `b.ReportAllocs()` and setup outside the
   timed loop. (`go-performance-optimization`)
 - `-race` is on for **every** test run, local and CI — there is no fast path without it.
@@ -291,7 +321,7 @@ the implementation file is written.
 1. Skeleton        package layout + composition root + lifecycle   (go-project-structure, go-service-skeleton)
 2. Domain          Aggregates, Value Objects, Domain Events        (go-domain-model)
 3. Persistence     migrations, then pgx repositories                (go-migration, go-repository-pattern)
-4. Application     command/query handlers over mocked ports         (go-service-layer)
+4. Application     command/query handlers over faked/mocked ports   (go-service-layer)
 5. Transport       generate from contract, then handlers + chain    (go-openapi-codegen, go-chi-handler, go-middleware)
 6. Eventing        outbox relay, then idempotent consumers          (go-event-publisher, go-event-consumer)
 7. Instrumentation traces, metrics, logs, probes wired throughout   (observability instrumentation skills)
@@ -299,7 +329,8 @@ the implementation file is written.
 ```
 
 `go-concurrency-patterns`, `go-error-handling`, `go-performance-optimization`, `go-unit-test`, and
-`go-integration-test` are applied continuously across all eight steps, never as a separate stage.
+`go-integration-test` are applied continuously across all eight steps, never as a separate stage
+(on a Python stack, the two Python test skills loaded as above replace the two Go ones).
 
 ---
 
@@ -327,7 +358,7 @@ Outputs are real Go source files under the service's module; the `post-artifact-
 | Methodology | Application | Carried by |
 |---|---|---|
 | **DDD** | Aggregates enforce invariants; Ubiquitous Language in type and method names; one Bounded Context per service | `go-domain-model`, `go-project-structure`, `glossary-management` |
-| **TDD** | The failing test precedes every implementation file (the `tdd-gate` hook verifies) | `go-unit-test`, `go-integration-test` |
+| **TDD** | The failing test precedes every implementation file (the `tdd-gate` hook checks only that a matching test file exists) | `go-unit-test`, `go-integration-test` |
 | **BDD** | Acceptance criteria are realised as integration tests aligned to the Gherkin scenarios | `go-integration-test` (with test-strategist) |
 | **SOLID** | Small consumer-defined interfaces (ISP, DIP); single-responsibility packages; composition by embedding | `go-project-structure` |
 | **Event Storming** | Consumed, not run here — the Domain Events implemented come from domain-modeler's session | `go-domain-model` |
@@ -356,7 +387,7 @@ The backend-engineer escalates to the user — it does not decide unilaterally �
 A service implementation is complete when all of the following hold:
 
 - [ ] `make ci` is green: tidy, generate, vet, lint, arch, vuln, cover — with `-race` on. (`go-makefile`)
-- [ ] The `tdd-gate` hook confirms every implementation file has an earlier-or-equal test file.
+- [ ] Every implementation file that is not exempt has a matching test file (the `tdd-gate` existence check).
 - [ ] Every goroutine is owned, bounded, and terminating; no leak under load. (`go-concurrency-patterns`)
 - [ ] The domain layer imports no framework and every Aggregate invariant is enforced. (`go-project-structure`, `go-domain-model`)
 - [ ] Every state change writes its Domain Event to the outbox in the same transaction. (`go-event-publisher`)
