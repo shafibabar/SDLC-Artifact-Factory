@@ -59,4 +59,4 @@ The default for HTTP is loose JSON with a **tolerant reader** (consumers ignore 
 3. Multi-step: orchestrated or choreographed (and the archetype).
 4. Contract: strict or loose, and its Consumer-Driven Contract test.
 5. Sync: the resilience, sized per `resilience-patterns.md`.
-6. Foreign model: the anti-corruption layer (`integration-patterns.md`).
+6. Foreign model: what its Context Map line calls for, an anti-corruption layer or Conformist with no layer (`integration-patterns.md`).

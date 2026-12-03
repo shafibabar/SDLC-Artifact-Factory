@@ -290,7 +290,7 @@ These terms must be used consistently across every artifact. Never substitute sy
 `Bounded Context` · `Ubiquitous Language` · `Domain Event` · `Aggregate` · `Command` · `Read Model` · `Write Model` · `Subdomain` · `Context Map` · `Anti-Corruption Layer`
 
 **Event-driven terms:**
-`Transactional Outbox` · `Dead Letter Queue` · `Idempotency` · `Event Choreography` · `Eventual Consistency` · `Change Data Capture` · `Circuit Breaker` · `Retry and Backoff`
+`Transactional Outbox` · `Dead Letter Queue` · `Idempotency` · `Event Choreography` · `Eventual Consistency` · `Change Data Capture` · `Circuit Breaker` · `Retry and Backoff` · `Saga` · `Compensating Transaction` · `Semantic Lock`
 
 **Testing terms:**
 `Test Pyramid` · `Consumer-Driven Contract` · `Specification by Example` · `Feature File` · `Scenario` · `Given/When/Then` · `Test Fixture` · `Mutation Testing`

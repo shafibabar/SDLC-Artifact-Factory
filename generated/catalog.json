@@ -2578,6 +2578,7 @@
           "acceptance-criteria",
           "acceptance-sign-off",
           "beta-program-design",
+          "ddd-agent-handoff",
           "epic-definition",
           "example-mapping",
           "feedback-template",
@@ -2617,7 +2618,7 @@
           "Skill",
           "Write"
         ],
-        "version": "2.0.0"
+        "version": "2.1.0"
       },
       {
         "created": "2026-06-25",
@@ -5587,7 +5588,8 @@
           "research/product-strategy-and-gtm/measure-what-matters-doerr.md",
           "research/product-strategy-and-gtm/monetizing-innovation-ramanujam.md",
           "research/product-strategy-and-gtm/product-roadmaps-relaunched-lombardo.md",
-          "research/product-strategy-and-gtm/running-lean-maurya.md"
+          "research/product-strategy-and-gtm/running-lean-maurya.md",
+          "research/software-architecture/microservices-patterns-richardson.md"
         ],
         "status": "stable",
         "tags": [
@@ -5597,7 +5599,7 @@
           "governance",
           "ubiquitous-language"
         ],
-        "version": "1.21.0"
+        "version": "1.22.0"
       },
       {
         "created": "2026-07-31",
@@ -7314,6 +7316,7 @@
           "workflow-orchestration"
         ],
         "sources": [
+          "research/domain-driven-design/strategic-design-supplement.md",
           "research/software-architecture/building-microservices-newman.md",
           "research/software-architecture/fundamentals-of-software-architecture-richards-ford.md",
           "research/software-architecture/just-enough-software-architecture-fairbanks.md",
@@ -7334,7 +7337,7 @@
           "resilience",
           "synchronous"
         ],
-        "version": "3.0.4"
+        "version": "3.1.0"
       },
       {
         "created": "2026-06-24",
@@ -11850,10 +11853,10 @@
     "commands": 15,
     "domains": 14,
     "edges_agent_produces": 147,
-    "edges_agent_skills": 189,
+    "edges_agent_skills": 190,
     "edges_skill_produces": 195,
     "edges_skill_related": 1409,
-    "edges_skill_sources": 492,
+    "edges_skill_sources": 494,
     "hooks": 11,
     "orphan_skills": 0,
     "skills": 190,
@@ -13031,6 +13034,10 @@
       {
         "agent": "requirements-analyst",
         "skill": "beta-program-design"
+      },
+      {
+        "agent": "requirements-analyst",
+        "skill": "ddd-agent-handoff"
       },
       {
         "agent": "requirements-analyst",
@@ -20199,6 +20206,10 @@
         "source": "research/product-strategy-and-gtm/running-lean-maurya.md"
       },
       {
+        "skill": "glossary-management",
+        "source": "research/software-architecture/microservices-patterns-richardson.md"
+      },
+      {
         "skill": "go-chaos-test",
         "source": "research/devops-and-delivery/devops-handbook-kim-humble-debois-willis.md"
       },
@@ -20569,6 +20580,10 @@
       {
         "skill": "impact-mapping",
         "source": "research/requirements-and-user-stories/impact-mapping-adzic.md"
+      },
+      {
+        "skill": "integration-design",
+        "source": "research/domain-driven-design/strategic-design-supplement.md"
       },
       {
         "skill": "integration-design",

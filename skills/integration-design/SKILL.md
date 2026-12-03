@@ -17,7 +17,7 @@ description: >
   event-driven-patterns, orchestration to workflow-orchestration. Use when
   designing, reviewing or changing an integration, an integration inventory,
   retries, timeouts or circuit breakers. Used by enterprise-architect.
-version: 3.0.4
+version: 3.1.0
 phase: design
 owner: enterprise-architect
 created: 2026-06-25
@@ -33,6 +33,7 @@ sources:
   - research/software-architecture/system-design-interview-xu.md
   - research/software-architecture/software-architecture-in-practice-bass.md
   - research/software-architecture/just-enough-software-architecture-fairbanks.md
+  - research/domain-driven-design/strategic-design-supplement.md
 ---
 
 # Integration Design
@@ -87,7 +88,7 @@ Breaker states, thresholds, budgets, fallbacks: `./references/resilience-pattern
 
 ## 4. Foreign Models and Other Contexts' Data
 
-- **Anti-corruption layer** for every external system and any context whose model differs: the domain declares a port in its own language; the adapter calls the foreign API and translates. A foreign type never reaches the domain.
+- **Build the translation the Context Map line calls for**, never "an anti-corruption layer for every external system". `context-map-patterns` picks each line's pattern by its collision check. Where the line is an **Anticorruption Layer**, build it: the domain declares a port in its own language, the adapter calls the foreign API, and a translator maps the foreign model to domain types, so a foreign type never reaches the domain. A **Conformist** line uses the upstream model directly, with no layer.
 - **Reading another context's data**, named per read path: **API composition** (call the owner live: fresh, adds a sync hop), **event replication** (project the owner's Domain Events locally: eventual, independent), **Change Data Capture** (stream the owner's database log: only when the owner can't publish events; it leaks the owner's schema).
 - **Never a shared database.** Two services writing or reading one schema can't deploy apart. If they seem to need it, the boundary is wrong.
 
@@ -123,6 +124,7 @@ Each trap comes with the reason to give in full.
 - **"Use CDC on our new service to publish events."** *Reason:* Change Data Capture leaks the table schema; a service you own can publish intentional Domain Events. *Instead:* the Transactional Outbox (log tailing may relay the outbox table); Change Data Capture of business tables only for a source that can't publish.
 - **"Write CDC for the contract test."** *Reason:* CDC already means Change Data Capture here. *Instead:* spell out Consumer-Driven Contract.
 - **"Make the inbound contract the partner's full record, every field required."** *Reason:* that is stamp coupling: every partner is tied to fields you never read, and any change breaks them all (Ford). *Instead:* a contract of only the fields you use, read by a tolerant reader that ignores the rest, with its strictness stated.
+- **"It's an external API, so wrap it in an anti-corruption layer."** *Reason:* Conformist is a legitimate, cheap choice when the upstream model is good enough and the downstream isn't Core (Evans); a layer that copies fields one-to-one protects nothing. *Instead:* build what the Context Map line says; `context-map-patterns` decides it by the collision check.
 - **"Async and consistency are the same choice."** *Reason:* an async flow can still need a coordinator or atomicity (Ford). *Instead:* record shape, consistency and coordination separately.
 
 ## References

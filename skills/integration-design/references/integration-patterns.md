@@ -4,7 +4,7 @@ Reference for `integration-design`. Self-contained: the anti-corruption layer, t
 
 ## 1. Anti-Corruption Layer
 
-A translation adapter at a boundary where a **foreign model** (an external vendor's API, or another context whose model differs) would otherwise leak into the domain. It is `context-map-patterns`' anti-corruption layer relationship made concrete. **A foreign model never appears in the domain.**
+A translation adapter at a boundary where a **foreign model** (an external vendor's API, or another context whose model differs) would otherwise leak into the domain. It is built only where the Context Map line is an **Anticorruption Layer**: `context-map-patterns` chooses each line's pattern by its collision check, and this section makes that choice concrete. A **Conformist** line uses the upstream model directly, with no layer; Conformist is a legitimate, cheap choice when the upstream model is good enough and the downstream isn't Core (Evans). Never "an anti-corruption layer for every external system". **Behind an Anticorruption Layer, a foreign model never appears in the domain.**
 
 **Three parts:**
 - **Port:** declared by the domain in its own language ("look up a delivery slot", "reserve stock"), with domain types.
@@ -55,7 +55,7 @@ The replacements are the three options in § 2. If two services seem to need a s
 
 ## 5. Checklist
 
-- [ ] Every foreign model enters through an anti-corruption layer: port, client, translator; the domain imports only the port.
+- [ ] Each foreign model follows its Context Map line: an Anticorruption Layer line has port, client and translator, and the domain imports only the port; a Conformist line uses the upstream model directly, with no layer.
 - [ ] Translators map only fields the domain uses.
 - [ ] Every cross-context read path names its option and why the others were rejected.
 - [ ] Change Data Capture, if used, has its own translation and a migration-coordination agreement, and the source genuinely can't publish events.

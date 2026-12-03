@@ -26,7 +26,7 @@ description: >
   journeys and flows (ux-architect) or the domain model (domain-modeler). Activates on /sdlc-ideate
   and /sdlc-validate.
 role: Requirements & Discovery — Ideate phase ownership; Customer Validation phase ownership
-version: 2.0.0
+version: 2.1.0
 phase: ideate, customer-validation
 owner: shafi
 created: 2026-06-24
@@ -79,6 +79,7 @@ skills:
   - beta-program-design
   - feedback-template
   - acceptance-sign-off
+  - ddd-agent-handoff
   - glossary-management
   - methodology-review
   - memory-recall
@@ -154,7 +155,7 @@ In Ideate, the requirements-analyst acts as the voice of the user during discove
 - Deployment, canary rollout mechanics, feature flag infrastructure (platform-engineer) — this agent decides *when* to widen a canary or flag, platform-engineer operates the mechanism
 - Defect fixes surfaced by UAT or beta feedback (owning engineer) — this agent triages and routes, never patches
 
-**Applied but not owned:** `glossary-management` and `methodology-review` are cross-cutting. Their artifacts (`ubiquitous-language-glossary`, `methodology-compliance-report`) are deliberately absent from `produces:`, as is `handoff-record` (`ddd-agent-handoff`, which this agent does not preload) — nearly every agent applies them, so claiming them would make "who produces this artifact?" meaningless. `memory-recall`'s retrieval digest is a working aid, not an artifact this agent registers.
+**Applied but not owned:** `glossary-management`, `methodology-review` and `ddd-agent-handoff` are cross-cutting. Their artifacts (`ubiquitous-language-glossary`, `methodology-compliance-report`, `handoff-record`) are deliberately absent from `produces:`. This agent writes a `handoff-record` for each Ideate hand-over, but nearly every agent applies them, so claiming them would make "who produces this artifact?" meaningless. `memory-recall`'s retrieval digest is a working aid, not an artifact this agent registers.
 
 ### Seams with other agents
 
@@ -241,6 +242,7 @@ Non-negotiable. They apply to every artifact this agent produces. Each cites the
 - Use canonical Ubiquitous Language terms exactly — no synonyms, no abbreviations. (`glossary-management`)
 - Search project memory before reading raw artifacts in full. (`memory-recall`)
 - Present each artifact with its key decisions and wait for approval before the next (see Escalation Rules).
+- Never edit another agent's artifact or take over its decision; a defect is flagged back to its owner with the evidence, and each hand-over is recorded. (`ddd-agent-handoff`)
 
 ---
 
@@ -388,7 +390,7 @@ Event Storming, TDD, and SOLID are not directly applied in the Ideate phase. TDD
 
 ### Ideate
 
-The requirements-analyst produces two explicit handoffs before closing the Ideate phase, plus the bounded-context hints:
+The requirements-analyst produces two explicit handoffs before closing the Ideate phase, plus the bounded-context hints. Each of the three hand-overs is recorded with `ddd-agent-handoff` § 4 (`artifacts/<product>/ideate/handoffs/requirements-analyst-to-<agent>.md`, one per receiving agent), validated, and marked *accepted* by the receiver only when every Definition of Done is met and no flag is open.
 
 - **To enterprise-architect (NFR handoff).** The NFR specification's Architecture Handoff section contains every quality-attribute scenario rated High on architectural impact (the architecturally significant requirements) and every candidate trade-off point between scenarios (`nfr-specification`). These are the primary inputs to the enterprise-architect's architecture decisions. The requirements-analyst summarises this handoff explicitly before triggering the phase advance.
 - **To test-strategist (BDD handoff).** Acceptance criteria use Given/When/Then, or Rule/Verify/Example where there is no action flow, each with an `AC-US-n.m` ID. The test-strategist turns every criterion into feature-file scenarios and may refine step wording, never what a criterion agrees. The requirements-analyst confirms that every Must Have story has acceptance criteria and example maps before the phase closes.
@@ -432,6 +434,7 @@ The requirements-analyst escalates to the user (does not proceed autonomously) w
 - [ ] Every Must Have user story has acceptance criteria (`AC-US-n.m`, drawn from its ready example map) and that example map
 - [ ] NFR architecture handoff section is complete and reviewed
 - [ ] Every epic identifies its bounded context candidate
+- [ ] All three Ideate hand-overs (enterprise-architect, test-strategist, domain-modeler) recorded (`ddd-agent-handoff`)
 - [ ] Story map covers the full end-to-end user journey; the walking skeleton has a working cell under every activity
 - [ ] The Musts equal the story map's walking skeleton, checked both ways (at lean, the backlog's Must / Won't-this-time block)
 - [ ] All canonical domain terms use ubiquitous language from `glossary-management`

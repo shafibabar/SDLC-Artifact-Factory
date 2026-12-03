@@ -5,7 +5,7 @@ description: >
   Defines every domain term used across all agents, skills, commands, hooks, and artifacts.
   Provides the reference all agents consult to prevent terminology drift. When any agent
   is unsure whether a term is canonical, they check this skill first.
-version: 1.21.0
+version: 1.22.0
 phase: cross-cutting
 owner: factory-governance
 created: 2026-06-24
@@ -23,6 +23,7 @@ sources:
   - research/product-strategy-and-gtm/crossing-the-chasm-moore.md
   - research/product-strategy-and-gtm/loved-lauchengco.md
   - research/product-strategy-and-gtm/challenger-customer-adamson-dixon.md
+  - research/software-architecture/microservices-patterns-richardson.md
 ---
 
 # Glossary Management
