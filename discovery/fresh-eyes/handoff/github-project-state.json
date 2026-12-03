@@ -1904,198 +1904,198 @@
     "49": {
       "branch": "issue-49-create-ddd-agent-handoff-skill",
       "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/51",
-      "status": "in_review"
+      "status": "done"
     },
     "50": {
       "branch": "issue-50-wire-ddd-agent-handoff-into-agents-tests-and-house",
       "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/52",
-      "status": "in_review"
+      "status": "done"
     },
     "60": {
       "branch": "issue-60-create-mvp-subdomain-distillation-skill",
       "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/61",
-      "status": "in_review"
+      "status": "done"
     },
     "55": {
       "branch": "issue-55-write-references-handoff-protocol-md",
       "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/62",
-      "status": "in_review"
+      "status": "done"
     },
     "56": {
       "branch": "issue-56-write-assets-handoff-record-template-md",
       "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/64",
-      "status": "in_review"
+      "status": "done"
     },
     "57": {
       "branch": "issue-57-write-references-handoff-worked-examples-md",
       "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/65",
-      "status": "in_review"
+      "status": "done"
     },
     "58": {
       "branch": "issue-58-rewrite-skill-md-as-a-thin-progressive-disclosure-",
       "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/66",
-      "status": "in_review"
+      "status": "done"
     },
     "59": {
       "branch": "issue-59-update-smoke-test-sdlc-context-json-and-changelog-",
       "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/67",
-      "status": "in_review"
+      "status": "done"
     },
     "69": {
       "branch": "issue-69-create-mvp-miro-board-notation-skill",
       "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/76",
-      "status": "in_review"
+      "status": "done"
     },
     "71": {
       "branch": "issue-71-write-references-security-sensitive-subdomains-md",
       "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/77",
-      "status": "in_review"
+      "status": "done"
     },
     "70": {
       "branch": "issue-70-write-references-classification-techniques-md",
       "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/78",
-      "status": "in_review"
+      "status": "done"
     },
     "72": {
       "branch": "issue-72-write-references-legacy-transformation-guidance-md",
       "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/79",
-      "status": "in_review"
+      "status": "done"
     },
     "73": {
       "branch": "issue-73-write-assets-subdomain-classification-canvas-md",
       "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/80",
-      "status": "in_review"
+      "status": "done"
     },
     "74": {
       "branch": "issue-74-rewrite-skill-md-as-a-thin-progressive-disclosure-",
       "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/81",
-      "status": "in_review"
+      "status": "done"
     },
     "75": {
       "branch": "issue-75-update-smoke-test-sdlc-context-json-and-changelog-",
       "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/82",
-      "status": "in_review"
+      "status": "done"
     },
     "90": {
       "branch": "issue-90-create-microfrontend-architecture-skill",
       "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/99",
-      "status": "in_review"
+      "status": "done"
     },
     "91": {
       "branch": "issue-91-create-css-styling-strategy-skill",
       "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/100",
-      "status": "in_review"
+      "status": "done"
     },
     "92": {
       "branch": "issue-92-update-react-project-structure-for-shell-remotes-l",
       "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/101",
-      "status": "in_review"
+      "status": "done"
     },
     "93": {
       "branch": "issue-93-update-react-routing-for-cross-remote-composition",
       "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/102",
-      "status": "in_review"
+      "status": "done"
     },
     "94": {
       "branch": "issue-94-update-react-state-management-for-cross-fragment-s",
       "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/103",
-      "status": "in_review"
+      "status": "done"
     },
     "95": {
       "branch": "issue-95-update-ui-component-spec-for-shared-vs-local-compo",
       "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/104",
-      "status": "in_review"
+      "status": "done"
     },
     "96": {
       "branch": "issue-96-update-agents-frontend-engineer-md-for-microfronte",
       "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/105",
-      "status": "in_review"
+      "status": "done"
     },
     "97": {
       "branch": "issue-97-update-agents-ux-architect-md-for-shared-vs-local-",
       "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/106",
-      "status": "in_review"
+      "status": "done"
     },
     "98": {
       "branch": "issue-98-update-smoke-tests-sdlc-context-json-and-changelog",
       "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/107",
-      "status": "in_review"
+      "status": "done"
     },
     "112": {
       "branch": "issue-112-add-exploratory-testing-component-to-uat-plan",
       "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/116",
-      "status": "in_review"
+      "status": "done"
     },
     "113": {
       "branch": "issue-113-update-requirements-analyst-md-and-test-strategist",
       "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/117",
-      "status": "in_review"
+      "status": "done"
     },
     "114": {
       "branch": "issue-114-refactor-acceptance-sign-off-for-exploratory-findi",
       "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/118",
-      "status": "in_review"
+      "status": "done"
     },
     "115": {
       "branch": "issue-115-update-smoke-tests-sdlc-context-json-and-changelog",
       "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/119",
-      "status": "in_review"
+      "status": "done"
     },
     "122": {
       "branch": "issue-122-research-secure-by-design-into-research-security",
       "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/125",
-      "status": "in_review"
+      "status": "done"
     },
     "123": {
       "branch": "issue-123-refactor-access-control-model-using-secure-by-desi",
       "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/126",
-      "status": "in_review"
+      "status": "done"
     },
     "124": {
       "branch": "issue-124-update-smoke-test-sdlc-context-json-and-changelog-",
       "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/127",
-      "status": "in_review"
+      "status": "done"
     },
     "130": {
       "branch": "issue-130-write-skill-authoring-standards-skill-content",
       "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/137",
-      "status": "in_review",
+      "status": "done",
       "base": null
     },
     "131": {
       "branch": "issue-131-amend-claude-md-with-the-new-skill-authoring-secti",
       "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/138",
-      "status": "in_review",
+      "status": "done",
       "base": null
     },
     "132": {
       "branch": "issue-132-rewrite-adr-authoring-skill-md-body-and-references",
       "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/140",
-      "status": "in_review",
+      "status": "done",
       "base": null
     },
     "133": {
       "branch": "issue-133-build-assets-adr-template-md-and-scripts-scaffold-",
       "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/141",
-      "status": "in_review",
+      "status": "done",
       "base": null
     },
     "134": {
       "branch": "issue-134-build-scripts-validate-adr-sh",
       "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/142",
-      "status": "in_review",
+      "status": "done",
       "base": null
     },
     "135": {
       "branch": "issue-135-update-skill-contract-tests-for-both-skills",
       "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/143",
-      "status": "in_review",
+      "status": "done",
       "base": null
     },
     "136": {
       "branch": "issue-136-update-sdlc-context-json-and-changelog-md",
       "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/144",
-      "status": "in_review",
+      "status": "done",
       "base": null
     },
     "146": {
@@ -2849,7 +2849,7 @@
       "base": "issue-326-react-skills"
     },
     "422": {
-      "status": "in_review"
+      "status": "done"
     },
     "425": {
       "branch": "issue-425-discovery-test-pyramid-research-synthesis-what-the",
@@ -3256,25 +3256,25 @@
     "1347": {
       "branch": "issue-1347-wave-1-skill-uat-scenario-research-grounded-rebuil",
       "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/1371",
-      "status": "in_progress",
+      "status": "done",
       "base": null
     },
     "1348": {
       "branch": "issue-1348-wave-1-skill-acceptance-sign-off-research-grounded",
       "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/1372",
-      "status": "in_progress",
+      "status": "done",
       "base": null
     },
     "1349": {
       "branch": "issue-1349-wave-1-skill-beta-program-design-research-grounded",
       "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/1373",
-      "status": "in_progress",
+      "status": "done",
       "base": null
     },
     "1350": {
       "branch": "issue-1350-wave-1-skill-feedback-template-research-grounded-r",
       "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/1374",
-      "status": "in_progress",
+      "status": "done",
       "base": null
     },
     "1377": {
@@ -3490,7 +3490,7 @@
     "1438": {
       "branch": "issue-1438-remove-per-tenant-stamp-assumptions-from-platform-",
       "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/1449",
-      "status": "in_review",
+      "status": "done",
       "base": null
     },
     "1451": {
