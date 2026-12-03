@@ -46,13 +46,31 @@ All 24 testing skills are rebuilt and on `main`. The close-out (#1503, PR #1532,
 - **Board tooling state:** it is gitignored, so restore it with `cp discovery/fresh-eyes/handoff/github-project-state.json scripts/github-project/.state.json`. The snapshot was refreshed on 2026-12-03 and has no active plan.
 - **Memory engine:** `.sdlc-memory/` holds the search index. Its tree files are in git, but the `.venv` and index database are local; run `bash scripts/memory/bootstrap.sh` once to rebuild them. The old machine's install had failed, so search fell back to keyword matching.
 - **Claude Code auto-memory:** the user-level memory folder (`~/.team-claude/projects/<this repo>/memory/`) is not in this repository. Copy it across to keep the working notes, or start fresh; the essentials are in this file and CLAUDE.md.
-- **Sanity check:** run `bash scripts/lint-all.sh`; it should exit 0.
+- **Sanity check:** run `bash scripts/lint-all.sh`; it should exit 0. It needs `python3` with `jsonschema` and `yaml`.
+- **Work Timeline hook (optional):** the `**Claude prompt**` and `**Interruption**` comments on `issue-<n>-…` branches come from a user-level `UserPromptSubmit` hook, not from this repository. To keep it:
+  1. Clone `shafibabar/work-timeline` to `~/PerShafi/work-timeline`.
+  2. Add the hook to the user-level Claude Code settings (`~/.team-claude/settings.json` on the old laptop), so that it runs `~/PerShafi/work-timeline/hooks/log-prompt.py`.
+  
+  The page is at https://shafibabar.github.io/work-timeline/ and needs a classic GitHub token with `repo` and `read:project`. An empty `.work-timeline-off` file opts a repository out.
 
 ## How the work is run (product owner's working preferences)
 
 - The product owner is a product manager, not a programmer: plain language, decisions as short tables with a recommendation, and the agent runs all commands.
 - Auto mode with approvals: proceed on approved plans; ask only for decisions that are theirs. Never claim an approval that was not given.
 - Subagents do the heavy work, one at a time. Rebuild writer and eval author are separate subagents; a third, which never reads the skill, grades failing replies.
+- **Every skill rebuild starts with discovery** (the product owner's correction, 2026-11-28). The steps, in order:
+  1. A subagent audits the skill as it is now and posts the discovery comment.
+  2. A second subagent researches what the rebuild needs from `research/` and official docs. Skip it when existing research covers it, and say so on the issue.
+  3. The rebuild writer works, then the main session verifies.
+  4. A separate eval author writes the cases and the `Freeze evals:` commit is made.
+  5. Eval runs, with diagnosis comments and an independent grader for failing replies.
+  6. CI passes on Linux and macOS, a real PR body is written, and the PR is merged.
+  
+  A wave-level audit does not replace the per-skill discovery: decisions and neighbouring skills change between the two.
+- **Lab rules** for any subagent that runs real tools (Docker, kind, Go, Python, Helm) on the product owner's laptop. They come from an incident on 2026-11-28 (#1495), when a subagent ran `docker builder prune -f` and cleared the machine's whole build cache. Put these lines in every lab brief:
+  - Never run machine-wide cleanup (`docker builder prune`, `docker system prune`, `docker image prune -a`, `kind delete clusters --all`). Remove only the named objects the lab created (containers with `docker rm -v`).
+  - Run Go only with `GOROOT`, `GOPATH`, `GOCACHE` and `GOBIN` inside the lab folder and `GOTELEMETRY=off`, never a bare `go` command. Keep kube and Helm state in the lab folder too (`--kubeconfig`, `KUBECACHEDIR`, `HELM_*_HOME`), and never create or change `~/.kube/config`. Install Python packages only into a venv in the lab folder.
+  - After each lab, check Docker (`docker system df`, images, networks, volumes), `~/.kube` and `~/Library/Application Support/go` against their state before the lab, and report any difference to the product owner.
 - CLAUDE.md § Work Record: detailed issue comment after each step (every eval run included), short commit messages, real PR body with "Eval changes after freeze".
 - Check the eval verdict yourself before `exec_complete.py`; it merges with no review gate.
 - Eval budget up to $7 per run; $450 ceiling for the wave. Stop and show the position if a skill keeps failing.
@@ -69,4 +87,4 @@ All 24 testing skills are rebuilt and on `main`. The close-out (#1503, PR #1532,
 - Replies fail mostly because a rule is followed but not **said**. Each rebuilt skill has "What every answer states".
 - Long replies hurt: tell the skill to answer as briefly as asked.
 - Tell eval authors: at most 5 criteria per case, each raised by the prompt, no required mechanism where several work.
-- Docker work: remove containers with `docker rm -v`, touch nothing the agent did not create.
+- **The eval judge never sees the prompt.** `claude plugin eval`'s judge (a small model by default) gets only the reply and the criteria. A criterion fails when its qualifier, such as the product size, the figure or the exception, sits only in the prompt or in another paragraph of the reply. Write each "What every answer states" sentence with every qualifier inside it. Diagnose a unanimous failure by giving the judge model only the criteria and the reply: `claude -p --model haiku`. The eval-author brief (`skills/skill-authoring-standards/templates/eval-author-brief.md`, items 6–7) says the same to eval authors.

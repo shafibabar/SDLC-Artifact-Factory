@@ -20,5 +20,7 @@ You are writing the eval suite for the `[skill-name]` skill of this plugin. A di
 3. Be gradeable from the reply alone: the prompt asks for the answer in the reply, not in a file.
 4. Have criteria that a plain-language reader can check. Each criterion names the specific practice and the source it comes from. A criterion that any competent answer passes ("is well structured") is not allowed.
 5. Never use the operator's name; say "the user" or "the product owner".
+6. Have at most 5 criteria, each raised by something in the prompt. Where several mechanisms satisfy a rule, accept any of them ("or an equivalent …").
+7. Have criteria that stand on their own. The judge (`claude plugin eval`, a small model by default) sees only the reply and the criteria, **never the prompt**. Each criterion names the concrete thing the reply must say, with every qualifier it depends on, such as the product size, the figure or the exception ("says the 88% branch figure cannot be waived"). It never relies on the judge knowing the scenario.
 
 **Return:** the list of files you wrote, and for each criterion, the source file and section it comes from. Do not run the evals.
