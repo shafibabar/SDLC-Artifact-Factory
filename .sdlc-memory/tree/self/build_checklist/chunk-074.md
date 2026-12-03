@@ -1,8 +1,8 @@
 # Chunk 74: Fresh-Eyes agent pass — out-of-date lines, Python ownership, P5 standard for four agents (parent #1539)
 
-**Status:** in-progress (PR `fresh-eyes/agent-pass` → `main` awaits the product owner's review)
+**Status:** complete
 
-**Completed:** 
+**Completed:** 2026-12-03 (PR #1555 merged to `main` after the product owner's review, merge commit `29c4acc`)
 
 **Deliverables:**
 - Decisions D049 (product owner, 2026-12-03):
@@ -20,4 +20,4 @@
   - #1552 (bug): methodology-review's Event Storming checks can fail a correct lean Big Picture;
   - #1553: artifact names between `phase-requirements.json`, skills and the catalog;
   - #1554: small skill inconsistencies.
-- **NEXT:** the product owner reviews the PR to `main`; then #1552; then the Fresh-Eyes synthesis.
+- **NEXT:** #1552, then the Fresh-Eyes synthesis.

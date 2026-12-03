@@ -10,6 +10,7 @@ Format: [Semantic Version] — Date — Description
 
 ### Added
 
+- 2026-12-03 — **Fresh-Eyes agent pass merged to `main` (#1539, PR #1555, approved by the product owner).** It brings #1540–#1545 to `main` (entries below). 9 of 13 agents are now at the P5 standard. Next: #1552.
 - 2026-12-03 — **Fresh-Eyes agent pass close-out (#1545, parent #1539; D049).**
   - **Result:** 9 of 13 agents now meet the P5 standard (test-strategist, requirements-analyst, enterprise-architect and domain-modeler added in this pass), each with a passing acceptance test.
   - **Fixes:** `backend-engineer` claims its Python artifacts; `data-architect`'s envelope and versioning input is corrected.
