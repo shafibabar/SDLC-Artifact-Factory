@@ -9,7 +9,7 @@ All 24 testing skills are rebuilt and merged into branch `fresh-eyes/wave-3-test
   - #1545 is the close-out.
 - 9 of 13 agents now meet the standard. data-engineer, security-architect, security-engineer and ux-architect wait for the synthesis.
 - The product owner approved it, and PR #1555 merged it to `main` on 2026-12-03 (merge commit `29c4acc`).
-- Follow-ups found on the way: #1552 (methodology-review could fail a correct lean Event Storming Big Picture; **fixed on `main` by PR #1557, 2026-12-03**, `methodology-review` 1.3.0 aligned with D047/D048), #1553 (artifact names), #1554 (small skill inconsistencies).
+- Follow-ups found on the way: #1552 (methodology-review could fail a correct lean Event Storming Big Picture; **fixed on `main` by PR #1557, 2026-12-03**, `methodology-review` 1.3.0 aligned with D047/D048), #1553 (artifact names), #1554 (small skill inconsistencies; **fixed on `main` by PR #1559, 2026-12-03**).
 - Findings: `discovery/fresh-eyes/agent-pass-findings.md`.
 
 ## Where the work is
@@ -38,7 +38,7 @@ All 24 testing skills are rebuilt and merged into branch `fresh-eyes/wave-3-test
 ## Next steps
 
 1. The Fresh-Eyes synthesis decides whether the paused Architecture Review campaign continues.
-2. Open follow-ups, any time: #1553 (artifact names), #1554 (small skill inconsistencies).
+2. Open follow-up, any time: #1553 (artifact names).
 
 ## How the work is run (product owner's working preferences)
 
