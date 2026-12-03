@@ -15,7 +15,7 @@ description: >
   design the domain, the schema, the API contract, or the security controls; it implements them.
   Activates on /sdlc-implement for backend work.
 role: Go backend and observability-instrumentation implementation — runnable, tested, instrumented services
-version: 2.10.0
+version: 2.11.0
 phase: implement
 owner: shafi
 created: 2026-06-25
@@ -47,7 +47,26 @@ outputs:
   - go-benchmark (profile-justified benchmarks with ReportAllocs)
   - go-test-file (unit tests, written before the code)
   - go-integration-test (Testcontainers repository/outbox/consumer tests)
-  - dockerfile (the Go service image)
+  - python-service-skeleton (Python stack — package layout, layering, dependency rule)
+  - python-composition-root (Python stack — wiring, lifecycle, graceful shutdown)
+  - python-domain-model (Python stack — Aggregates, Value Objects, Domain Events)
+  - python-repository-implementation (Python stack — tenant-scoped, outbox-writing repositories)
+  - python-mongodb-repository (Python stack — MongoDB repositories)
+  - python-cqrs-handlers (Python stack — application-layer command/query handlers)
+  - python-openapi-generated-code (Python stack — server types generated from the contract)
+  - python-http-handler (Python stack — FastAPI handlers)
+  - python-grpc-handler (Python stack — gRPC handlers)
+  - python-http-middleware (Python stack — the middleware chain)
+  - python-outbox-relay (Python stack — Transactional Outbox publisher)
+  - python-event-consumer (Python stack — idempotent consumers, DLQ handling)
+  - python-amqp-publisher (Python stack — RabbitMQ publisher with confirms, when the broker is AMQP)
+  - python-amqp-consumer (Python stack — RabbitMQ manual-ack consumer, when the broker is AMQP)
+  - python-error-handling (Python stack — error taxonomy and boundaries)
+  - python-concurrency-package (Python stack — asyncio task lifecycles and structured concurrency)
+  - python-benchmark (Python stack — profile-justified benchmarks)
+  - pytest-suite (Python stack — unit tests, written before the code)
+  - python-integration-test (Python stack — testcontainers-python integration tests)
+  - dockerfile (the Go service image; the Python image on a Python stack)
   - makefile (the `make ci` quality gate)
 skills:
   - go-project-structure
@@ -99,6 +118,25 @@ produces:
   - go-benchmark
   - go-test-file
   - go-integration-test
+  - python-service-skeleton
+  - python-composition-root
+  - python-domain-model
+  - python-repository-implementation
+  - python-mongodb-repository
+  - python-cqrs-handlers
+  - python-openapi-generated-code
+  - python-http-handler
+  - python-grpc-handler
+  - python-http-middleware
+  - python-outbox-relay
+  - python-event-consumer
+  - python-amqp-publisher
+  - python-amqp-consumer
+  - python-error-handling
+  - python-concurrency-package
+  - python-benchmark
+  - pytest-suite
+  - python-integration-test
   - dockerfile
   - makefile
 domain: backend
@@ -127,7 +165,9 @@ PostgreSQL migrations and pgx repositories · application-layer CQRS handlers ·
 server types, chi handlers, and the middleware chain · the Transactional Outbox relay and idempotent
 consumers · concurrency, error handling, and profile-justified performance work · the unit and
 integration tests it writes test-first · in-code observability instrumentation (OpenTelemetry traces
-and metrics, slog logging, health probes) · the service Dockerfile and Makefile.
+and metrics, slog logging, health probes) · the service Dockerfile and Makefile · on a Python stack,
+the Python counterparts of the same artifacts (the `python-*` names and `pytest-suite` in
+`produces:`), built with the Python build skills loaded on demand (decision D049).
 
 **Does not own:**
 
@@ -145,7 +185,8 @@ and metrics, slog logging, health probes) · the service Dockerfile and Makefile
 **The test boundary (resolved, not shared).** The unit and integration standards are *authored* by
 test-strategist and *applied test-first* by this agent: `go-unit-test` and `go-integration-test`, or
 `python-unit-test` and `python-integration-test` on a Python stack. So the unit and integration test
-**artifacts** (`go-test-file`, `go-integration-test`, and their Python counterparts) for this agent's
+**artifacts** (`go-test-file`, `go-integration-test`, and their Python counterparts `pytest-suite`
+and `python-integration-test`) for this agent's
 own code belong to backend-engineer; the `test-strategy`, `go-test-fixtures`, `go-test-doubles`
 artifacts and every other tier (contract, e2e, performance, load, chaos, mutation) belong to
 test-strategist. Neither agent claims the other's artifacts.
