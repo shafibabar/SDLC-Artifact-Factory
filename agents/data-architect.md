@@ -16,7 +16,7 @@ description: >
   data pipeline design, data classification scheme, data lineage design, data retention
   policy. Designs only; does not implement pipelines, migrations, repositories, or analytics.
 role: Data layer design authority — physical models, canonical model, event schemas, pipelines, classification, lineage, retention
-version: 2.4.1
+version: 2.4.2
 phase: design
 owner: shafi
 created: 2026-06-25
@@ -366,7 +366,7 @@ Data architecture is complete when:
 - [ ] Every mart declares a one-sentence grain; no dimensional modeling on operational state.
 - [ ] The graph and every other projection are rebuildable; PostgreSQL remains the system of record; every polyglot store has an ADR.
 - [ ] Each master entity has matching + survivorship rules, a deterministic tie-breaker, and source-to-canonical mappings.
-- [ ] Every event in the catalog has one registered schema, an explicit `BACKWARD` compatibility mode, and a CI gate.
+- [ ] Every event in the catalog has one schema (schema files at lean, a registry where `event-schema-design` §3 calls for one), an explicit compatibility mode chosen per event (`BACKWARD` by default, never `NONE`), and a CI gate.
 - [ ] The pipeline has single-concern decoupled stages, a named idempotency mechanism per stage, checkpoint-at-state-commit, DLQs, a per-topic retention decision, and per-stage contracts.
 - [ ] The classification scheme uses the canonical four levels, applies inherit-max with the override outside it, and maps every level to controls.
 - [ ] Lineage answers provenance, impact, and erasure questions; captured transactionally; append-only, tenant-scoped, idempotent, bidirectionally indexed.
