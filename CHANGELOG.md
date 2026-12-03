@@ -10,6 +10,10 @@ Format: [Semantic Version] — Date — Description
 
 ### Added
 
+- 2026-12-03 — **Fresh-Eyes agent pass: `enterprise-architect` 2.0.0 to the P5 agent standard (#1543, PR #1549, into `fresh-eyes/agent-pass`; D049).**
+  - **Agent:** a trigger-surface description; 13 `produces` entries in execution order; `domain: architecture`; `status: stable`; seams with domain-modeler (who chooses the context-map patterns), data-architect, platform-engineer and backend-engineer; a new Behavioral Directives index of 22 bullets, each verified; several out-of-date lines corrected.
+  - **Acceptance test:** new, written by a separate subagent. A lean product's container diagram must stay one modular monolith with one schema per module, and keep business logic out of the gateway, despite stakeholder requests. It passes.
+  - **Progress:** 8 of 13 agents now carry the P5 fields.
 - 2026-12-03 — **Fresh-Eyes agent pass: `requirements-analyst` 2.0.0 to the P5 agent standard (#1542, PR #1548, into `fresh-eyes/agent-pass`; D049).**
   - **Agent:** a trigger-surface description covering Ideate and Customer Validation; 20 `produces` entries in execution order; `domain: discovery`; `status: stable`; seams with product-strategist (requirements-analyst alone claims the persona, JTBD and impact-map artifacts), test-strategist and ux-architect; a new Behavioral Directives index of 21 bullets, each verified against its skill, with no citation defects.
   - **Acceptance test:** new, written by a separate subagent. In a MoSCoW scenario where stakeholders want everything as a Must and a 60% Must ceiling, it checks the workaround rule, a contingency in cut order, and Won't-this-time with a look-again point. It passes.
