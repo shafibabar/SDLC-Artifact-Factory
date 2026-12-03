@@ -38,7 +38,7 @@ A whole-repo traversal to find refactor ideas. It looks at the components **as t
 | 02–08 | Skills by domain | depth | superseded — each Phase C wave writes its own findings file | — |
 | 09 | Agents + commands + hooks + repo-root scripts + schemas | depth/usage | done (2026-12-03) | [09-agents-commands-hooks.md](09-agents-commands-hooks.md) |
 | 10 | Maintainability | maintainability | done (2026-12-03) | [10-maintainability.md](10-maintainability.md) |
-| 11 | Portability | portability | pending | 11-portability.md |
+| 11 | Portability | portability | done (2026-12-03) | [11-portability.md](11-portability.md) |
 | 12 | Synthesis: ranked backlog + P5–P9 re-plan | all | pending | 12-synthesis.md |
 | 13 | Proposal: product state and approvals (#1251, #1253) | usage | approved 2026-10-12 (all recommendations); built, merged #1284 | [13-proposal-product-state.md](13-proposal-product-state.md) |
 | 14 | Proposal: scale output to the product (#1257) | usage | approved 2026-10-12 (all recommendations); built | [14-proposal-output-scaling.md](14-proposal-output-scaling.md) |
