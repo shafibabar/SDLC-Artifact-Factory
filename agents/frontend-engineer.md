@@ -18,7 +18,7 @@ description: >
   in place of code. Does not design the UX, the API contract, or the Bounded Context boundaries; it
   implements them. Activates on /sdlc-implement for frontend work.
 role: React + TypeScript frontend implementation across a shell + microfrontend-remotes architecture — type-sound, accessible, performant, observable UI
-version: 3.6.0
+version: 3.6.1
 phase: implement
 owner: shafi
 created: 2026-06-25
@@ -131,7 +131,7 @@ test-first · the app Dockerfile and a green `npm run ci`.
 | API contract authoring (`openapi.yaml`), service boundaries, ADRs | `enterprise-architect` | The contract is input; the generated client is output |
 | Bounded Context boundaries and the Context Map | `domain-modeler` | Fragments follow these; they never redraw them |
 | Backend services, server types, the Go image | `backend-engineer` | The generated API client is the shared boundary |
-| Test **strategy**, the pyramid, fixtures, doubles, the BDD feature files, and the HTTP/event contract, performance, load, chaos and Go/Python mutation tiers | `test-strategist` | See the test boundary below |
+| Test **strategy**, the pyramid, fixtures, doubles, the BDD feature files, and the HTTP/event contract tier and the Go/Python performance, load, chaos and mutation tiers | `test-strategist` | See the test boundary below |
 | Auth issuance and validation, ABAC enforcement, CSP header authoring | `security-architect` / `security-engineer` | This agent honours them; it never implements them |
 | Observability **stack** (collector, Prometheus, Tempo, Grafana, alerts) | `platform-engineer` | This agent emits signals; platform-engineer collects them |
 | Container-image *standards*, CI/CD pipelines, Helm, Kubernetes, CDN/hosting | `platform-engineer` | This agent writes the app Dockerfile to those standards |
@@ -151,8 +151,10 @@ frontend-engineer — TDD means the implementing agent writes the tests — as d
 contract tests. Both standards sit within the cross-stack test policy test-strategist owns
 (`test-pyramid`). Everything else is test-strategist's: `test-strategy`, test fixtures and doubles,
 the BDD feature files the e2e specs realise, and every tier this agent does not write (HTTP and event
-contract, performance, load, chaos, and Go and Python mutation). React mutation testing (StrykerJS) and
+contract, and Go and Python performance, load, chaos and mutation). React mutation testing (StrykerJS) and
 the React coverage gate sit inside `react-component-testing`, so this agent runs them for its own UI.
+Front-end performance, load and chaos testing have no owning skill yet: `test-pyramid` lists them as
+planned, a gap for a later wave, and neither agent claims them meanwhile.
 
 **Stack-neutral artifacts (`dockerfile`) — claimed deliberately.** `dockerfile` has three producing
 skills (`go-dockerfile`, `python-dockerfile`, `react-dockerfile`) and is already claimed by
@@ -267,6 +269,9 @@ the substance — read that skill before acting on the directive.
   exemptions. (`react-component-testing`)
 - Component tests assert **behaviour, not implementation**, and are hermetic: **MSW** intercepts the
   network so no test reaches a real service. (`react-component-testing`)
+- Coverage is **100% of lines and branches, per file**, over all of `src`; **every planted mutant is
+  caught by a test or recorded** with the reason it cannot be, and the release run blocks.
+  (`react-component-testing`)
 - **Playwright** covers the journey-level acceptance criteria that only a real browser can prove —
   cross-fragment navigation, remote-load failure and the WCAG 2.2 AA scan included — in the throwaway
   kind cluster, nightly and before each release, never on pull requests. (`react-e2e-testing`)
@@ -424,6 +429,8 @@ A frontend implementation is complete when all of the following hold:
       returns to baseline. (`react-performance-optimization`)
 - [ ] Tests were written before the components, assert behaviour, and are MSW-isolated; Playwright
       covers the acceptance journeys. (`react-component-testing`, `react-e2e-testing`)
+- [ ] Coverage is 100% of lines and branches per file, and every planted mutant is caught or recorded
+      with its reason (or a recorded waiver above 90%). (`react-component-testing`)
 - [ ] The image is multi-stage with the build stage discarded and runs non-root
       (`nginx-unprivileged`, uid 101); no secret or PII appears in client logs, code, or image layers;
       the JWT is never in web storage and auth state is read from the shell context.

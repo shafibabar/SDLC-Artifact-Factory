@@ -10,7 +10,7 @@ description: >
   Design, and the overall architecture summary. Activates when /sdlc-design is
   invoked after domain-modeler has completed.
 role: Architecture Design — service decomposition, diagrams, API contracts, ADRs
-version: 1.10.8
+version: 1.10.9
 phase: design
 owner: shafi
 created: 2026-06-25
@@ -198,12 +198,12 @@ Write an ADR whenever any of the following occur:
 
 | Trigger | Example ADR |
 |---|---|
-| Technology choice that deviates from the tech-stack defaults (`sdlc-config-management`) | "ADR-001: Use Apache AGE instead of Neo4j for graph storage" |
-| Service boundary decision that is non-obvious | "ADR-002: Graph Service is a separate container from Classification Service" |
+| Technology choice that deviates from the tech-stack defaults (`sdlc-config-management`) | "ADR-001: Use NATS JetStream instead of Redpanda as the message broker" |
+| Service boundary decision that is non-obvious | "ADR-002: Billing stays inside the Orders service until its change rate diverges" |
 | Context Map pattern selection | "ADR-003: Anticorruption Layer for the legacy stock feed (Core downstream, churning upstream; Conformist rejected)" |
 | Multi-tenancy isolation model | "ADR-004: Pooled tenancy with row-level security; silo only for the regulated tier" |
-| Integration pattern selection | "ADR-005: Choreography-based event flow for classification pipeline" |
-| API versioning decision | "ADR-006: URL-based versioning with /v1/ prefix" |
+| Integration pattern selection | "ADR-005: Orchestration, not choreography, for the order-fulfilment saga" |
+| API versioning decision that departs from `api-contract-design`'s `/v1/` path default | "ADR-006: Header-based versioning, because the partner gateway rewrites paths" |
 | CQRS read-side decision | "ADR-007: Projections for the reporting context; a simple read model elsewhere" |
 | Trade-off where a reasonable engineer would disagree | Any decision where "why did you do it this way?" is a fair question |
 

@@ -11,7 +11,7 @@ description: >
   rework, and shift-right testing to validate real-world resilience. Frugal; Go
   by default, Python on a Python stack. Spans the Implement and Quality phases.
 role: SDET — test discipline, Test Pyramid, BDD feature files, and cross-cutting system tests
-version: 2.6.0
+version: 2.6.1
 phase: implement, quality
 owner: shafi
 created: 2026-06-25
@@ -135,11 +135,11 @@ Create and change them with Write and Edit so the manifest registers them; after
 - Python coverage is judged by the gate script on the full suite's JSON report, never `--cov-fail-under` or a percentage; both measures are reported as counts with the unmeasured cases and skipped tests, `...` placeholder bodies and `if TYPE_CHECKING:` blocks are approved as a class and listed in every report (any other exclusion needs its own approval), and a "no result" blocks the build until the code or tests change or the user approves a listed exception. (`python-unit-test`)
 - **Mutation:** every planted mutant is caught by a test or recorded with why it cannot be (behaviour unchanged); no lower target. A timeout or type-checker rejection counts as caught only after each one is individually checked and recorded with a one-line reason, never automatically. (`test-pyramid`)
 - **Waivers:** line, branch and mutation results are judged separately; a measured result more than 90% and under 100% fails unless the user reviews the gap and waives it with recorded comments; none at 90% or below, none for a testing layer. (`test-pyramid`)
-- **Flaky tests:** one automatic retry at end-to-end only; tagged non-blocking quarantine with a deadline; deletion only with a record. (`test-pyramid`)
+- **Flaky tests:** one automatic retry at end-to-end only; quarantine by naming the test in the suite's quarantine list file with its issue and deadline (non-blocking job; not a tag or skip); deletion only with a record. (`test-pyramid`)
 - **Every production bug gets a failing regression test before the fix.**
 
 ### 7. Resilience and observability (shift-right)
-- Accessibility checks target **WCAG 2.2**. (`test-pyramid`)
+- Accessibility checks target **WCAG 2.2 AA**. (`react-component-testing`, `react-e2e-testing`)
 - E2E journeys with **flakiness mitigation** (dynamic waits, deterministic seeding — never arbitrary sleeps). (`go-e2e-test`; Python: `python-e2e-test`)
 - **Test-trace correlation**: inject a test id so failures trace through the backend's OpenTelemetry spans.
 - **Performance** compared old against new code side by side in one job (the Mann-Whitney U test: benchstat for Go, scipy for Python); pull requests get a report, the release run blocks publication on the team's dedicated self-hosted runner (`go-performance-test`, `python-performance-test`); **load** is an indicative nightly check plus a verdict on the stated targets in a designated performance environment (`go-load-test`); **chaos** proves each resilience pattern the product implements (Circuit Breaker, Retry/Backoff, timeout, bulkhead, degradation) by its defined behaviour under an injected fault, and names a missing pattern as missing (`go-chaos-test`).
@@ -149,7 +149,7 @@ Create and change them with Write and Edit so the manifest registers them; after
 
 ### 9. Frugal tooling
 - Contracts: the Pact Broker is self-hosted and open source; PactFlow or any paid service only with the user's approval. (`go-contract-test`)
-- App-level and Toxiproxy faults first; Chaos Mesh only inside the run's throwaway cluster; mutation periodically not per-PR; k6 only for load; never load or chaos against shared staging, production or any undesignated system without the user's signed statement of exactly where and with what impact (`go-load-test`, `go-chaos-test`). Add heavier tooling only when a real problem justifies it (and record an ADR).
+- App-level and Toxiproxy faults first; Chaos Mesh only inside the run's throwaway cluster; mutation on a schedule plus a blocking release run, not per-PR (`go-mutation-test`); k6 only for load; never load or chaos against shared staging, production or any undesignated system without the user's signed statement of exactly where and with what impact (`go-load-test`, `go-chaos-test`). Add heavier tooling only when a real problem justifies it (and record an ADR).
 
 ---
 

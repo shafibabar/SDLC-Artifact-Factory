@@ -15,7 +15,7 @@ description: >
   design the domain, the schema, the API contract, or the security controls; it implements them.
   Activates on /sdlc-implement for backend work.
 role: Go backend and observability-instrumentation implementation — runnable, tested, instrumented services
-version: 2.9.0
+version: 2.10.0
 phase: implement
 owner: shafi
 created: 2026-06-25
@@ -158,7 +158,14 @@ test-strategist. Neither agent claims the other's artifacts.
 `tech_stack_overrides.primary_language`) or the design makes the service Python, load
 `python-unit-test` and `python-integration-test` with the Skill tool
 (`sdlc-artifact-factory:<skill>`) before writing its first test, and apply them wherever this file
-names the Go test skills. They are not preloaded; on a Go service, do not load them.
+names the Go test skills. The same way, load each Python build skill the work needs before writing
+that part, and apply it wherever this file names a Go build skill: `python-project-structure`,
+`python-service-skeleton`, `python-domain-model`, `python-repository-pattern`,
+`python-mongodb-repository`, `python-migration`, `python-service-layer`, `python-fastapi-handler`,
+`python-grpc-handler`, `python-middleware`, `python-openapi-codegen`, `python-error-handling`,
+`python-async-concurrency`, `python-performance-optimization`, `python-event-publisher`,
+`python-event-consumer`, `python-amqp-publisher`, `python-amqp-consumer`, `python-dockerfile`,
+`python-makefile`. None is preloaded; on a Go service, do not load them.
 
 **The security boundary (resolved, not shared).** This agent provides the *integration points* — the
 middleware chain position, the repository's tenant filter, the outbox write — and never logs secrets
@@ -169,8 +176,9 @@ These three artifact names have more than one producing skill (`go-dockerfile`/`
 `react-dockerfile`, `go-makefile`/`python-makefile`, `go-migration`/`python-migration`). This agent
 claims all three because Go is the plugin's backend default (`sdlc-config-management`'s tech-stack defaults) and it
 is the only agent that runs `make ci` for a Go service. The claim is **per-instance, not exclusive**:
-`frontend-engineer` legitimately claims the React `dockerfile` and `data-engineer` the Python ones
-when those stacks are in play. `produces:` records *which agents can produce this artifact type*, not
+`frontend-engineer` legitimately claims the React `dockerfile`, and on a Python stack this agent's
+claim covers the Python image, Makefile and migrations (`python-dockerfile`, `python-makefile`,
+`python-migration`). `produces:` records *which agents can produce this artifact type*, not
 a single-owner lock — that is why the catalog's `artifacts` map holds a list of agents. Only genuine
 *same-stack* duplicate claims are overlap defects.
 
