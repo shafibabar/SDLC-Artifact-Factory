@@ -10,6 +10,13 @@ Format: [Semantic Version] — Date — Description
 
 ### Added
 
+- 2026-12-03 — **Fix: the methodology check no longer blocks a correct lean Event Storming board (#1552, PR #1557).** `methodology-review` 1.3.0 is aligned with the rebuilt skills and D047/D048. It adds no new rules; every check names the artifact type or Event Storming level it is judged on and the skill that holds it:
+  - **Event Storming:** per-level checks; no Commands or Aggregates expected in a Big Picture; boundaries are candidates; an assumed card needs only its label.
+  - **TDD:** `tdd-gate` checks existence only; Go, Python and TypeScript; coverage per `test-pyramid`.
+  - **BDD:** story and criterion tags; pytest-bdd accepted.
+  - **SOLID:** Python added.
+  - **Proof with the real hook prompt:** a correct lean Big Picture went from blocked 3/3 to passing 3/3, and a flawed one is still blocked 3/3.
+  - **`event-storming-facilitation` 3.0.2:** the example's events are renamed to the past tense and its interchangeable words are listed as candidate synonyms; every agent-run answer now says what the wall can't claim and that a real session would confirm or replace it. Evals pass (run 3: 4/4, delta +1.00).
 - 2026-12-03 — **Fresh-Eyes agent pass merged to `main` (#1539, PR #1555, approved by the product owner).** It brings #1540–#1545 to `main` (entries below). 9 of 13 agents are now at the P5 standard. Next: #1552.
 - 2026-12-03 — **Fresh-Eyes agent pass close-out (#1545, parent #1539; D049).**
   - **Result:** 9 of 13 agents now meet the P5 standard (test-strategist, requirements-analyst, enterprise-architect and domain-modeler added in this pass), each with a passing acceptance test.
