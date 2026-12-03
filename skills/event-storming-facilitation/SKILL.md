@@ -16,7 +16,7 @@ description: >
   domain from documents or in a workshop, when /sdlc-design or
   /sdlc-event-storm runs, or when asked to "event storm" a product. Used by
   domain-modeler.
-version: 3.0.1
+version: 3.0.2
 phase: design
 owner: domain-modeler
 created: 2026-06-25
@@ -49,7 +49,7 @@ The domain-modeler usually runs Design with nobody else in the room, so the norm
 3. **Ask for the unhappy paths:** "what goes wrong here?", "what if nobody acts?". Then run the timeline backwards from the end to find missing events.
 4. **Hotspots become open questions for the product owner** at the domain-modeler's review gate, each with the assumption used meanwhile. None is marked resolved without an answer.
 
-**What it can't claim:** shared understanding, resolved disagreements, or knowledge no document contains. A real session stays optional. When held, it replaces the assumptions it confirms. Procedure in full: `./references/agent-run-mode.md`.
+**What it can't claim:** shared understanding, resolved disagreements, or knowledge no document contains. A real session stays optional. When held, it replaces the assumptions it confirms. **Say both on the wall and in the reply**, even when nobody is available: what this agent-run wall can't claim, and that a session with the people who do the work, held whenever they can be found, would confirm or replace it. Procedure in full: `./references/agent-run-mode.md`.
 
 ## 2. Pick the Format from the Question
 
