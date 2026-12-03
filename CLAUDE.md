@@ -110,7 +110,7 @@ scripts/arch/migrate-skill-layout.py  Moves a skill's files into the folder spec
 evals/<skill>/<case>/             Per-skill eval suites for `claude plugin eval` (prompt.md + graders/) — at the ROOT, never inside skills/
 tests/run-skill-evals.sh          Runs one skill's evals and applies the verdict: all cases pass AND positive delta vs the no-plugin baseline
 scripts/record-eval-run.py        Called by the eval runner: posts each run to the issue named by the `issue-<number>-…` branch (started, then the result) — never changes the verdict
-discovery/fresh-eyes/             Fresh-Eyes campaign findings + resume pointer (on branch discovery/fresh-eyes)
+discovery/fresh-eyes/             Fresh-Eyes campaign findings + resume pointer (on main)
 scripts/arch/build-catalog.py     Derives generated/catalog.json from component frontmatter (Arch Review P3)
 generated/catalog.json            The derived component catalog — committed, deterministic, gated on staleness
 scripts/lint-all.sh               The governance gate — run by tests/run-smoke-tests.sh (arch) and .github/workflows/governance.yml
