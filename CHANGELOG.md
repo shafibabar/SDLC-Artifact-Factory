@@ -8,6 +8,10 @@ Format: [Semantic Version] — Date — Description
 
 ## [Unreleased]
 
+### Added (2026-12-03: Fresh-Eyes discovery passes 09 to 12, #1564, PR #1565)
+
+- Discovery findings for agents, commands, hooks, scripts and schemas (pass 09), maintainability (10), portability (11), and the synthesis with seven work packages and the Architecture Review re-plan (12), under `discovery/fresh-eyes/`. Findings only; nothing outside `discovery/` was changed apart from this entry.
+
 ### Added
 
 - 2026-12-03 — **Small skill inconsistencies fixed (#1554, PR #1559).**

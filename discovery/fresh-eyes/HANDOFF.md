@@ -37,8 +37,8 @@ All 24 testing skills are rebuilt and on `main`. The close-out (#1503, PR #1532,
 
 ## Next steps
 
-1. The Fresh-Eyes synthesis decides whether the paused Architecture Review campaign continues.
-2. Open follow-up, any time: #1553 (artifact names).
+1. Passes 09 to 12 are done (#1564, PR #1565). Read `12-synthesis.md`: the product owner decides D1 to D6 there.
+2. Every work package in it needs its own "go". #1553 sits in package 3 and #1208 in package 4.
 
 ## Moving to a new machine (2026-12-03)
 
