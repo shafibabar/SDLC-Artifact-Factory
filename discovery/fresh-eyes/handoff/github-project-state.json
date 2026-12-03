@@ -1,11 +1,5 @@
 {
-  "current_plan": {
-    "issue_number": 1450,
-    "issue_id": "I_kwDOS_2DcM8AAAABiShkcw",
-    "title": "Fresh-Eyes Phase C \u2014 Wave 3: testing (24 skills)",
-    "item_id": "PVTI_lAHOA4gFKc4Bbj6QzhLp2xo",
-    "status": "in_progress"
-  },
+  "current_plan": null,
   "draft": {
     "next_id": 1,
     "rows": {}
@@ -1844,6 +1838,66 @@
       "item_id": "PVTI_lAHOA4gFKc4Bbj6QzhMVaQg",
       "title": "Wave 3: Python coverage gate lists test-support code (D048, option B); re-evaluate python-unit-test",
       "sequence": ""
+    },
+    "1510": {
+      "id": "I_kwDOS_2DcM8AAAABjH_B4w",
+      "item_id": "PVTI_lAHOA4gFKc4Bbj6QzhMd1Vw",
+      "title": "Wave 3 pipeline 3: every script and test runs on both macOS and Linux",
+      "sequence": ""
+    },
+    "1512": {
+      "id": "I_kwDOS_2DcM8AAAABjJ43fA",
+      "item_id": "PVTI_lAHOA4gFKc4Bbj6QzhMfur4",
+      "title": "Wave 3 pipeline 4: no check may fail on a closed pipe (grep -q under pipefail)",
+      "sequence": ""
+    },
+    "1514": {
+      "id": "I_kwDOS_2DcM8AAAABjKVAzA",
+      "item_id": "PVTI_lAHOA4gFKc4Bbj6QzhMgJQc",
+      "title": "Wave 3 follow-up: go-contract-test, sign-in during Pact provider verification",
+      "sequence": ""
+    },
+    "1518": {
+      "id": "I_kwDOS_2DcM8AAAABjMTyjw",
+      "item_id": "PVTI_lAHOA4gFKc4Bbj6QzhMiE30",
+      "title": "Wave 3 follow-up: beta-program-design says its rules aloud (failed eval re-run on #1512)",
+      "sequence": ""
+    },
+    "1540": {
+      "id": "I_kwDOS_2DcM8AAAABkuoQBQ",
+      "item_id": "PVTI_lAHOA4gFKc4Bbj6QzhN-RMA",
+      "title": "Agent pass: fix out-of-date agent and command lines, Python ownership, P5 records",
+      "sequence": "1"
+    },
+    "1541": {
+      "id": "I_kwDOS_2DcM8AAAABkuoXAw",
+      "item_id": "PVTI_lAHOA4gFKc4Bbj6QzhN-RSQ",
+      "title": "Agent pass: test-strategist to the P5 agent standard",
+      "sequence": "2"
+    },
+    "1542": {
+      "id": "I_kwDOS_2DcM8AAAABkuoctw",
+      "item_id": "PVTI_lAHOA4gFKc4Bbj6QzhN-RX0",
+      "title": "Agent pass: requirements-analyst to the P5 agent standard",
+      "sequence": "3"
+    },
+    "1543": {
+      "id": "I_kwDOS_2DcM8AAAABkuoh5w",
+      "item_id": "PVTI_lAHOA4gFKc4Bbj6QzhN-Rc4",
+      "title": "Agent pass: enterprise-architect to the P5 agent standard",
+      "sequence": "4"
+    },
+    "1544": {
+      "id": "I_kwDOS_2DcM8AAAABkuonTg",
+      "item_id": "PVTI_lAHOA4gFKc4Bbj6QzhN-RhI",
+      "title": "Agent pass: domain-modeler to the P5 agent standard",
+      "sequence": "5"
+    },
+    "1545": {
+      "id": "I_kwDOS_2DcM8AAAABkuos-w",
+      "item_id": "PVTI_lAHOA4gFKc4Bbj6QzhN-RmM",
+      "title": "Agent pass: close-out (records, catalog, PR to main)",
+      "sequence": "6"
     }
   },
   "executions": {
@@ -3562,8 +3616,182 @@
     "1489": {
       "branch": "issue-1489-wave-3-skill-go-contract-test-research-grounded-re",
       "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/1506",
-      "status": "in_progress",
+      "status": "done",
       "base": "fresh-eyes/wave-3-testing"
+    },
+    "1510": {
+      "branch": "issue-1510-wave-3-pipeline-3-every-script-and-test-runs-on-bo",
+      "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/1511",
+      "status": "done",
+      "base": "fresh-eyes/wave-3-testing"
+    },
+    "1512": {
+      "branch": "issue-1512-wave-3-pipeline-4-no-check-may-fail-on-a-closed-pi",
+      "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/1513",
+      "status": "done",
+      "base": "fresh-eyes/wave-3-testing"
+    },
+    "1514": {
+      "branch": "issue-1514-wave-3-follow-up-go-contract-test-sign-in-during-p",
+      "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/1515",
+      "status": "done",
+      "base": "fresh-eyes/wave-3-testing"
+    },
+    "1490": {
+      "branch": "issue-1490-wave-3-skill-python-contract-test-research-grounde",
+      "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/1516",
+      "status": "done",
+      "base": "fresh-eyes/wave-3-testing"
+    },
+    "1491": {
+      "branch": "issue-1491-wave-3-skill-go-e2e-test-research-grounded-rebuild",
+      "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/1517",
+      "status": "done",
+      "base": "fresh-eyes/wave-3-testing"
+    },
+    "1518": {
+      "branch": "issue-1518-wave-3-follow-up-beta-program-design-says-its-rule",
+      "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/1519",
+      "status": "done",
+      "base": "fresh-eyes/wave-3-testing"
+    },
+    "1492": {
+      "branch": "issue-1492-wave-3-skill-python-e2e-test-research-grounded-reb",
+      "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/1520",
+      "status": "done",
+      "base": "fresh-eyes/wave-3-testing"
+    },
+    "1493": {
+      "branch": "issue-1493-wave-3-skill-go-load-test-research-grounded-rebuil",
+      "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/1521",
+      "status": "done",
+      "base": "fresh-eyes/wave-3-testing"
+    },
+    "1494": {
+      "branch": "issue-1494-wave-3-skill-python-load-test-research-grounded-re",
+      "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/1522",
+      "status": "done",
+      "base": "fresh-eyes/wave-3-testing"
+    },
+    "1495": {
+      "branch": "issue-1495-wave-3-skill-go-chaos-test-research-grounded-rebui",
+      "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/1523",
+      "status": "done",
+      "base": "fresh-eyes/wave-3-testing"
+    },
+    "1496": {
+      "branch": "issue-1496-wave-3-skill-python-chaos-test-research-grounded-r",
+      "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/1524",
+      "status": "done",
+      "base": "fresh-eyes/wave-3-testing"
+    },
+    "1497": {
+      "branch": "issue-1497-wave-3-skill-go-mutation-test-research-grounded-re",
+      "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/1525",
+      "status": "done",
+      "base": "fresh-eyes/wave-3-testing"
+    },
+    "1498": {
+      "branch": "issue-1498-wave-3-skill-python-mutation-test-research-grounde",
+      "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/1526",
+      "status": "done",
+      "base": "fresh-eyes/wave-3-testing"
+    },
+    "1499": {
+      "branch": "issue-1499-wave-3-skill-go-performance-test-research-grounded",
+      "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/1527",
+      "status": "done",
+      "base": "fresh-eyes/wave-3-testing"
+    },
+    "1500": {
+      "branch": "issue-1500-wave-3-skill-python-performance-test-research-grou",
+      "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/1528",
+      "status": "done",
+      "base": "fresh-eyes/wave-3-testing"
+    },
+    "1501": {
+      "branch": "issue-1501-wave-3-skill-react-component-testing-research-grou",
+      "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/1529",
+      "status": "done",
+      "base": "fresh-eyes/wave-3-testing"
+    },
+    "1502": {
+      "branch": "issue-1502-wave-3-skill-react-e2e-testing-research-grounded-r",
+      "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/1530",
+      "status": "done",
+      "base": "fresh-eyes/wave-3-testing"
+    },
+    "1507": {
+      "branch": "issue-1507-wave-3-python-coverage-gate-lists-test-support-cod",
+      "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/1531",
+      "status": "done",
+      "base": "fresh-eyes/wave-3-testing"
+    },
+    "1503": {
+      "branch": "issue-1503-wave-3-close-out-recorded-follow-ups-agents-catalo",
+      "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/1532",
+      "status": "done",
+      "base": "fresh-eyes/wave-3-testing"
+    },
+    "1533": {
+      "branch": "issue-1533-wave-3-follow-up-python-unit-test-evals-do-not-bea",
+      "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/1536",
+      "status": "done",
+      "base": "fresh-eyes/wave-3-testing"
+    },
+    "1534": {
+      "branch": "issue-1534-wave-3-follow-up-test-pyramid-case-lean-plotkeeper",
+      "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/1537",
+      "status": "done",
+      "base": "fresh-eyes/wave-3-testing"
+    },
+    "1540": {
+      "branch": "issue-1540-agent-pass-fix-out-of-date-agent-and-command-lines",
+      "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/1546",
+      "status": "done",
+      "base": "fresh-eyes/agent-pass"
+    },
+    "1541": {
+      "branch": "issue-1541-agent-pass-test-strategist-to-the-p5-agent-standar",
+      "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/1547",
+      "status": "done",
+      "base": "fresh-eyes/agent-pass"
+    },
+    "1542": {
+      "branch": "issue-1542-agent-pass-requirements-analyst-to-the-p5-agent-st",
+      "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/1548",
+      "status": "done",
+      "base": "fresh-eyes/agent-pass"
+    },
+    "1543": {
+      "branch": "issue-1543-agent-pass-enterprise-architect-to-the-p5-agent-st",
+      "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/1549",
+      "status": "done",
+      "base": "fresh-eyes/agent-pass"
+    },
+    "1544": {
+      "branch": "issue-1544-agent-pass-domain-modeler-to-the-p5-agent-standard",
+      "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/1550",
+      "status": "done",
+      "base": "fresh-eyes/agent-pass"
+    },
+    "1545": {
+      "branch": "issue-1545-agent-pass-close-out-records-catalog-pr-to-main",
+      "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/1551",
+      "status": "done",
+      "base": "fresh-eyes/agent-pass"
+    },
+    "1552": {
+      "branch": "issue-1552-fix-methodology-review-event-storming-checks-contr",
+      "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/1557",
+      "status": "done",
+      "base": null
+    },
+    "1554": {
+      "branch": "issue-1554-small-skill-inconsistencies-found-in-the-agent-pas",
+      "pr_url": "https://github.com/shafibabar/SDLC-Artifact-Factory/pull/1559",
+      "status": "done",
+      "base": null
     }
   }
 }
