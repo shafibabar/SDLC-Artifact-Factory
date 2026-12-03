@@ -2411,7 +2411,7 @@
         "created": "2026-06-24",
         "domain": "discovery",
         "file": "agents/requirements-analyst.md",
-        "has_acceptance_test": false,
+        "has_acceptance_test": true,
         "name": "requirements-analyst",
         "phase": "ideate, customer-validation",
         "produces": [
@@ -11723,7 +11723,7 @@
     "unresolved_skill_related": 0
   },
   "coverage": {
-    "agents_with_acceptance_test": 7,
+    "agents_with_acceptance_test": 8,
     "agents_with_domain": 7,
     "agents_with_produces": 7,
     "agents_with_status": 7,
