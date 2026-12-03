@@ -1,9 +1,9 @@
 # Cold start: Fresh-Eyes after Wave 3 and the agent pass, both merged to `main` (2026-12-03)
 
-All 24 testing skills are rebuilt and merged into branch `fresh-eyes/wave-3-testing`. The close-out (#1503, PR #1532, merged into the wave branch 2026-12-02) applied every cross-skill follow-up and re-ran the evals; follow-ups #1533 and #1534 were done the same day. **The product owner approved the wave, and PR #1535 merged it to `main` on 2026-12-03** (merge commit `e4271a7`). The branch `fresh-eyes/wave-3-testing` is kept for reference.
+All 24 testing skills are rebuilt and on `main`. The close-out (#1503, PR #1532, merged into the wave branch 2026-12-02) applied every cross-skill follow-up and re-ran the evals; follow-ups #1533 and #1534 were done the same day. **The product owner approved the wave, and PR #1535 merged it to `main` on 2026-12-03** (merge commit `e4271a7`). All work branches, including `fresh-eyes/wave-3-testing` and `fresh-eyes/agent-pass`, were deleted locally and on GitHub on 2026-12-03 after checking that each was fully merged into `main`.
 
 **Agent pass (2026-12-03, parent #1539, decisions D049):**
-- All six sub-issues are done on branch `fresh-eyes/agent-pass`:
+- All six sub-issues are done and on `main`:
   - #1540 fixed the out-of-date lines in 8 agents and 2 commands; backend-engineer now owns Python services.
   - #1541–#1544 brought test-strategist, requirements-analyst, enterprise-architect and domain-modeler to the P5 standard, each with an acceptance test that passes.
   - #1545 is the close-out.
@@ -17,7 +17,7 @@ All 24 testing skills are rebuilt and merged into branch `fresh-eyes/wave-3-test
 | What | Where |
 |---|---|
 | Parent issue (decisions, check-ins, follow-ups in its comments) | #1450 |
-| All finished Wave 3 work | `main` (merged from `fresh-eyes/wave-3-testing`, PR #1535) |
+| All finished Wave 3 work | `main` (PR #1535) |
 | Decisions (authoritative, with every follow-up) | `.sdlc-memory/tree/self/decisions/D048.md` on that branch |
 | Audit findings | `discovery/fresh-eyes/wave-3-findings.md` and `wave-3/` on that branch |
 | Finished rebuild: `go-contract-test` | #1489, PR #1506, merged into the wave branch. The research notes from its interrupted first attempt are kept in `discovery/fresh-eyes/handoff/go-contract-test-notes.md`; its sections 11 and 12 are superseded by the decisions of 2026-11-28 in D048. |
@@ -39,6 +39,14 @@ All 24 testing skills are rebuilt and merged into branch `fresh-eyes/wave-3-test
 
 1. The Fresh-Eyes synthesis decides whether the paused Architecture Review campaign continues.
 2. Open follow-up, any time: #1553 (artifact names).
+
+## Moving to a new machine (2026-12-03)
+
+- **Code:** everything is on `main` on GitHub. No other branch exists, locally or remotely.
+- **Board tooling state:** it is gitignored, so restore it with `cp discovery/fresh-eyes/handoff/github-project-state.json scripts/github-project/.state.json`. The snapshot was refreshed on 2026-12-03 and has no active plan.
+- **Memory engine:** `.sdlc-memory/` holds the search index. Its tree files are in git, but the `.venv` and index database are local; run `bash scripts/memory/bootstrap.sh` once to rebuild them. The old machine's install had failed, so search fell back to keyword matching.
+- **Claude Code auto-memory:** the user-level memory folder (`~/.team-claude/projects/<this repo>/memory/`) is not in this repository. Copy it across to keep the working notes, or start fresh; the essentials are in this file and CLAUDE.md.
+- **Sanity check:** run `bash scripts/lint-all.sh`; it should exit 0.
 
 ## How the work is run (product owner's working preferences)
 

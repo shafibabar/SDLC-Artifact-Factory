@@ -251,6 +251,7 @@
       "_warning": "P5 IS OPEN. Its integration branch was merged to main at 5 of 15 children \u2014 an INTERIM close-out, not a parent completion. Do NOT read the merged branch, the CHANGELOG entry, or the README banner as 'P5 done'. 4 of the 13 agents still lack the P5 standard (data-engineer, security-architect, security-engineer, ux-architect); data-architect was done after the interim merge (6ce0568), and four more by the Fresh-Eyes agent pass (#1539, D049).",
       "parent_issue": "#1208",
       "integration_branch": "arch-review/p5-agent-refactor",
+      "integration_branch_status": "Deleted from local and remote on 2026-12-03 (fully merged into main; nothing lost). A resumed P5 cuts a fresh integration branch from main.",
       "interim_closeout_child": "#1219",
       "children_done": 6,
       "est_children": 15,

@@ -72,7 +72,7 @@ Make artifact frontmatter `summary` REQUIRED everywhere, then merge to main. Fin
 - 105 artifact-frontmatter templates in 89 skill files: 42 in SKILL.md, 45 in references/, 1 in assets/. Detect them with `_scan_frontmatter_block` in `scripts/lint-duplication.py` (name-first block with ≥3 of version/phase/owner/created). Shapes vary, e.g. vision-statement's has no `owner`.
 - Also: the 10 `skills/*/scripts/scaffold-*.sh` (emit frontmatter) and `validate-*.sh` (check fields), with their tests in `tests/scripts/`. `scripts/validate-artifact-structure.sh` REQUIRED gets `summary` again, and its test fixture changes. Add `summary` to `ARTIFACT_FM_MANDATED_KEYS` in `lint-duplication.py`. Update CLAUDE.md § Artifact Standards (6 fields), README, `skills/memory-recall` (required again), and the `schemas/sdlc-manifest` check if relevant.
 - Then: version bumps (MINOR), rebuild the catalog, `scripts/lint-all.sh`, `tests/run-smoke-tests.sh scripts schemas arch`, CHANGELOG, push main.
-- Work in a separate worktree off `main` (the primary worktree is on `discovery/fresh-eyes`).
+- Work in a separate worktree off `main` (the `discovery/fresh-eyes` branch is retired).
 
 ## Dogfood defects filed (2026-10-12)
 
