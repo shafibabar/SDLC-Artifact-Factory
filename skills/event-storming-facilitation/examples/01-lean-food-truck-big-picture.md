@@ -45,10 +45,10 @@ traces-to: [strategy/vision.md, ideate/personas.md, ideate/job-stories.md]
 | 3 | PreorderPlaced | Priya | Ordering | job-stories J2 |
 | 4 | PaymentTaken | Payment Provider | Ordering | vision |
 | 5 | PaymentFailed | Payment Provider | Ordering | *assumed* |
-| 6 | ItemSoldOut | Mo | Ordering | job-stories J4 |
+| 6 | ItemMarkedSoldOut | Mo | Ordering | job-stories J4 |
 | 7 | PreorderRefunded | Payment Provider | Ordering | job-stories J4 |
 | 8 | **CookingStarted** | Mo | Kitchen | personas (Mo) |
-| 9 | OrderReady | Mo | Kitchen | job-stories J3 |
+| 9 | OrderMarkedReady | Mo | Kitchen | job-stories J3 |
 | 10 | ReadyTextSent | Messaging service | Kitchen | job-stories J3 |
 | 11 | OrderCollected | Priya | Kitchen | job-stories J5 |
 | 12 | OrderAbandoned | — | Kitchen | *assumed* |
@@ -79,7 +79,9 @@ traces-to: [strategy/vision.md, ideate/personas.md, ideate/job-stories.md]
 
 ## Words Found
 
-order (two meanings, see candidates), pickup slot, ticket, batch, ready text
+order (two meanings, one per candidate: a homonym, not a synonym), pickup slot, ticket, batch, ready text
+
+Candidate synonyms, for the product owner to confirm (one concept assumed meanwhile): "preorder" and "order" in Ordering; "order" and "ticket" in Kitchen.
 
 ## Next
 
