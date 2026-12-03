@@ -51,13 +51,17 @@
       ]
     },
     "architecture-decision-record": {
-      "agents": [],
+      "agents": [
+        "enterprise-architect"
+      ],
       "skills": [
         "adr-authoring"
       ]
     },
     "architecture-evaluation": {
-      "agents": [],
+      "agents": [
+        "enterprise-architect"
+      ],
       "skills": [
         "architecture-evaluation"
       ]
@@ -85,7 +89,9 @@
       ]
     },
     "broker-selection-rationale": {
-      "agents": [],
+      "agents": [
+        "enterprise-architect"
+      ],
       "skills": [
         "message-broker-selection"
       ]
@@ -166,7 +172,9 @@
       ]
     },
     "component-diagram": {
-      "agents": [],
+      "agents": [
+        "enterprise-architect"
+      ],
       "skills": [
         "component-diagram"
       ]
@@ -178,7 +186,9 @@
       ]
     },
     "container-diagram": {
-      "agents": [],
+      "agents": [
+        "enterprise-architect"
+      ],
       "skills": [
         "container-diagram"
       ]
@@ -199,7 +209,9 @@
       ]
     },
     "cqrs-design": {
-      "agents": [],
+      "agents": [
+        "enterprise-architect"
+      ],
       "skills": [
         "cqrs-pattern"
       ]
@@ -344,7 +356,9 @@
       ]
     },
     "event-driven-pattern-decisions": {
-      "agents": [],
+      "agents": [
+        "enterprise-architect"
+      ],
       "skills": [
         "event-driven-patterns"
       ]
@@ -624,7 +638,9 @@
       ]
     },
     "grpc-service-contract": {
-      "agents": [],
+      "agents": [
+        "enterprise-architect"
+      ],
       "skills": [
         "grpc-contract-design"
       ]
@@ -666,7 +682,9 @@
       ]
     },
     "integration-design": {
-      "agents": [],
+      "agents": [
+        "enterprise-architect"
+      ],
       "skills": [
         "integration-design"
       ]
@@ -756,7 +774,9 @@
       ]
     },
     "multi-tenancy-design": {
-      "agents": [],
+      "agents": [
+        "enterprise-architect"
+      ],
       "skills": [
         "multi-tenancy-design"
       ]
@@ -787,7 +807,9 @@
       ]
     },
     "openapi-specification": {
-      "agents": [],
+      "agents": [
+        "enterprise-architect"
+      ],
       "skills": [
         "api-contract-design"
       ]
@@ -1203,7 +1225,9 @@
       ]
     },
     "system-context-diagram": {
-      "agents": [],
+      "agents": [
+        "enterprise-architect"
+      ],
       "skills": [
         "system-context-diagram"
       ]
@@ -1315,7 +1339,9 @@
       ]
     },
     "workflow-orchestration-design": {
-      "agents": [],
+      "agents": [
+        "enterprise-architect"
+      ],
       "skills": [
         "workflow-orchestration"
       ]
@@ -1337,8 +1363,10 @@
   },
   "capabilities": {
     "architecture": {
-      "agent_count": 0,
-      "agents": [],
+      "agent_count": 1,
+      "agents": [
+        "enterprise-architect"
+      ],
       "artifacts": [
         "api-gateway-design",
         "architecture-decision-record",
@@ -1346,6 +1374,7 @@
         "broker-selection-rationale",
         "component-diagram",
         "container-diagram",
+        "cqrs-design",
         "event-driven-pattern-decisions",
         "grpc-service-contract",
         "integration-design",
@@ -2153,13 +2182,27 @@
       },
       {
         "created": "2026-06-25",
-        "domain": null,
+        "domain": "architecture",
         "file": "agents/enterprise-architect.md",
         "has_acceptance_test": false,
         "name": "enterprise-architect",
         "phase": "design",
-        "produces": [],
-        "role": "Architecture Design — service decomposition, diagrams, API contracts, ADRs",
+        "produces": [
+          "architecture-decision-record",
+          "architecture-evaluation",
+          "broker-selection-rationale",
+          "component-diagram",
+          "container-diagram",
+          "cqrs-design",
+          "event-driven-pattern-decisions",
+          "grpc-service-contract",
+          "integration-design",
+          "multi-tenancy-design",
+          "openapi-specification",
+          "system-context-diagram",
+          "workflow-orchestration-design"
+        ],
+        "role": "Architecture Design — service decomposition, C4 diagrams, integration, API contracts, ADRs, evaluation",
         "skills": [
           "adr-authoring",
           "api-contract-design",
@@ -2180,13 +2223,15 @@
           "system-context-diagram",
           "workflow-orchestration"
         ],
-        "status": null,
+        "status": "stable",
         "tags": [
           "adr",
           "api-contract",
           "architecture",
           "c4",
           "design",
+          "evaluation",
+          "integration",
           "multi-tenancy",
           "phase-owner"
         ],
@@ -2199,7 +2244,7 @@
           "Skill",
           "Write"
         ],
-        "version": "1.10.9"
+        "version": "2.0.0"
       },
       {
         "created": "2026-06-25",
@@ -11712,7 +11757,7 @@
     "artifacts": 186,
     "commands": 15,
     "domains": 14,
-    "edges_agent_produces": 105,
+    "edges_agent_produces": 118,
     "edges_agent_skills": 189,
     "edges_skill_produces": 195,
     "edges_skill_related": 1409,
@@ -11724,9 +11769,9 @@
   },
   "coverage": {
     "agents_with_acceptance_test": 8,
-    "agents_with_domain": 7,
-    "agents_with_produces": 7,
-    "agents_with_status": 7,
+    "agents_with_domain": 8,
+    "agents_with_produces": 8,
+    "agents_with_status": 8,
     "commands_with_test": 15,
     "research_files_cited": 138,
     "skills_with_assets": 6,
@@ -11860,6 +11905,58 @@
       {
         "agent": "data-architect",
         "artifact": "event-schema"
+      },
+      {
+        "agent": "enterprise-architect",
+        "artifact": "architecture-decision-record"
+      },
+      {
+        "agent": "enterprise-architect",
+        "artifact": "architecture-evaluation"
+      },
+      {
+        "agent": "enterprise-architect",
+        "artifact": "broker-selection-rationale"
+      },
+      {
+        "agent": "enterprise-architect",
+        "artifact": "component-diagram"
+      },
+      {
+        "agent": "enterprise-architect",
+        "artifact": "container-diagram"
+      },
+      {
+        "agent": "enterprise-architect",
+        "artifact": "cqrs-design"
+      },
+      {
+        "agent": "enterprise-architect",
+        "artifact": "event-driven-pattern-decisions"
+      },
+      {
+        "agent": "enterprise-architect",
+        "artifact": "grpc-service-contract"
+      },
+      {
+        "agent": "enterprise-architect",
+        "artifact": "integration-design"
+      },
+      {
+        "agent": "enterprise-architect",
+        "artifact": "multi-tenancy-design"
+      },
+      {
+        "agent": "enterprise-architect",
+        "artifact": "openapi-specification"
+      },
+      {
+        "agent": "enterprise-architect",
+        "artifact": "system-context-diagram"
+      },
+      {
+        "agent": "enterprise-architect",
+        "artifact": "workflow-orchestration-design"
       },
       {
         "agent": "frontend-engineer",
