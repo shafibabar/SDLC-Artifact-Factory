@@ -3576,6 +3576,7 @@
           "methodology-review",
           "nfr-specification",
           "python-e2e-test",
+          "python-unit-test",
           "react-e2e-testing",
           "test-pyramid",
           "uat-scenario"
@@ -3587,6 +3588,7 @@
           "research/testing/godog-official-docs.md",
           "research/testing/playwright-official-docs.md",
           "research/testing/pytest-official-docs.md",
+          "research/testing/python-gherkin-tools-official-docs.md",
           "research/testing/software-testing-craftsman-jorgensen.md",
           "research/testing/specification-by-example-adzic.md"
         ],
@@ -3601,7 +3603,7 @@
           "implement",
           "quality"
         ],
-        "version": "3.0.1"
+        "version": "3.1.0"
       },
       {
         "created": "2026-07-20",
@@ -11855,8 +11857,8 @@
     "edges_agent_produces": 147,
     "edges_agent_skills": 190,
     "edges_skill_produces": 195,
-    "edges_skill_related": 1409,
-    "edges_skill_sources": 494,
+    "edges_skill_related": 1410,
+    "edges_skill_sources": 495,
     "hooks": 11,
     "orphan_skills": 0,
     "skills": 190,
@@ -11868,7 +11870,7 @@
     "agents_with_produces": 9,
     "agents_with_status": 9,
     "commands_with_test": 15,
-    "research_files_cited": 138,
+    "research_files_cited": 139,
     "skills_with_assets": 6,
     "skills_with_contract_test": 113,
     "skills_with_domain": 190,
@@ -14341,6 +14343,10 @@
       },
       {
         "related": "python-e2e-test",
+        "skill": "bdd-feature-file"
+      },
+      {
+        "related": "python-unit-test",
         "skill": "bdd-feature-file"
       },
       {
@@ -19800,6 +19806,10 @@
       {
         "skill": "bdd-feature-file",
         "source": "research/testing/pytest-official-docs.md"
+      },
+      {
+        "skill": "bdd-feature-file",
+        "source": "research/testing/python-gherkin-tools-official-docs.md"
       },
       {
         "skill": "bdd-feature-file",
