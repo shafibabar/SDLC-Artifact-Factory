@@ -137,4 +137,4 @@ TRIAGE_FLAGS = ("Priority", "Complexity", "Severity")
 SPRINT_FIELD_NAME = "Sprint"
 SPRINT_START = "2026-06-22"
 SPRINT_DAYS = 14
-SPRINT_COUNT = 10  # through 2026-11-08; extend when the board runs past it
+SPRINT_COUNT = 14  # through 2027-01-03; names hard-code 2026 (insights.sprint), fix before adding 2027 sprints

@@ -1,6 +1,6 @@
 # Cold start: where the work is (2026-12-04)
 
-**Now:** nothing is in progress. The synthesis follow-through (parent #1566, #1567 to #1570, decisions D050) is merged to `main`. Next, each needing its own "go": synthesis packages 3, 5, 6 and 7. One follow-up approved for after the merge: extend the board's sprints and re-sync the Sprint field.
+**Now:** nothing is in progress. The synthesis follow-through (parent #1566, #1567 to #1570, decisions D050) is merged to `main`. Next, each needing its own "go": synthesis packages 3, 5, 6 and 7. The board's sprints run to 2027-01-03 (#1576).
 
 | Sub-issue | What | State |
 |---|---|---|

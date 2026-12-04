@@ -184,9 +184,10 @@ catalog, and how to read each chart, is in `discovery/insights/charts.md`.
 - **Setup:** `setup_insights_fields.py` creates any missing field
   (check-before-create) and sets the Sprint iterations from
   `config.SPRINT_START / SPRINT_DAYS / SPRINT_COUNT`.
-- **Sprint horizon:** `SPRINT_COUNT = 10` covers sprints up to **2026-11-08**.
-  That date has passed, so later items are labelled with the last sprint
-  (`Sprint 2026 10`) until this is done: raise it, run `setup_insights_fields.py`, then run
+- **Sprint horizon:** `SPRINT_COUNT = 14` covers sprints up to **2027-01-03**.
+  Past that date, later items are labelled with the last sprint. To extend, first
+  fix the year that sprint names hard-code (`insights.sprint`, `project.sprint_plan`),
+  then raise the count, run `setup_insights_fields.py`, then
   `backfill_insights.py --apply`. Rewriting iterations can reset item values,
   and the backfill restores them.
 - **Charts have no API.** They live only in the Insights UI.
