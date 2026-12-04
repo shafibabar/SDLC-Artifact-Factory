@@ -6,8 +6,8 @@
 |---|---|---|
 | #1567 | Decisions recorded; licence line | merged into the integration branch (PR #1571) |
 | #1568 | Synthesis package 1: hooks stay in their lane | merged into the integration branch (PR #1572) |
-| #1569 | Synthesis package 2: records and checks tell the truth | PR #1573 |
-| #1570 | The four remaining agents; close the Architecture Review | next |
+| #1569 | Synthesis package 2: records and checks tell the truth | merged into the integration branch (PR #1573) |
+| #1570 | The four remaining agents; close the Architecture Review | done in PR #1574: 13 of 13 agents, campaign closed |
 
 Waiting: synthesis packages 3, 5, 6 and 7 (`12-synthesis.md`). Skill waves 4 to 9 are parked (D050).
 

@@ -8,6 +8,14 @@ Format: [Semantic Version] — Date — Description
 
 ## [Unreleased]
 
+### Changed (2026-12-04: last four agents at the standard, Architecture Review closed, #1570, PR #1574)
+
+- `data-engineer` 2.0.0, `security-architect` 2.0.0, `security-engineer` 2.0.0, `ux-architect` 3.0.0: trigger-surface descriptions, `produces`/`domain`/`status`, Owns / Does not own, Behavioral Directives, and a new acceptance test each (`tests/agents/`).
+- No input is required when the product's size skips or leaves out the document; each agent names the substitute (P09-5). `data-engineer` preloads `go-unit-test` and `go-integration-test`, as `backend-engineer` does. Completion checklists no longer claim to pass the `pre-phase-advance` hook (P09-22, these four only).
+- The Architecture Review campaign is closed: P5 complete (13 of 13 agents), P6 to P9 dropped (D050).
+- Removed `schemas/workflow.schema.json` and its test: the contract for the dropped P7, used by nothing else.
+- Catalog rebuilt.
+
 ### Fixed (2026-12-04: records and checks tell the truth, synthesis package 2, #1569, PR #1573)
 
 - **Records:** CLAUDE.md, the READMEs, `sdlc-context.json`, the handoff, the build checklist, the Architecture Review record and `/skill-refactor` corrected. Work Record: each thing is written once, and records go in the same pull request as the change.

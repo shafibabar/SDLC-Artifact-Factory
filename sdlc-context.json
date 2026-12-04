@@ -3,7 +3,7 @@
     "purpose": "Single source of truth for project context, decisions, architecture, and build progress. Read this file at the start of every session \u2014 before reading anything else \u2014 to fully restore context without re-deriving it from conversation history.",
     "how_to_use": "1. Read this file. 2. Check the build checklist in .sdlc-memory/tree/self/build_checklist/ for the current position. 3. Review the open questions in .sdlc-memory/tree/self/open_questions/. 4. Continue from the first incomplete checklist item ('complete' and 'deferred' are not incomplete) after getting approval.",
     "last_updated": "2026-12-04",
-    "updated_by": "Claude Code (Sonnet 5.5) — records corrected (#1569, PR #1573). Where the work is: discovery/fresh-eyes/HANDOFF.md",
+    "updated_by": "Claude Code (Sonnet 5.5) — Architecture Review closed, P5 13 of 13 (#1570, PR #1574). Where the work is: discovery/fresh-eyes/HANDOFF.md",
     "_prev_updated_by": "Architecture Review P4 (Skill De-duplication & Repointing) COMPLETE \u2014 parent #1191 merged to main. RESCOPED after audit: the charter's ~120\u2013186 children of deletion rested on a backlog that was ~99% false positives (the mandated artifact-frontmatter template recurring across 62 skills is compliance, not duplication), so the 8 children fixed the DETECTOR instead. Clusters 13 \u2192 0, restatements 7 \u2192 1, lint-duplication assertions 20 \u2192 73. The single surviving restatement (opentofu-module) is a deliberate, explained finding \u2014 not remaining work. Next: P5/P6/P7, parallelizable.",
     "_history_note": "Full per-chunk history lives in .sdlc-memory/tree/self/build_checklist/. This session (Chunks 52-63): (A) skill-authoring-standards refactor campaign — Chunk 52 (DevOps books — 6 new skills + 22 refactors + 1 agent), 53 (domain-modeling — 8), 54 (architecture — 6), 55 (security — 6 books + 6 skills), 56 (data — 11), 57 (discovery/strategy — 9), 58 (UX — 3), 59 (7 medium fixes), 60 (final 10 audit closeout), 61 (body-length polish of 8). Contract-test coverage 63/142 → 148/148. (B) Chunk 62 — tech-stack gap closure (epic #678): 5 research files + 10 new skills (MongoDB/RabbitMQ/Conductor/gRPC/Kong) + 2 multi-cloud refactors; #695 python spike delivered as a proposal. 148→158 skills. (C-E) Python backend suite (epics #713/#739/#758, all closed) — the full go-*-mirrored python-* roster: Chunk 63 Tier 1 (Cosmic Python research + 11 MVP skills), Chunk 64 Tier 2 (pytest research + 8 messaging/testing skills), Chunk 65 Tier 3 (9 parity skills — grpc/amqp/mongo + e2e/mutation/load/chaos/performance, no research phase). 158→186 skills, 158→186 tests. MILESTONE: 28 python-* = 28 go-* skills, full FastAPI-vs-Go backend parity. (F) Chunk 66 — agent refactor campaign started (epic #777): the 13 agents, written before this session's skill work, are being brought current one at a time in SDLC phase order; agent 1/13 product-strategist done (v2.0.0, acceptance test written AND passing)."
   },
@@ -36,13 +36,13 @@
     "lessons_for_phase_c": "Evals must have positive per-case delta (replace zero-delta cases). Tests must never pin a live skill's shape (use fixtures + filesystem truth). Compile-check Go examples (Go 1.23.4 toolchain fetched to scratch worked). Read research recommendations explicitly: all three pilot skills had flagged-but-unapplied fixes."
   },
   "architecture_review_campaign": {
-    "_note": "Architecture Review campaign: closing (D050). The charter is the model and standards as planned; this block is the record of what was done.",
+    "_note": "Architecture Review campaign: CLOSED (2026-12-04, D050). The charter is the model and standards as planned; this block is the record of what was done. Nothing here is to be resumed.",
     "charter": "ARCHITECTURE-REVIEW-CAMPAIGN.md",
-    "status": "CLOSING (D050, 2026-12-04). P1 to P4 complete. P5 open: 9 of 13 agents at the standard; data-engineer, security-architect, security-engineer and ux-architect are #1570, after which the campaign closes. P6 to P9 are dropped. P5's integration branch was merged at 5 of 15 children (a deliberate one-off deviation, see p5_progress.interim_merge_deviation).",
+    "status": "CLOSED (D050, 2026-12-04). P1 to P5 complete; P5 finished at 13 of 13 agents through #1570 (PR #1574). P6 to P9 dropped. P5's integration branch had been merged at 5 of 15 children (a deliberate one-off deviation, see p5_progress.interim_merge_deviation).",
     "started": "2026-08-01",
     "absorbs_epic": "#777 (agent refactor) folded into parent P5",
-    "active_parent": "P5 (Agent Deep Refactor, parent #1208) — open until #1570 finishes the four remaining agents. No other parent will be started.",
-    "integration_branch": "arch-review/p5-agent-refactor",
+    "active_parent": "none — campaign closed (D050)",
+    "integration_branch": "none \u2014 campaign closed",
     "p1_complete": true,
     "p2_note": "CLOSED. Broken related: refs 0; orphan skills 0. lint-relationships is now BLOCKING. domain is authored on all 186 skills using the 14-value vocabulary recorded in p2_complete.",
     "p4_backlog": "CLOSED. At P4 close, generated/duplication-report.md read 0 recurring blocks + 1 restatement. The original '13 recurring blocks + 7 CLAUDE.md restatements' were ~99% false positives — see p4_complete.",
@@ -106,8 +106,8 @@
         "title": "Agent Deep Refactor (absorbs #777)",
         "est_children": 15,
         "est_children_original": 13,
-        "est_children_note": "Charter \u00a74 estimated 13 (one child per agent). Actual 15 = 13 agents + 1 tooling child (#1211, wiring the agent manifest fields through manifest.py -> lint-manifests.py -> build-catalog.py) + 1 close-out. The interim close-out (#1219) is counted inside the 15; the second pass ends with the real close-out that closes #1208.",
-        "status": "open — 9 of 13 agents at the standard (6 of 15 children, plus 4 agents through #1539)",
+        "est_children_note": "Charter \u00a74 estimated 13 (one child per agent). Actual 15 = 13 agents + 1 tooling child (#1211, wiring the agent manifest fields through manifest.py -> lint-manifests.py -> build-catalog.py) + 1 close-out. The interim close-out (#1219) is counted inside the 15; the second pass ends with the real close-out child for the parent.",
+        "status": "complete — 13 of 13 agents (6 of 15 children, plus 8 agents as ordinary work through #1539 and #1570)",
         "parent_issue": "#1208",
         "integration_branch": "arch-review/p5-agent-refactor",
         "children_done": 6
@@ -248,10 +248,10 @@
       "unchanged": "No skill content beyond the four attribution/accuracy fixes above was touched, and no other linter, schema, gate step, or catalog field changed. P4 did not delete a single line of compliant skill prose."
     },
     "p5_progress": {
-      "_warning": "P5 IS OPEN. Its integration branch was merged to main at 5 of 15 children \u2014 an INTERIM close-out, not a parent completion. Do NOT read the merged branch, the CHANGELOG entry, or the README banner as 'P5 done'. 4 of the 13 agents still lack the P5 standard (data-engineer, security-architect, security-engineer, ux-architect); data-architect was done after the interim merge (6ce0568), and four more by the Fresh-Eyes agent pass (#1539, D049).",
+      "_warning": "P5 is COMPLETE (2026-12-04): all 13 agents are at the standard. data-architect was done after the interim merge (6ce0568), four agents by the Fresh-Eyes agent pass (#1539, D049) and the last four by #1570 (PR #1574). The notes below about the interim merge and a second pass are history. The parent issue (#1208) is handled on GitHub by hand.",
       "parent_issue": "#1208",
       "integration_branch": "arch-review/p5-agent-refactor",
-      "integration_branch_status": "Deleted from local and remote on 2026-12-03 (fully merged into main; nothing lost). A resumed P5 cuts a fresh integration branch from main.",
+      "integration_branch_status": "Deleted from local and remote on 2026-12-03 (fully merged into main; nothing lost). No successor: P5 was finished as ordinary work (#1570).",
       "interim_closeout_child": "#1219",
       "children_done": 6,
       "est_children": 15,
@@ -261,7 +261,7 @@
         "authorised_by": "Shafi, explicitly, on 2026-08-02.",
         "why": "P5's children are far slower than every earlier parent \u2014 each full agent refactor writes or runs a REAL-MODEL acceptance test (claude --plugin-dir, minutes per invocation) on top of a directive-by-directive citation audit against skill CONTENT. Four of the last six sub-agents were killed by session limits mid-task (successive resets 12:30am -> 8:30am -> 5pm UTC). Leaving five completed, independently verified agent refactors parked on a branch for an indefinite period is a larger risk than deviating from the merge point.",
         "what_it_does_not_mean": "It does NOT mean P5 is finished, and it does NOT change the charter's rule for any other parent. P6/P7/P8/P9 still merge at parent completion.",
-        "second_pass": "The integration branch is KEPT (not deleted) and will be RE-SYNCED FROM MAIN before the next child branches from it. The second pass covers the 9 remaining agents and ends with the real close-out child (regenerate the catalog, four-file housekeeping, integration -> main, close #1208)."
+        "second_pass": "The integration branch is KEPT (not deleted) and will be RE-SYNCED FROM MAIN before the next child branches from it. The second pass covers the 9 remaining agents and ends with the real close-out child (regenerate the catalog, four-file housekeeping, integration -> main). [Superseded 2026-12-04 by D050: no second pass on that branch.]"
       },
       "delivered_children": [
         "#1209 \u2014 product-strategist: the LIGHT first child (manifest fields only; the agent was already v2.0.0 with a Behavioral Directives index and a passing acceptance test). It ESTABLISHED the produces/domain/status convention every later agent child follows, and reported that nothing yet consumed the fields.",
@@ -273,21 +273,21 @@
       "agents_done": [
         "backend-engineer",
         "data-architect",
+        "data-engineer",
         "domain-modeler",
         "enterprise-architect",
         "frontend-engineer",
         "platform-engineer",
         "product-strategist",
         "requirements-analyst",
-        "test-strategist"
-      ],
-      "agents_done_in_fresh_eyes_agent_pass": "domain-modeler, enterprise-architect, requirements-analyst, test-strategist \u2014 brought to the P5 standard by the Fresh-Eyes agent pass (parent #1539, D049, 2026-12-03: #1541-#1544), not by P5 children; the binding conventions were applied unchanged.",
-      "agents_remaining": [
-        "data-engineer",
         "security-architect",
         "security-engineer",
+        "test-strategist",
         "ux-architect"
       ],
+      "agents_done_in_fresh_eyes_agent_pass": "domain-modeler, enterprise-architect, requirements-analyst, test-strategist \u2014 brought to the P5 standard by the Fresh-Eyes agent pass (parent #1539, D049, 2026-12-03: #1541-#1544), not by P5 children; the binding conventions were applied unchanged.",
+      "agents_remaining": [],
+      "findings_left_open_at_close": "gitops-workflow and progressive-delivery are still claimed by no agent; schemas/agent.schema.json still leaves produces/domain/status shape-unconstrained; the 21 unread tools: keys on skills stand. None is scheduled: P8 was dropped (D050).",
       "binding_conventions": [
         "description IS THE TRIGGER SURFACE, not a bio. Enumerate the literal verbs, deliverable names and symptom phrasings a matching request would contain ('the service is slow', 'the pod is CrashLooping', 'the bundle is too big'). Rewriting it forces a MAJOR version bump on its own (CLAUDE.md two-surface rule).",
         "produces ORDER MIRRORS the prose outputs: list exactly, so a PM can diff the two line-for-line without tooling. Verify programmatically (produces == [first token of each outputs entry]), not by eye. Alphabetical order is NOT used \u2014 the catalog sorts on read anyway.",
@@ -307,7 +307,7 @@
         "P8 BACKLOG (surfaced by #1211's new 'extra' capture). 21 skills author a tools: key that no loader reads. Now visible rather than silently discarded, and harmless, but it should be reconciled or removed.",
         "PROSE vs CANONICAL NAMES. The prose outputs: phrasing and the canonical artifact name diverge in places (#1209 found product-strategist's 'gtm-strategy artifact' -> go-to-market-strategy and 'okr-set artifact' -> okr). Always resolve in favour of the catalog name; never copy prose phrasing into produces."
       ],
-      "catalog_effect": "Agent -> artifact edges 0 -> 67 across the five children (11 after #1211, 33 after #1213, 49 after #1215, 67 after #1217). coverage: agents_with_produces/domain/status = 4 of 13; agents_with_acceptance_test = 4 of 13. 180 artifacts and 14 capability domains unchanged \u2014 every agent produces name already existed in the skill artifact vocabulary, which is exactly the cross-kind linkage #1208 asked for."
+      "catalog_effect": "Agent -> artifact edges 0 -> 67 across the five children (11 after #1211, 33 after #1213, 49 after #1215, 67 after #1217). coverage: agents_with_produces/domain/status = 4 of 13; agents_with_acceptance_test = 4 of 13. 180 artifacts and 14 capability domains unchanged \u2014 every agent produces name already existed in the skill artifact vocabulary, which is exactly the cross-kind linkage #1208 asked for. Final (2026-12-04): all 13 agents carry produces/domain/status and an acceptance test."
     }
   },
   "project": {
