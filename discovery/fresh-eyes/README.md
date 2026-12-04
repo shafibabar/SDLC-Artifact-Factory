@@ -3,7 +3,7 @@
 A whole-repo traversal to find refactor ideas. It looks at the components **as they actually are**, not through CLAUDE.md / README.md / the Architecture Review charter. There are four lenses: **skill/agent depth, real-world usage, maintainability, portability**.
 
 - **Approved by Shafi:** 2026-10-11 (plan mode). The approval covers **discovery only**. Every change outside `discovery/` needs a separate "go" after Shafi reviews the backlog.
-- **Architecture Review campaign:** closing (D050, 2026-12-04): finish the four remaining agents (#1570), then close it; P6 to P9 are dropped.
+- **Architecture Review campaign:** closed (D050, 2026-12-04): 13 of 13 agents at its standard (#1570); P6 to P9 dropped.
 - **Branch:** notes live on `main` under `discovery/fresh-eyes/` (merged 2026-10-12; the `discovery/fresh-eyes` branch is retired). Each later pass runs on a short-lived branch off `main`.
 - **Execution:** one subagent at a time (parallel runs hit Shafi's session limits). Each pass writes its file before the next starts.
 
@@ -55,7 +55,7 @@ Phases A and B, Waves 1 to 3 and the agent pass (#1539) are merged. Skill waves 
 | C / Wave 3 — testing (24 skills) | #1450 | **merged to `main` 2026-12-03 (PR #1535)** — decisions D048; all 24 skills rebuilt; eval follow-ups #1533 (python-unit-test) and #1534 (test-pyramid) done. Findings: [wave-3-findings.md](wave-3-findings.md) |
 | Agent pass (13 agents) | #1539 | **merged to `main` 2026-12-03 (PR #1555)** — decisions D049; out-of-date lines fixed (#1540); test-strategist, requirements-analyst, enterprise-architect and domain-modeler at the P5 standard with passing acceptance tests (#1541–#1544); 9 of 13 agents done. Findings: [agent-pass-findings.md](agent-pass-findings.md). Follow-ups #1552–#1554 |
 | C / Waves 4 to 9 — the remaining skills | — | parked (D050) |
-| Synthesis follow-through | #1566 | **in progress** — #1567 and #1568 merged into `fresh-eyes/follow-through`; #1569 in PR #1573; #1570 next |
+| Synthesis follow-through | #1566 | **in progress** — #1567 and #1568 merged into `fresh-eyes/follow-through`; #1569 merged (PR #1573); #1570 in PR #1574 |
 
 Phase A facts a resuming session needs:
 - Evals live at ROOT `evals/<skill>/<case>/` — `claude plugin eval` refuses dirs inside `skills/`.
