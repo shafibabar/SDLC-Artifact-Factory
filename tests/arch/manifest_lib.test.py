@@ -9,7 +9,7 @@ to the live component tree. Asserts:
 
   * the skill count equals the number of skills/*/SKILL.md on disk (not a
     pinned number: the Fresh-Eyes waves add skills), and exact agent and
-    command counts (13, 15) — a drift means the manifest missed a component;
+    command counts (13, 16) — a drift means the manifest missed a component;
   * filesystem-DERIVED booleans are computed correctly for a known skill
     (derived flags are checked against filesystem truth for every skill);
   * authored frontmatter is parsed correctly (fields, inline lists, block
@@ -78,7 +78,7 @@ hooks = m.load_hooks()
 FS_SKILLS = len(list((Path(__file__).resolve().parents[2] / "skills").glob("*/SKILL.md")))
 check(f"skill count matches skills/*/SKILL.md on disk ({FS_SKILLS}; got {len(skills)})", len(skills) == FS_SKILLS)
 check(f"agent count is 13 (got {len(agents)})", len(agents) == 13)
-check(f"command count is 15 (got {len(commands)})", len(commands) == 15)
+check(f"command count is 16 (got {len(commands)})", len(commands) == 16)
 
 # --- deterministic ordering --------------------------------------------------
 check("skills sorted by name", [r["name"] for r in skills] == sorted(r["name"] for r in skills))

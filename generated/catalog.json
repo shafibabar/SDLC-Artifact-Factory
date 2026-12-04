@@ -2119,7 +2119,7 @@
           "Skill",
           "Write"
         ],
-        "version": "2.11.0"
+        "version": "2.11.1"
       },
       {
         "created": "2026-06-25",
@@ -2406,7 +2406,7 @@
           "Skill",
           "Write"
         ],
-        "version": "3.6.1"
+        "version": "3.6.2"
       },
       {
         "created": "2026-07-20",
@@ -2701,7 +2701,7 @@
           "Skill",
           "Write"
         ],
-        "version": "1.4.2"
+        "version": "1.4.3"
       },
       {
         "created": "2026-06-25",
@@ -2754,7 +2754,7 @@
           "Skill",
           "Write"
         ],
-        "version": "3.0.0"
+        "version": "3.0.1"
       },
       {
         "created": "2026-06-25",
@@ -2885,6 +2885,18 @@
       },
       {
         "allowed_tools": [
+          "Bash(${CLAUDE_PLUGIN_ROOT}/scripts/memory/bootstrap.sh:*), Bash(${CLAUDE_PLUGIN_ROOT}/scripts/memory/run.sh:*)"
+        ],
+        "argument_hint": null,
+        "description": "Install the optional memory search libraries (about 220 MB) into this product, only when you ask",
+        "disable_model_invocation": true,
+        "file": "commands/sdlc-memory-install.md",
+        "has_test": false,
+        "model": null,
+        "name": "sdlc-memory-install"
+      },
+      {
+        "allowed_tools": [
           "Read, Glob, Bash(${CLAUDE_PLUGIN_ROOT}/scripts/product-state.py:*), Bash(${CLAUDE_PLUGIN_ROOT}/scripts/memory/run.sh:*)"
         ],
         "argument_hint": null,
@@ -3001,14 +3013,6 @@
         "event": "PreToolUse",
         "matcher": "Agent",
         "order": 0,
-        "script": "memory-bootstrap.sh",
-        "timeout": 60,
-        "type": "command"
-      },
-      {
-        "event": "PreToolUse",
-        "matcher": "Agent",
-        "order": 1,
         "script": "pre-phase-advance.sh",
         "timeout": 10,
         "type": "command"
@@ -3043,6 +3047,14 @@
         "order": 0,
         "script": "memory-session-orient.sh",
         "timeout": 60,
+        "type": "command"
+      },
+      {
+        "event": "SessionStart",
+        "matcher": "startup|resume",
+        "order": 0,
+        "script": "preflight-tools.sh",
+        "timeout": 20,
         "type": "command"
       },
       {
@@ -3547,7 +3559,7 @@
           "registry",
           "traceability"
         ],
-        "version": "2.10.0"
+        "version": "2.10.1"
       },
       {
         "created": "2026-06-25",
@@ -6977,7 +6989,7 @@
           "tdd",
           "unit-test"
         ],
-        "version": "5.1.1"
+        "version": "5.1.2"
       },
       {
         "created": "2026-07-31",
@@ -7505,7 +7517,7 @@
           "memory",
           "retrieval"
         ],
-        "version": "1.1.0"
+        "version": "1.2.0"
       },
       {
         "created": "2026-07-31",
@@ -7597,7 +7609,7 @@
           "solid",
           "tdd"
         ],
-        "version": "1.3.0"
+        "version": "1.3.1"
       },
       {
         "created": "2026-07-20",
@@ -7752,7 +7764,7 @@
           "test-doubles",
           "unmanaged-dependency"
         ],
-        "version": "4.0.0"
+        "version": "4.0.1"
       },
       {
         "created": "2026-06-24",
@@ -9657,7 +9669,7 @@
           "tdd",
           "unit-test"
         ],
-        "version": "2.2.0"
+        "version": "2.2.1"
       },
       {
         "created": "2026-06-25",
@@ -9860,7 +9872,7 @@
           "vitest",
           "wcag-2-2"
         ],
-        "version": "3.0.4"
+        "version": "3.0.5"
       },
       {
         "created": "2026-06-25",
@@ -11852,7 +11864,7 @@
   "counts": {
     "agents": 13,
     "artifacts": 186,
-    "commands": 15,
+    "commands": 16,
     "domains": 14,
     "edges_agent_produces": 147,
     "edges_agent_skills": 190,

@@ -18,7 +18,7 @@ description: >
   in place of code. Does not design the UX, the API contract, or the Bounded Context boundaries; it
   implements them. Activates on /sdlc-implement for frontend work.
 role: React + TypeScript frontend implementation across a shell + microfrontend-remotes architecture — type-sound, accessible, performant, observable UI
-version: 3.6.1
+version: 3.6.2
 phase: implement
 owner: shafi
 created: 2026-06-25
@@ -265,7 +265,7 @@ the substance — read that skill before acting on the directive.
 
 ### 8. The UI proves itself (TDD is non-negotiable)
 - **Write the failing behaviour test first**, then the component — Red, Green, Refactor. The `tdd-gate` hook refuses an
-  implementation file until a matching test file exists (existence only, not timestamps), with narrow
+  implementation file until a matching test file with at least one test exists (not timestamps), with narrow
   exemptions. (`react-component-testing`)
 - Component tests assert **behaviour, not implementation**, and are hermetic: **MSW** intercepts the
   network so no test reaches a real service. (`react-component-testing`)
@@ -361,7 +361,7 @@ hook registers each in the product manifest.
 | Methodology | Application | Carried by |
 |---|---|---|
 | **DDD** | Ubiquitous Language in labels, types, routes and permission strings; fragment boundaries mirror Bounded Context boundaries rather than arbitrary page splits | `microfrontend-architecture`, `typescript-types`, `glossary-management` |
-| **TDD** | The failing behaviour test precedes every component file (the `tdd-gate` hook checks only that a matching test file exists) | `react-component-testing` |
+| **TDD** | The failing behaviour test precedes every component file (the `tdd-gate` hook checks only that a matching test file holds a test) | `react-component-testing` |
 | **BDD** | The acceptance criteria (Gherkin, from requirements-analyst) are realised as component tests and journey-level Playwright specs | `react-component-testing`, `react-e2e-testing` (with test-strategist) |
 | **SOLID** | Single-responsibility components; composition over inheritance and prop-drilling; small typed interfaces at every boundary | `react-component-design`, `typescript-types` |
 | **Event Storming** | Consumed, not run here — the Read Models and Commands the UI binds to come from domain-modeler's session | `microfrontend-architecture` |
@@ -400,7 +400,7 @@ A frontend implementation is complete when all of the following hold:
       violations (`react-project-structure`), unit and component tests, bundle budget, API-client freshness.
       Browser e2e is not part of `npm run ci`: it runs nightly and before each release in the throwaway
       kind cluster, and its verdict is green. (`react-e2e-testing`)
-- [ ] Every component file that is not exempt has a matching test file (the `tdd-gate` existence check).
+- [ ] Every component file that is not exempt has a matching test file (the `tdd-gate` check).
 - [ ] Every fragment boundary matches a Bounded Context and passes the independent-deployability
       litmus test. (`microfrontend-architecture`)
 - [ ] Module Federation `shared` config carries identical `singleton`/`requiredVersion`/`strictVersion`

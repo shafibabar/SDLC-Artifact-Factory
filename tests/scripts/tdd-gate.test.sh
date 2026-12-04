@@ -4,6 +4,19 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$SCRIPT_DIR/../lib/harness.sh"
 smoke_test_scratch_init
 
+# The gate acts only in a project that holds a product (#1568).
+mkdir -p "$SCRATCH_DIR/artifacts/demo"; echo '{}' > "$SCRATCH_DIR/artifacts/demo/_manifest.json"
+
+# test_case <path> — write the smallest file the gate accepts as a test.
+test_case() {
+  mkdir -p "$(dirname "$1")"
+  case "$1" in
+    *.go) printf 'package x\n\nfunc TestX(t *testing.T) {}\n' > "$1" ;;
+    *.ts|*.tsx) printf 'it("works", () => {});\n' > "$1" ;;
+    *.py) printf 'def test_x():\n    assert True\n' > "$1" ;;
+  esac
+}
+
 # No test file exists -> deny
 smoke_test_script "tdd-gate" \
   '{"tool_input":{"file_path":"'"$SCRATCH_DIR"'/x.go"}}' "deny" "No test file found"
@@ -13,7 +26,7 @@ smoke_test_script "tdd-gate" \
   '{"tool_input":{"file_path":"'"$SCRATCH_DIR"'/x_test.go"}}' "allow"
 
 # Test file exists first -> implementation write allowed
-touch "$SCRATCH_DIR/y_test.go"
+test_case "$SCRATCH_DIR/y_test.go"
 smoke_test_script "tdd-gate" \
   '{"tool_input":{"file_path":"'"$SCRATCH_DIR"'/y.go"}}' "allow"
 
@@ -30,7 +43,7 @@ smoke_test_script "tdd-gate" \
 P="$SCRATCH_DIR/svc"
 mkdir -p "$P"; touch "$P/go.mod" "$P/package.json" "$P/pyproject.toml"
 
-have() { mkdir -p "$(dirname "$P/$1")"; touch "$P/$1"; }
+have() { test_case "$P/$1"; }
 gate() {  # gate <allow|deny> <path under $P> [content]
   local json
   json="$(python3 -c '
@@ -160,5 +173,26 @@ if "$REPO_ROOT/scripts/tdd-gate.sh" < "$BIG" | grep '"permissionDecision": "deny
 else
   _fail "scripts/tdd-gate" "large payload was not denied"
 fi
+
+# --- P09-21 (#1568): a test file with no test case does not satisfy the gate
+content() { mkdir -p "$(dirname "$P/$1")"; printf '%b' "$2" > "$P/$1"; }
+content e/empty_test.go "";                        gate deny e/empty.go
+content e/pkgonly_test.go 'package e\n// func TestX(t *testing.T) {}\n'; gate deny e/pkgonly.go
+content e/test_hollow.py "";                       gate deny e/hollow.py
+content e/test_imports.py 'import os\n# def test_x():\ndef helper():\n    pass\n'; gate deny e/imports.py
+content e/Blank.test.tsx "";                       gate deny e/Blank.tsx
+content e/Quiet.test.ts '// it("later")\nimport { x } from "./x";\n'; gate deny e/Quiet.ts
+content e/method_test.go 'package e\nfunc (s *Suite) TestOne() {}\n'; gate allow e/method.go
+content e/fuzzed_test.go 'package e\nfunc FuzzParse(f *testing.F) {}\n'; gate allow e/fuzzed.go
+content e/spec_test.go 'package e\nvar _ = Describe("x", func() {})\n'; gate allow e/spec.go
+content e/test_klass.py 'class TestOrder:\n    async def test_total(self):\n        pass\n'; gate allow e/klass.py
+content e/test_steps.py 'from pytest_bdd import scenarios\nscenarios("order.feature")\n'; gate allow e/steps.py
+content e/test_machine.py 'TestMachine = Machine.TestCase\n'; gate allow e/machine.py
+content e/Each.test.ts 'test.each([1, 2])("n %s", (n) => {});\n'; gate allow e/Each.ts
+content e/Table.test.ts 'it.each`\n a | b\n`("adds", () => {});\n'; gate allow e/Table.ts
+content e/Skip.spec.ts 'describe("x", () => { it.skip("y", () => {}); });\n'; gate allow e/Skip.ts
+# one candidate with a case is enough, and the refusal says what is wrong
+content e/two_test.go ""; content e/two_unit_test.go 'package e\nfunc TestTwo(t *testing.T) {}\n'; gate allow e/two.go
+smoke_test_script "tdd-gate" '{"tool_input":{"file_path":"'"$P"'/e/empty.go"}}' "deny" "holds no test"
 
 smoke_test_summary

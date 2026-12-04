@@ -8,21 +8,23 @@
 #           so the post-edit text is worked out from the file on disk (#1288).
 #           Exit 0 to allow, JSON with
 #           hookSpecificOutput.permissionDecision:"deny" + reason to block.
-# Scope: only applies to paths under artifacts/ — this repo's own skill and
-#        agent files are not product artifacts and are exempt.
+# Scope: only <project root>/artifacts/**.md, and only in a project that holds a
+#        product (scripts/sdlc_project.py). Windows line endings are accepted.
 set -euo pipefail
 
-INPUT="$(cat)"
+# The program is read from fd 3 so the event stays on stdin: passing it as an
+# argument exceeds the OS argument limit (128 KB on Linux), and the resulting
+# error would not block anything (#1568).
+SDLC_SCRIPTS="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export SDLC_SCRIPTS
 
-python3 - "$INPUT" <<'PYEOF'
-import json, re, sys
+exec python3 /dev/fd/3 3<<'PYEOF'
+import json, os, re, sys
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.environ["SDLC_SCRIPTS"])
+from sdlc_project import product_file, read_event
 
-try:
-    payload = json.loads(sys.argv[1])
-except Exception:
-    # Malformed/unexpected stdin — fail open, never crash a hook.
-    print(json.dumps({"continue": True}))
-    sys.exit(0)
+payload = read_event()  # {} for malformed input — fail open, never crash a hook
 tool_input = payload.get("tool_input", {})
 file_path = tool_input.get("file_path", "")
 content = tool_input.get("content", "")
@@ -41,8 +43,13 @@ def deny(reason):
     }))
     sys.exit(0)
 
-if "/artifacts/" not in file_path.replace("\\", "/"):
+where = product_file(file_path, payload.get("cwd", "."))
+if not where or not where[1].startswith("artifacts/"):
     allow()  # not a product artifact — not in scope
+full_path = os.path.join(str(where[0]), where[1])
+
+def lf(text):
+    return text.replace("\r\n", "\n")
 
 if not file_path.endswith(".md"):
     allow()
@@ -52,11 +59,11 @@ if payload.get("tool_name") == "Edit":
     # tool applies it. If old_string isn't there the Edit itself fails, so
     # there is nothing to check.
     try:
-        with open(file_path, encoding="utf-8", errors="replace") as fh:
+        with open(full_path, encoding="utf-8", errors="replace") as fh:
             current = fh.read()
     except OSError:
         allow()
-    old, new = tool_input.get("old_string", ""), tool_input.get("new_string", "")
+    old, new = lf(tool_input.get("old_string", "")), lf(tool_input.get("new_string", ""))
     if not old or old not in current:
         allow()
     content = current.replace(old, new) if tool_input.get("replace_all") else current.replace(old, new, 1)
@@ -68,7 +75,7 @@ REQUIRED = ["name", "version", "phase", "owner", "created", "summary"]
 # so it is authored, not inferred from the body. Every skill's artifact
 # template carries it (CLAUDE.md § Artifact Standards).
 
-m = re.match(r"^---\n(.*?)\n---\n", content, re.S)
+m = re.match(r"^---\n(.*?)\n---\n", lf(content), re.S)
 if not m:
     deny(f"{file_path} would have no frontmatter block (--- ... ---) at the top of the file.")
 

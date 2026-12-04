@@ -1,16 +1,26 @@
 {
   "_meta": {
-    "purpose": "Real Claude Code hook bindings for the SDLC Artifact Factory. See CLAUDE.md's Command and Hook Mechanics section for the schema. See sdlc-context.json decision D014 for how the originally-planned 9 hooks became 7 real ones once bound to real events, and sdlc://self/decisions for the memory-engine additions layered on top (SessionStart orientation, UserPromptSubmit recall, PreToolUse/Agent bootstrap, PostToolUse/Write auto-ingest -- see scripts/memory/).",
-    "last_updated": "2026-10-18"
+    "purpose": "Real Claude Code hook bindings for the SDLC Artifact Factory. See CLAUDE.md's Command and Hook Mechanics section for the schema. See sdlc-context.json decision D014 for how the originally-planned 9 hooks became 7 real ones once bound to real events, and sdlc://self/decisions for the memory-engine additions layered on top (SessionStart orientation, UserPromptSubmit recall, PostToolUse auto-ingest -- see scripts/memory/). Every hook acts only in a project that holds a product (scripts/sdlc_project.py; #1568), and no hook installs anything. The agent hooks' if rule cannot test for a product, so their step 0 does.",
+    "last_updated": "2026-12-04"
   },
   "hooks": {
     "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}\"/scripts/preflight-tools.sh",
+            "timeout": 20
+          }
+        ]
+      },
       {
         "matcher": "",
         "hooks": [
           {
             "type": "command",
-            "command": "${CLAUDE_PLUGIN_ROOT}/scripts/memory-session-orient.sh",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}\"/scripts/memory-session-orient.sh",
             "timeout": 60
           }
         ]
@@ -22,7 +32,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "${CLAUDE_PLUGIN_ROOT}/scripts/memory-prompt-recall.sh",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}\"/scripts/memory-prompt-recall.sh",
             "timeout": 20
           }
         ]
@@ -34,12 +44,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "${CLAUDE_PLUGIN_ROOT}/scripts/memory-bootstrap.sh",
-            "timeout": 60
-          },
-          {
-            "type": "command",
-            "command": "${CLAUDE_PLUGIN_ROOT}/scripts/pre-phase-advance.sh",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}\"/scripts/pre-phase-advance.sh",
             "timeout": 10
           }
         ]
@@ -49,7 +54,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "${CLAUDE_PLUGIN_ROOT}/scripts/naming-convention-enforcer.sh",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}\"/scripts/naming-convention-enforcer.sh",
             "timeout": 10
           }
         ]
@@ -59,12 +64,12 @@
         "hooks": [
           {
             "type": "command",
-            "command": "${CLAUDE_PLUGIN_ROOT}/scripts/validate-artifact-structure.sh",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}\"/scripts/validate-artifact-structure.sh",
             "timeout": 10
           },
           {
             "type": "command",
-            "command": "${CLAUDE_PLUGIN_ROOT}/scripts/tdd-gate.sh",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}\"/scripts/tdd-gate.sh",
             "timeout": 10
           }
         ]
@@ -76,24 +81,24 @@
         "hooks": [
           {
             "type": "command",
-            "command": "${CLAUDE_PLUGIN_ROOT}/scripts/post-artifact-created.sh",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}\"/scripts/post-artifact-created.sh",
             "timeout": 10
           },
           {
             "type": "command",
-            "command": "${CLAUDE_PLUGIN_ROOT}/scripts/terminology-drift-detector.sh",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}\"/scripts/terminology-drift-detector.sh",
             "timeout": 10
           },
           {
             "type": "agent",
             "if": "Write(**/artifacts/**)",
-            "prompt": "A product artifact was just written; review it against the plugin's non-negotiable methodologies. The hook input JSON is below; the artifact's path is tool_input.file_path. For a Write, its full text is tool_input.content — review that text. For an Edit, the input holds only the changed snippet — Read the file at tool_input.file_path (it is inside this project) and review the whole file as it now is. Step 1: load the review criteria by calling the Skill tool with skill 'sdlc-artifact-factory:methodology-review'. Do not try to Read plugin files by path — they are outside this project and the read will be denied. If the skill cannot be loaded, return ok false with reason 'Methodology review could not run: <the error>' — never pass an artifact you could not check. Step 2: from each methodology's 'Applies to' section, decide which of DDD, Event Storming, TDD, BDD and SOLID apply to this artifact's type and phase (the phase is the frontmatter 'phase' field or the path segment after artifacts/<product>/). Step 3: check the artifact against every Required check of each applicable methodology that can be judged from this artifact's own text. Only defects count; warnings and checks that need other files do not. If none apply or no defect is found, return ok true with a one-line reason naming the methodologies checked. Otherwise return ok false with reason starting 'Methodology defects in <path>:' then one line per defect: <methodology> — <violated check> — <remediation>. Do not modify any file. Do not invoke any other agent.\n\n$ARGUMENTS",
+            "prompt": "A product artifact was just written; review it against the plugin's non-negotiable methodologies. The hook input JSON is below; the artifact's path is tool_input.file_path. Step 0: this review applies only to a product artifact. Take each folder in that path that is named exactly artifacts, and use Glob for <path up to and including that folder>/*/_manifest.json. If no such Glob finds a manifest (the file belongs to no product), return ok true with reason 'Not a product artifact' and do nothing else: do not load any skill and do not review. For a Write, its full text is tool_input.content — review that text. For an Edit, the input holds only the changed snippet — Read the file at tool_input.file_path (it is inside this project) and review the whole file as it now is. Step 1: load the review criteria by calling the Skill tool with skill 'sdlc-artifact-factory:methodology-review'. Do not try to Read plugin files by path — they are outside this project and the read will be denied. If the skill cannot be loaded, return ok false with reason 'Methodology review could not run: <the error>' — never pass an artifact you could not check. Step 2: from each methodology's 'Applies to' section, decide which of DDD, Event Storming, TDD, BDD and SOLID apply to this artifact's type and phase (the phase is the frontmatter 'phase' field or the path segment after artifacts/<product>/). Step 3: check the artifact against every Required check of each applicable methodology that can be judged from this artifact's own text. Only defects count; warnings and checks that need other files do not. If none apply or no defect is found, return ok true with a one-line reason naming the methodologies checked. Otherwise return ok false with reason starting 'Methodology defects in <path>:' then one line per defect: <methodology> — <violated check> — <remediation>. Do not modify any file. Do not invoke any other agent.\n\n$ARGUMENTS",
             "timeout": 120
           },
           {
             "type": "agent",
             "if": "Edit(**/artifacts/**)",
-            "prompt": "A product artifact was just written; review it against the plugin's non-negotiable methodologies. The hook input JSON is below; the artifact's path is tool_input.file_path. For a Write, its full text is tool_input.content — review that text. For an Edit, the input holds only the changed snippet — Read the file at tool_input.file_path (it is inside this project) and review the whole file as it now is. Step 1: load the review criteria by calling the Skill tool with skill 'sdlc-artifact-factory:methodology-review'. Do not try to Read plugin files by path — they are outside this project and the read will be denied. If the skill cannot be loaded, return ok false with reason 'Methodology review could not run: <the error>' — never pass an artifact you could not check. Step 2: from each methodology's 'Applies to' section, decide which of DDD, Event Storming, TDD, BDD and SOLID apply to this artifact's type and phase (the phase is the frontmatter 'phase' field or the path segment after artifacts/<product>/). Step 3: check the artifact against every Required check of each applicable methodology that can be judged from this artifact's own text. Only defects count; warnings and checks that need other files do not. If none apply or no defect is found, return ok true with a one-line reason naming the methodologies checked. Otherwise return ok false with reason starting 'Methodology defects in <path>:' then one line per defect: <methodology> — <violated check> — <remediation>. Do not modify any file. Do not invoke any other agent.\n\n$ARGUMENTS",
+            "prompt": "A product artifact was just written; review it against the plugin's non-negotiable methodologies. The hook input JSON is below; the artifact's path is tool_input.file_path. Step 0: this review applies only to a product artifact. Take each folder in that path that is named exactly artifacts, and use Glob for <path up to and including that folder>/*/_manifest.json. If no such Glob finds a manifest (the file belongs to no product), return ok true with reason 'Not a product artifact' and do nothing else: do not load any skill and do not review. For a Write, its full text is tool_input.content — review that text. For an Edit, the input holds only the changed snippet — Read the file at tool_input.file_path (it is inside this project) and review the whole file as it now is. Step 1: load the review criteria by calling the Skill tool with skill 'sdlc-artifact-factory:methodology-review'. Do not try to Read plugin files by path — they are outside this project and the read will be denied. If the skill cannot be loaded, return ok false with reason 'Methodology review could not run: <the error>' — never pass an artifact you could not check. Step 2: from each methodology's 'Applies to' section, decide which of DDD, Event Storming, TDD, BDD and SOLID apply to this artifact's type and phase (the phase is the frontmatter 'phase' field or the path segment after artifacts/<product>/). Step 3: check the artifact against every Required check of each applicable methodology that can be judged from this artifact's own text. Only defects count; warnings and checks that need other files do not. If none apply or no defect is found, return ok true with a one-line reason naming the methodologies checked. Otherwise return ok false with reason starting 'Methodology defects in <path>:' then one line per defect: <methodology> — <violated check> — <remediation>. Do not modify any file. Do not invoke any other agent.\n\n$ARGUMENTS",
             "timeout": 120
           }
         ]

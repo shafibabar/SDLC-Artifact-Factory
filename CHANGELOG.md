@@ -8,6 +8,16 @@ Format: [Semantic Version] — Date — Description
 
 ## [Unreleased]
 
+### Fixed (2026-12-04: hooks stay in their lane and never switch off silently, #1568, PR #1572)
+
+- Every hook now acts only in a project that holds a product (`<project root>/artifacts/*/_manifest.json`). Other repositories are no longer blocked, warned, written to or given a `.gitignore` line; the methodology review agent returns at once for anything else. `artifacts/` counts only at the project root.
+- The memory engine's libraries install only on request (D050), with the new `/sdlc-memory-install` command. No hook installs anything (`scripts/memory-bootstrap.sh` removed). A failed or interrupted install is recorded and its half-made folder removed; models are cached in the user's cache folder.
+- Hooks read their event from standard input, so documents over 128 KB are checked and still reopen their approval; hook commands quote the plugin path; Windows line endings are accepted in documents and prevented on checkout (`.gitattributes`); a session-start check says when `python3` is missing.
+- A document is registered before it is indexed (indexing runs in the background), and the product manifest is locked and replaced in one step.
+- One shared project-root function (`scripts/sdlc_project.py`) for every hook, the phase gate, `product-state.py` and the memory engine.
+- The terminology warning now reaches Claude. The TDD gate needs a test file that holds at least one test. The portability check gained two rules (P11 argument size, P12 line endings).
+- `/sdlc-adr` and `/sdlc-artifact create` now stop and point to `/sdlc-start` when there is no product. Text updated in `memory-recall` (1.2.0), `artifact-manifest`, the TDD-gate wording in five skills and four agents (patch versions), CLAUDE.md and the README.
+
 ### Changed (2026-12-04: synthesis decisions recorded and licence line corrected, #1567)
 
 - `.claude-plugin/plugin.json` now says `AGPL-3.0-only`, matching `LICENSE`. Decisions D050 recorded.

@@ -6,7 +6,7 @@ description: >
   methodology-review hook on every artifact write and by any agent performing a self-review
   before submitting an artifact for phase gate validation. Defines what constitutes
   a pass, a warning, and a defect for each methodology in each phase.
-version: 1.3.0
+version: 1.3.1
 phase: cross-cutting
 owner: factory-governance
 created: 2026-06-24
@@ -122,7 +122,7 @@ Implementation code in Go, Python and TypeScript, its tests, and the test strate
 
 | Check | Judged on | Pass | Defect | Held in |
 |---|---|---|---|---|
-| Test file exists | Implementation file | A matching test file exists (or the file is in the gate's narrow exemptions). The `tdd-gate` hook checks existence only, never timestamps, commits or order (D048-1) | No matching test file | `scripts/tdd-gate.sh` header |
+| Test file exists | Implementation file | A matching test file exists (or the file is in the gate's narrow exemptions). The `tdd-gate` hook checks only that the file exists and holds a test, never timestamps, commits or order (D048-1) | No matching test file | `scripts/tdd-gate.sh` header |
 | Test first | Practice, not judged from history | Red, Green, Refactor: a failing test seen to fail for the expected reason, then the least code | Never inferred from commit order | `go-unit-test`, `python-unit-test` U1 |
 | Behaviour through the public surface | Test files | Tests assert observable behaviour, never private fields or call counts on the product's own code | A test asserting internal state | `go-unit-test`, `python-unit-test` U2 |
 | Behaviour names and tables | Test files | Tests named for the behaviour; Go cases in a table, Python rows in a named `parametrize` | Near-identical test functions instead of a table; unnamed rows | `go-unit-test` checklist; `python-unit-test` test-shape reference |

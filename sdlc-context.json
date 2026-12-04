@@ -828,13 +828,15 @@
       "sdlc-event-storm",
       "sdlc-adr",
       "sdlc-review",
-      "sdlc-artifact"
+      "sdlc-artifact",
+      "sdlc-memory-install"
     ],
     "status": "planned"
   },
   "hooks": {
     "_note": "Real Claude Code hooks in hooks/hooks.json (PreToolUse, PostToolUse), not settings.json. Live-verified: loaded via claude --plugin-dir and triggered with real tool calls, not just read for coherence. 9 originally planned hooks became 7 real ones \u2014 see decision D014 for why.",
     "built": [
+      "preflight-tools \u2014 SessionStart, command handler (scripts/preflight-tools.sh): says when python3 is missing, in a product only (#1568). Every hook acts only in a project that holds a product.",
       "pre-phase-advance \u2014 PreToolUse/Agent, command handler (scripts/pre-phase-advance.sh). Consolidates the original pre-phase-advance + pre-code-generation + pre-implement (D014).",
       "validate-artifact-structure \u2014 PreToolUse/Write|Edit, command handler (scripts/validate-artifact-structure.sh)",
       "naming-convention-enforcer \u2014 PreToolUse/Write, command handler (scripts/naming-convention-enforcer.sh)",

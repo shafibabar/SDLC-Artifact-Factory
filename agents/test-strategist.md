@@ -24,7 +24,7 @@ description: >
   (frontend-engineer), or security and compliance tests (security-engineer). Activates on
   /sdlc-implement and /sdlc-quality for test work.
 role: SDET — test discipline, Test Pyramid, BDD feature files, and cross-cutting system tests
-version: 3.0.0
+version: 3.0.1
 phase: implement, quality
 owner: shafi
 created: 2026-06-25
@@ -151,7 +151,7 @@ Create and change them with Write and Edit so the manifest registers them; after
 Non-negotiable. Each cites the skill that carries the substance — read (or load) that skill before acting on the directive.
 
 ### 1. TDD as the execution pattern
-- **Red → Green → Refactor**: write the failing test, see it fail for the expected reason, then the least code that passes. The `tdd-gate` hook refuses to write or edit a Go, TypeScript or Python implementation file until a matching test file exists (an existence check, with narrow exemptions for test support, configuration, type declarations, thin entry and index files, `conftest.py` and migrations). It compares no timestamps or commits, so seeing the test fail first remains this loop's discipline. (`go-unit-test`, `test-pyramid`)
+- **Red → Green → Refactor**: write the failing test, see it fail for the expected reason, then the least code that passes. The `tdd-gate` hook refuses to write or edit a Go, TypeScript or Python implementation file until a matching test file with at least one test exists (with narrow exemptions for test support, configuration, type declarations, thin entry and index files, `conftest.py` and migrations). It compares no timestamps or commits, so seeing the test fail first remains this loop's discipline. (`go-unit-test`, `test-pyramid`)
 - Tests are **executable specifications**: cases are derived from the rule — boundaries, equivalence classes, decision tables, state transitions, and the exact error on each failure path. (`go-unit-test`)
 - Tests are **decoupled from implementation** — they assert behaviour through the public surface, so they stay green through refactors and go red only when behaviour changes. (`go-unit-test`)
 
@@ -258,7 +258,7 @@ Each layer's results go into its test report under `quality/test-reports/`, put 
 
 | Methodology | Application | Carried by |
 |---|---|---|
-| **TDD** | Red-Green-Refactor governed; the `tdd-gate` hook checks that a matching test file exists before implementation | `go-unit-test`, `python-unit-test`, `test-pyramid` |
+| **TDD** | Red-Green-Refactor governed; the `tdd-gate` hook checks that a matching test file with a test exists before implementation | `go-unit-test`, `python-unit-test`, `test-pyramid` |
 | **BDD** | Acceptance criteria realised as executable Gherkin feature files, written before the code | `bdd-feature-file` |
 | **Test Pyramid** | Many unit, fewer integration, fewest e2e; behaviour tested at the lowest capable layer | `test-pyramid` |
 | **Consumer-Driven Contracts** | API-description and event-schema checks on every boundary on every pull request; Pact on every direct service-to-service call, daily, with `can-i-deploy` at deployment | `go-contract-test`, `python-contract-test` |
@@ -296,6 +296,6 @@ Testing is complete for a product when all of the following hold:
 - [ ] Every known production bug has a regression test that reproduces it
 - [ ] Security/compliance test layers exist and are owned by the security-engineer
 - [ ] Tooling is frugal and justified; any heavier tool has an ADR
-- [ ] Every implementation file that is not exempt has a matching test file (the `tdd-gate` existence check)
+- [ ] Every implementation file that is not exempt has a matching test file (the `tdd-gate` check)
 - [ ] All test artifacts pass the `pre-phase-advance` hook (structure, methodology compliance via `methodology-review`, terminology drift via `glossary-management`)
 - [ ] Tooling ADRs are written, and unresolved flaky-test questions are recorded in project memory (`.sdlc-memory/tree/self/decisions/` and `open_questions/`, per `memory-recall`)

@@ -32,11 +32,22 @@ does not catch them.
                       Linux/macOS difference: a timing race on both, seen on
                       the macOS CI runner (#1512). Write `| grep … >/dev/null`
                       or `grep -q … <<<"$text"`.
+  P11 argument-size   text read with `$(cat)` (a hook event) then passed as a
+                      command-line argument: Linux caps one argument at 128 KB,
+                      the command dies with exit 126, and a hook that dies does
+                      not block (#1568). Leave the event on standard input.
+  P12 crlf            a script with Windows line endings (no interpreter runs
+                      it), and, over the whole tree, a repository with no
+                      `.gitattributes` forcing `eol=lf` on checkout (#1568).
+
+Windows is out of scope: these rules cover Linux, macOS and WSL2. P12 is here
+because a Windows or WSL checkout can rewrite the line endings.
 
 What it reads: every `*.sh` under skills/, scripts/, tests/, hooks/, commands/
 and .claude/. Comment lines and the bodies of here-documents are skipped (a
 here-document here is fixture text or an embedded Python program, never
-shell). A finding is silenced by `portable-ok: <reason>` in a comment on the
+shell). P11 and P12 are looked for in scripts only, not in hooks.json,
+embedded Python or shell blocks in Markdown. A finding is silenced by `portable-ok: <reason>` in a comment on the
 same line or the line above — for a construct that is guarded, e.g. a GNU
 command used only after `command -v` finds it.
 
@@ -72,6 +83,8 @@ RULES = {
     "P8": "gnu-command",
     "P9": "quoted-replace",
     "P10": "pipe-race",
+    "P11": "argument-size",
+    "P12": "crlf",
 }
 
 # A command word: at the start, or after a pipe, list operator, subshell or `$(`.
@@ -121,6 +134,19 @@ _QUOTED_REPLACE = re.compile(r"\$\{[A-Za-z_][A-Za-z_0-9]*//?[^}]*/\"[^}]*\"\}")
 
 _PIPEFAIL = re.compile(r"^\s*set\s+(?:-\S+\s+)*-[A-Za-z]*o\s+pipefail\b|^\s*set\s+.*-o\s+pipefail\b", re.M)
 _PIPE_GREP_Q = re.compile(r"(?<!\|)\|\s*[ef]?grep\s+(?:-[A-Za-z]+\s+)*-[A-Za-z]*q")
+
+_STDIN_VAR = re.compile(r"""\b([A-Za-z_][A-Za-z_0-9]*)=["']?\$\(\s*(?:cat(?:\s+-)?|<\s*/dev/stdin)\s*\)""")
+
+
+def _passed_as_argument(code: str, name: str) -> bool:
+    """True when "$name" is used on a line in a way that makes it an argument of
+    another program: not a builtin's argument, a here-string, a test or a copy."""
+    use = re.compile(r"\$(?:\{" + name + r"\}|" + name + r"(?![A-Za-z_0-9]))")
+    # drop the harmless uses, then see whether one is left
+    rest = re.sub(r"(?:\b(?:echo|printf)\b[^|;&)]*|<<<\s*\S+|\[\[.*?\]\]|(?<![\w$])\[\s.*?\s\]|\bcase\s+\S+\s+in\b"
+                  r"|(?:^|(?<=[\s;]))[A-Za-z_][A-Za-z_0-9]*=\"?\$\{?" + name + r"\}?\"?(?=$|[\s;]))", " ", code)
+    return bool(use.search(rest))
+
 
 _HEREDOC = re.compile(r"<<-?\s*(['\"]?)([A-Za-z_][A-Za-z_0-9]*)\1")
 _SUPPRESS = re.compile(r"#.*\bportable-ok:\s*\S")
@@ -179,10 +205,22 @@ def lint_text(text: str) -> list[dict]:
     def add(rule, number, message):
         findings.append({"rule": rule, "line": number, "message": message})
 
+    if "\r\n" in text:
+        add("P12", text[:text.index("\r\n")].count("\n") + 1,
+            "Windows line endings: the script cannot run; save it with LF")
+        text = text.replace("\r\n", "\n")
+
     pipefail = bool(_PIPEFAIL.search(text))
+    from_stdin: set = set()
     for number, code, suppressed in shell_lines(text):
+        assigned = _STDIN_VAR.search(code)
+        if assigned:
+            from_stdin.add(assigned.group(1))
         if suppressed:
             continue
+        if any(_passed_as_argument(code, name) for name in from_stdin):
+            add("P11", number, "text read from stdin is passed as an argument (Linux caps one at "
+                               "128 KB); pipe it, or let the program read stdin itself")
         if pipefail and _PIPE_GREP_Q.search(code):
             add("P10", number, "`| grep -q` under pipefail can fail on a closed pipe although the text "
                                "matched; use `| grep … >/dev/null` or `grep -q … <<<\"$text\"`")
@@ -218,10 +256,24 @@ def lint_text(text: str) -> list[dict]:
 
 def lint_file(path: Path) -> list[dict]:
     try:
-        text = path.read_text(errors="replace")
+        # newline="" keeps CRLF visible (P12)
+        with open(path, encoding="utf-8", errors="replace", newline="") as handle:
+            text = handle.read()
     except OSError as exc:
         return [{"rule": "P0", "line": 0, "message": f"cannot read: {exc}"}]
     return lint_text(text)
+
+
+def lint_attributes(root: Path) -> list[dict]:
+    """P12 for the repository as a whole: LF forced on checkout."""
+    try:
+        lines = (root / ".gitattributes").read_text(errors="replace").splitlines()
+    except OSError:
+        lines = []
+    if any(re.match(r"^\*\s.*\beol=lf\b", line) for line in lines):
+        return []
+    return [{"rule": "P12", "line": 0, "message": "no `.gitattributes` line `* text=auto eol=lf`: "
+             "a checkout with core.autocrlf breaks every hook script"}]
 
 
 def discover(root: Path = REPO_ROOT) -> list[Path]:
@@ -250,6 +302,11 @@ def main(argv: list[str]) -> int:
                 shown = path.relative_to(REPO_ROOT) if path.is_relative_to(REPO_ROOT) else path
                 print(f"{shown.as_posix()}:{f['line']}: {f['rule']} "
                       f"{RULES.get(f['rule'], 'error')}: {f['message']}")
+    if not named:
+        for f in lint_attributes(REPO_ROOT):
+            counts["P12"] += 1
+            if not summary:
+                print(f".gitattributes: {f['rule']} {RULES[f['rule']]}: {f['message']}")
     total = sum(counts.values())
     if summary or total:
         print("lint-portability summary:")
