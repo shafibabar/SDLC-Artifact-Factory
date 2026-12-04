@@ -18,7 +18,7 @@ description: >
   mechanics, and the scanning gate in
   references/image-size-and-security-standard.md. Used by the backend-engineer
   during Implement.
-version: 2.0.0
+version: 2.0.1
 phase: implement
 owner: backend-engineer
 created: 2026-06-25
@@ -48,7 +48,7 @@ This skill produces the production `Dockerfile` and `.dockerignore`. Deployment 
 ## Multi-Stage Build Standard
 
 Two stages, always: a `build` stage with the full Go toolchain, and a final stage containing
-only the compiled binary. The toolchain, module cache, and source tree never reach the shipped
+only the compiled binary; the toolchain, module cache and source tree never reach the shipped
 image. Full annotated Dockerfile: `references/multi-stage-build-standard.md`.
 
 ```dockerfile
@@ -227,6 +227,5 @@ cache-mounted, `CGO_ENABLED=0`, `-trimpath`, `-ldflags="-s -w"` build; a final s
 `distroless`/`scratch` tag; `COPY --from=build` of only the binary; a numeric-UID `USER`; and an
 exec-form `ENTRYPOINT`. Full listing: `references/multi-stage-build-standard.md`.
 
-**`.dockerignore`** — excludes `.git`, `.github`, docs, `Makefile`, local build output
-(`bin/`, `coverage.out`), env files, and `**/*_test.go`. Full listing:
-`references/multi-stage-build-standard.md`.
+**`.dockerignore`** — excludes `.git`, `.github`, docs, `Makefile`, local build output (`bin/`,
+`coverage.out`), env files and `**/*_test.go`. Full listing: `references/multi-stage-build-standard.md`.

@@ -9,8 +9,16 @@ smoke_test_scratch_init
 
 NAME="post-artifact-created"
 
+# The hook records only into a product that exists (#1568): product-state.py
+# init writes the manifest before any artifact is written.
+started() {  # <repo> <product>
+  mkdir -p "$1/artifacts/$2"
+  printf '{"_meta":{"purpose":"Registry for %s.","how_to_use":"x","last_updated":"2026-10-12","updated_by":"x"},"product":"%s","product_slug":"%s","artifacts":[]}\n' "$2" "$2" "$2" > "$1/artifacts/$2/_manifest.json"
+}
+
 # Case 1: manifest created correctly, path derived from file_path itself,
 # NOT from cwd (this is the exact bug found and fixed during Chunk 20).
+started "$SCRATCH_DIR" testproduct
 mkdir -p "$SCRATCH_DIR/artifacts/testproduct/strategy"
 output="$(echo '{"tool_input":{"file_path":"'"$SCRATCH_DIR"'/artifacts/testproduct/strategy/vision.md"},"cwd":"/somewhere/completely/different"}' | "$REPO_ROOT/scripts/post-artifact-created.sh" 2>&1)"
 manifest="$SCRATCH_DIR/artifacts/testproduct/_manifest.json"
@@ -81,6 +89,7 @@ fi
 # own schemas/sdlc-manifest.schema.json, using the artifact's frontmatter for
 # version / producing_agent / traces_to. Before #1252 it failed with 39 errors.
 P4="$SCRATCH_DIR/p4/artifacts/lunch-tracker"
+started "$SCRATCH_DIR/p4" lunch-tracker
 mkdir -p "$P4/strategy" "$P4/design/decisions"
 printf '%s\n' '---' 'name: vision-statement' 'version: 1.2.0' 'phase: strategy' \
   'owner: product-strategist' 'created: 2026-10-11' 'summary: Office staff order lunch in one minute.' \

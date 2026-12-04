@@ -1,93 +1,97 @@
 #!/bin/bash
-# bootstrap.sh — provisions the SDLC memory engine in whichever repo this
-# plugin is enabled in. Idempotent: a repo that already has a working
-# .sdlc-memory/.venv is a fast no-op.
+# bootstrap.sh — installs the memory engine's optional search libraries into one
+# project. It runs ONLY when the user asks (/sdlc-memory-install, or by hand):
+# no hook runs it (D050).
 #
-# Installs fastembed + sqlite-vec into an isolated per-repo venv (no global
-# pip pollution, no shared daemon, nothing that depends on the OpenViking
-# repo/service). If pip/network isn't available, this still succeeds --
-# the engine falls back to dependency-free hash/lexical matching
-# (see models.py) rather than failing hard.
+#   bootstrap.sh [project folder]     default: the current project
+#
+# Installs fastembed + sqlite-vec (about 220 MB) into <root>/.sdlc-memory/.venv:
+# no global pip pollution, no shared daemon. Without them the engine uses its
+# dependency-free keyword matching (see models.py), which keeps working.
+#
+# Refuses a project that holds no product and has no .sdlc-memory/.
+# A failed or interrupted install is recorded in .sdlc-memory/.bootstrap-failed
+# and its half-made environment is removed; asking again starts afresh. The
+# downloaded models live in the user's cache folder and are never removed here.
 set -uo pipefail
 
-# Accept an explicit repo root as $1 (hook scripts pass the project cwd
-# from the JSON payload here -- hook processes run with cwd set to the
-# PLUGIN's own directory, not the project, per live-tested behavior noted
-# in scripts/post-artifact-created.sh), else SDLC_MEMORY_REPO_ROOT, else
-# fall back to git/pwd for direct/manual invocation.
-REPO_ROOT="${1:-${SDLC_MEMORY_REPO_ROOT:-$(git rev-parse --show-toplevel 2>/dev/null || pwd)}}"
+SCRIPTS="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+if ! command -v python3 >/dev/null 2>&1; then
+  echo "sdlc-memory: python3 not found, so nothing was installed" >&2
+  exit 1
+fi
+
+START="${1:-${SDLC_MEMORY_REPO_ROOT:-$(pwd)}}"
+REPO_ROOT="$(python3 -B "$SCRIPTS/sdlc_project.py" root "$START")" || exit 1
 MEM_DIR="$REPO_ROOT/.sdlc-memory"
 VENV_DIR="$MEM_DIR/.venv"
 MARKER="$VENV_DIR/.bootstrap-ok"
 FAILED_MARKER="$MEM_DIR/.bootstrap-failed"
-RETRY_COOLDOWN_SECONDS=3600
 
-mkdir -p "$MEM_DIR"
+if ! python3 -B "$SCRIPTS/sdlc_project.py" memory "$REPO_ROOT"; then
+  echo "sdlc-memory: $REPO_ROOT holds no product (artifacts/<product>/_manifest.json) and has no .sdlc-memory/, so nothing was installed. Run /sdlc-start first." >&2
+  exit 1
+fi
 
-# Every repo this plugin is enabled in gets its own .sdlc-memory/ --
-# the durable, git-committed part is .sdlc-memory/tree/**/*.md (that IS
-# the memory, meant to be shared with the team); the regeneratable/local
-# part (the venv, the derived SQLite index) should not be committed.
+if [ -f "$MARKER" ]; then
+  echo "sdlc-memory: already installed in $VENV_DIR"
+  exit 0
+fi
+
+if [ -f "$MEM_DIR/.skip-install" ]; then
+  echo "sdlc-memory: $MEM_DIR/.skip-install is present, so nothing was installed. Delete it and ask again." >&2
+  exit 1
+fi
+
+# .sdlc-memory/tree/ is the memory and is meant to be committed; the venv and
+# the index are not. The root .gitignore is edited only in a product (this
+# writes the same marker and entries as common.ensure_memory_dir).
+mkdir -p "$MEM_DIR" || exit 1
 GITIGNORE="$REPO_ROOT/.gitignore"
 MARKER_LINE="# sdlc-memory (added by SDLC-Artifact-Factory's memory engine)"
-if [ -f "$GITIGNORE" ] && ! grep -qF "$MARKER_LINE" "$GITIGNORE" 2>/dev/null; then
+has_product=0
+for manifest in "$REPO_ROOT"/artifacts/*/_manifest.json; do
+  [ -f "$manifest" ] && has_product=1
+done
+if [ "$has_product" -eq 1 ] && ! grep -qF "$MARKER_LINE" "$GITIGNORE" 2>/dev/null; then
   {
-    echo ""
+    [ -s "$GITIGNORE" ] && echo ""
     echo "$MARKER_LINE"
     echo ".sdlc-memory/.venv/"
     echo ".sdlc-memory/index.db"
   } >> "$GITIGNORE"
-elif [ ! -f "$GITIGNORE" ]; then
-  {
-    echo "$MARKER_LINE"
-    echo ".sdlc-memory/.venv/"
-    echo ".sdlc-memory/index.db"
-  } > "$GITIGNORE"
 fi
 
-if [ -f "$MARKER" ]; then
-  exit 0
-fi
+INSTALLED=0
+record() { echo "$(date +%s) $1" > "$FAILED_MARKER"; }
+cleanup() {
+  [ "$INSTALLED" -eq 1 ] && return 0
+  rm -rf "$VENV_DIR"
+}
 
-# Opt-out: a repo that doesn't want the ~220 MB local install keeps the
-# dependency-free keyword search instead. Create .sdlc-memory/.skip-install.
-if [ -f "$MEM_DIR/.skip-install" ]; then
-  exit 0
-fi
+rm -rf "$VENV_DIR"   # left over from an install that was killed outright
+record "install started and did not finish"
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM HUP
 
-# This hook runs before every Agent invocation (see scripts/memory-bootstrap.sh)
-# -- if install failed (offline, no pip, etc.) don't eat the full install
-# latency again on every single agent call. Retry at most once per hour.
-if [ -f "$FAILED_MARKER" ]; then
-  last_attempt="$(cat "$FAILED_MARKER" 2>/dev/null || echo 0)"
-  now="$(date +%s)"
-  if [ $((now - last_attempt)) -lt "$RETRY_COOLDOWN_SECONDS" ]; then
-    exit 0
-  fi
-fi
+give_up() {
+  record "$1"
+  echo "sdlc-memory: $1. Nothing was left half-installed; keyword search is used. Ask again to retry." >&2
+  exit 1
+}
 
-PYTHON_BIN="$(command -v python3 || true)"
-if [ -z "$PYTHON_BIN" ]; then
-  echo "sdlc-memory: python3 not found; falling back to dependency-free matching" >&2
-  exit 0
-fi
-
-if [ ! -d "$VENV_DIR" ]; then
-  "$PYTHON_BIN" -m venv "$VENV_DIR" 2>/dev/null || {
-    echo "sdlc-memory: could not create venv; falling back to dependency-free matching" >&2
-    date +%s > "$FAILED_MARKER"
-    exit 0
-  }
-fi
-
+python3 -m venv "$VENV_DIR" || give_up "could not create a Python environment (on Ubuntu: install python3-venv)"
+# The environment ignores itself, wherever the root .gitignore was not edited.
+echo '*' > "$VENV_DIR/.gitignore"
 "$VENV_DIR/bin/pip" install --quiet --upgrade pip >/dev/null 2>&1
-if "$VENV_DIR/bin/pip" install --quiet fastembed sqlite-vec >/dev/null 2>&1; then
-  touch "$MARKER"
-  rm -f "$FAILED_MARKER"
-  echo "sdlc-memory: installed $(du -sh "$VENV_DIR" 2>/dev/null | cut -f1) into $VENV_DIR"
-else
-  echo "sdlc-memory: dependency install failed (offline?); falling back to dependency-free matching" >&2
-  date +%s > "$FAILED_MARKER"
-fi
+"$VENV_DIR/bin/pip" install --quiet fastembed sqlite-vec >/dev/null 2>&1 \
+  || give_up "dependency install failed (offline?)"
 
-exit 0
+touch "$MARKER"
+INSTALLED=1
+rm -f "$FAILED_MARKER"
+echo "sdlc-memory: installed $(du -sh "$VENV_DIR" 2>/dev/null | cut -f1) into $VENV_DIR"
+echo "sdlc-memory: the search models are downloaded on first use into your user cache folder (~/.cache/sdlc-artifact-factory/models)."
+echo "sdlc-memory: to remove it: rm -rf '$VENV_DIR'. Re-index existing files with ingest.py --all."

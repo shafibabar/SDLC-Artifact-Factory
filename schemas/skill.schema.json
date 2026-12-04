@@ -90,7 +90,7 @@
         "stable",
         "complete"
       ],
-      "description": "Optional. Maturity of the skill's content."
+      "description": "Optional. How far the skill may be relied on. experimental: being written or rewritten, and no agent should preload it. stable: passes the structure and layout checks and is in use (the normal value). complete: stable, and no further work on it is planned. Whether a skill has been rebuilt and evaluated is not recorded here: it is derived from evals/<skill>/ (catalog has_evals)."
     },
     "sources": {
       "type": "array",

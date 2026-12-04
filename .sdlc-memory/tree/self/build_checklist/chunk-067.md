@@ -1,6 +1,6 @@
 # Chunk 67: Architecture Review campaign chartered (v0) — resumable structure committed; execution gated on go
 
-**Status:** chartered (execution not started)
+**Status:** complete — the charter was written; P1 to P4 ran afterwards (chunks 68 to 71) and P5 started (chunk 72). Corrected 2026-12-04 (#1569).
 
 **Completed:** 
 

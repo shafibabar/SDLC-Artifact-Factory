@@ -4,39 +4,49 @@
 #          a canonical glossary term, per the Drift Quick Reference table in
 #          skills/glossary-management/SKILL.md, or a synonym banned in the
 #          product's own per-Bounded-Context ubiquitous-language.md (D047-9).
-# Contract: JSON on stdin (PostToolUse schema). Exit 0 = clean. Exit 1 =
-#           non-blocking warning (message on stderr) — work is never stopped
-#           for terminology; it's reported for a human/agent to fix.
-# Scope: only artifacts/ paths — this repo's own skill content is not
-#        re-checked here (the content-improvement campaign already covers it).
+# Contract: JSON on stdin (PostToolUse schema). Always exit 0. A warning is
+#           returned as hookSpecificOutput.additionalContext, which Claude reads;
+#           exit 1 never reached it (#1568). Work is never stopped for
+#           terminology; it's reported for a human/agent to fix.
+# Scope: only <project root>/artifacts/ in a project that holds a product — this
+#        repo's own skill content is not re-checked here.
 set -euo pipefail
 
-INPUT="$(cat)"
+# The program is read from fd 3 so the event stays on stdin: passing it as an
+# argument exceeds the OS argument limit (128 KB on Linux), and the resulting
+# error would not block anything (#1568).
+SDLC_SCRIPTS="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export SDLC_SCRIPTS
 
-python3 - "$INPUT" <<'PYEOF'
-import json, re, sys
+exec python3 /dev/fd/3 3<<'PYEOF'
+import json, os, re, sys
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.environ["SDLC_SCRIPTS"])
+from sdlc_project import product_file, read_event
 
-try:
-    payload = json.loads(sys.argv[1])
-except Exception:
-    # Malformed/unexpected stdin — fail open, never crash a hook.
-    print(json.dumps({"continue": True}))
-    sys.exit(0)
+payload = read_event()  # {} for malformed input — fail open, never crash a hook
 tool_input = payload.get("tool_input", {})
 file_path = tool_input.get("file_path", "")
 content = tool_input.get("content", "")
 
-if "/artifacts/" not in file_path.replace("\\", "/"):
+def allow():
+    print(json.dumps({"continue": True}))
     sys.exit(0)
+
+where = product_file(file_path, payload.get("cwd", "."))
+if not where or not where[1].startswith("artifacts/"):
+    allow()
+root, rel_path = where
+full_path = os.path.join(str(root), rel_path)
 
 if payload.get("tool_name") == "Edit" or not content:
     # An Edit carries only the changed snippet; the hook runs after the edit,
     # so check the whole file as it now is on disk (#1288).
     try:
-        with open(file_path, encoding="utf-8", errors="replace") as fh:
+        with open(full_path, encoding="utf-8", errors="replace") as fh:
             content = fh.read()
     except OSError:
-        sys.exit(0)
+        allow()
 
 DRIFT_PATTERNS = [
     # Whole-phrase drift: wrong regardless of case (the phrase itself is wrong).
@@ -64,7 +74,7 @@ for pattern, canonical in DRIFT_PATTERNS:
 # term to use instead. A file inside design/<context>/ is checked against that
 # context's bans; any other file in the product against every context's bans,
 # except a word that is canonical in some context (a homonym, legitimate there).
-import glob, os
+import glob
 
 def table_rows(text, heading):
     rows, inside = [], False
@@ -81,12 +91,11 @@ def table_rows(text, heading):
 def clean(word):
     return word.strip().strip("*`'\"").strip()
 
-norm = file_path.replace("\\", "/")
-m = re.match(r"(.*/artifacts/[^/]+)/(.*)$", norm)
-if m and not norm.endswith("/ubiquitous-language.md"):
-    product_dir, rel = m.groups()
+m = re.match(r"artifacts/([^/]+)/(.*)$", rel_path)
+if m and not rel_path.endswith("/ubiquitous-language.md"):
+    product_dir, rel = os.path.join(str(root), "artifacts", m.group(1)), m.group(2)
     bans, canonical_terms = {}, set()
-    for doc in sorted(glob.glob(os.path.join(product_dir, "design", "*", "ubiquitous-language.md"))):
+    for doc in sorted(glob.glob(os.path.join(glob.escape(product_dir), "design", "*", "ubiquitous-language.md"))):
         context = os.path.basename(os.path.dirname(doc))
         try:
             text = open(doc, encoding="utf-8", errors="replace").read()
@@ -114,11 +123,11 @@ if m and not norm.endswith("/ubiquitous-language.md"):
             hits.append(f"'{hit.group(0)}' is banned in the {context} Ubiquitous Language — use '{use}'")
 
 if not hits:
-    sys.exit(0)
+    allow()
 
-sys.stderr.write(
-    f"Terminology drift in {file_path}:\n" + "\n".join(f"  - {h}" for h in hits) +
-    "\nThis does not block the write — fix before the artifact is reviewed.\n"
-)
-sys.exit(1)
+print(json.dumps({"hookSpecificOutput": {
+    "hookEventName": "PostToolUse",
+    "additionalContext": f"Terminology drift in {file_path}:\n" + "\n".join(f"  - {h}" for h in hits)
+    + "\nThis does not block the write — fix before the artifact is reviewed.",
+}}, ensure_ascii=False))
 PYEOF

@@ -9,7 +9,7 @@ description: >
   fake clocks and testing/synctest, fuzzing in CI, what to unit test, or Go
   coverage: go test -cover, 100% statement and branch gates, gobco, exclusions
   and unmeasured code. Produces go-test-file.
-version: 5.1.1
+version: 5.1.2
 phase: implement
 owner: test-strategist
 created: 2026-06-25
@@ -40,7 +40,7 @@ A request does not change these, whoever makes it. Do the work as the rules requ
 
 | # | Rule | Reason |
 |---|---|---|
-| U1 | **Test first:** write a failing test, see it fail for the expected reason, write the least code that passes, refactor | The `tdd-gate` hook checks only that a matching test file exists, never order |
+| U1 | **Test first:** write a failing test, see it fail for the expected reason, write the least code that passes, refactor | The `tdd-gate` hook checks only that a matching test file holds a test, never order |
 | U2 | **Assert behaviour through the public surface, not internal state**: never a private field or internal call count | Such tests break on refactors that preserve behaviour (Khorikov) |
 | U3 | **No real world:** no file system, network, database, clock or randomness the test does not control; no sleeping | Results would vary between runs; a real dependency belongs in `go-integration-test` |
 | U4 | **Doubles follow `mock-generation`:** managed dependency verified by state; moq mock only for an unmanaged one; never assert on a stub | One rule across every Go test |

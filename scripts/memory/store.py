@@ -21,7 +21,7 @@ import sqlite3
 from pathlib import Path
 from typing import Any, Iterable, Optional
 
-from common import context_id, db_path, ensure_memory_dir, memory_root
+from common import context_id, db_path, ensure_memory_dir, find_repo_root, memory_allowed, memory_root
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS contexts (
@@ -53,9 +53,16 @@ CREATE VIRTUAL TABLE IF NOT EXISTS contexts_fts USING fts5(
 
 
 def connect(repo_root: Optional[Path] = None) -> sqlite3.Connection:
-    path = db_path(repo_root)
-    ensure_memory_dir(repo_root)
-    conn = sqlite3.connect(str(path))
+    """The project's index; an empty in-memory one where the engine may not
+    write (no product, no .sdlc-memory/), so a search there answers empty."""
+    root = repo_root or find_repo_root()
+    if memory_allowed(root):
+        ensure_memory_dir(root)
+        path = str(db_path(root))
+    else:
+        path = ":memory:"
+    # Writes index in the background and can overlap: wait rather than fail.
+    conn = sqlite3.connect(path, timeout=30)
     conn.row_factory = sqlite3.Row
     _try_load_sqlite_vec(conn)
     conn.executescript(SCHEMA)

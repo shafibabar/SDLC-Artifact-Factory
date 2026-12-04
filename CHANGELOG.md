@@ -8,6 +8,37 @@ Format: [Semantic Version] — Date — Description
 
 ## [Unreleased]
 
+### Changed (2026-12-04: last four agents at the standard, Architecture Review closed, #1570, PR #1574)
+
+- `data-engineer` 2.0.0, `security-architect` 2.0.0, `security-engineer` 2.0.0, `ux-architect` 3.0.0: trigger-surface descriptions, `produces`/`domain`/`status`, Owns / Does not own, Behavioral Directives, and a new acceptance test each (`tests/agents/`).
+- No input is required when the product's size skips or leaves out the document; each agent names the substitute (P09-5). `data-engineer` preloads `go-unit-test` and `go-integration-test`, as `backend-engineer` does. Completion checklists no longer claim to pass the `pre-phase-advance` hook (P09-22, these four only).
+- The Architecture Review campaign is closed: P5 complete (13 of 13 agents), P6 to P9 dropped (D050).
+- Removed `schemas/workflow.schema.json` and its test: the contract for the dropped P7, used by nothing else.
+- Catalog rebuilt.
+
+### Fixed (2026-12-04: records and checks tell the truth, synthesis package 2, #1569, PR #1573)
+
+- **Records:** CLAUDE.md, the READMEs, `sdlc-context.json`, the handoff, the build checklist, the Architecture Review record and `/skill-refactor` corrected. Work Record: each thing is written once, and records go in the same pull request as the change.
+- **Gate (now blocking):** broken references from commands, agents and hooks; component names; the skill layout; the per-skill structure rubric; every skill has a test or evals (`memory-recall` listed as the exception). Fixed the validator's false cross-skill case and three real failures (`go-dockerfile` 2.0.1, `reporting-spec` 2.2.0, `runbook-authoring` 1.3.0).
+- **Tests:** `--changed` covers every changed file and fails when nothing is selected; `--list` added; paid tests are announced. The two chaos tests are much faster. Tests no longer hard-code component counts.
+- **CI:** records-only changes run the gate alone on Linux; macOS runs only for scripts, tests, hooks or workflows (`scripts/classify-changes.sh`).
+- **Board script:** `exec_complete.py` merges only after CI is green for the pushed commit.
+- **Tidy-up:** `SETUP.md` and `requirements-dev.txt` added; machine-only Claude files ignored; `status` values defined; the one-off `migrate_context.py` and the empty `lsp/`, `mcp/`, `monitors/`, `output-styles/`, `themes/` folders removed (`memory-recall` 1.2.1).
+
+### Fixed (2026-12-04: hooks stay in their lane and never switch off silently, #1568, PR #1572)
+
+- Every hook now acts only in a project that holds a product (`<project root>/artifacts/*/_manifest.json`). Other repositories are no longer blocked, warned, written to or given a `.gitignore` line; the methodology review agent returns at once for anything else. `artifacts/` counts only at the project root.
+- The memory engine's libraries install only on request (D050), with the new `/sdlc-memory-install` command. No hook installs anything (`scripts/memory-bootstrap.sh` removed). A failed or interrupted install is recorded and its half-made folder removed; models are cached in the user's cache folder.
+- Hooks read their event from standard input, so documents over 128 KB are checked and still reopen their approval; hook commands quote the plugin path; Windows line endings are accepted in documents and prevented on checkout (`.gitattributes`); a session-start check says when `python3` is missing.
+- A document is registered before it is indexed (indexing runs in the background), and the product manifest is locked and replaced in one step.
+- One shared project-root function (`scripts/sdlc_project.py`) for every hook, the phase gate, `product-state.py` and the memory engine.
+- The terminology warning now reaches Claude. The TDD gate needs a test file that holds at least one test. The portability check gained two rules (P11 argument size, P12 line endings).
+- `/sdlc-adr` and `/sdlc-artifact create` now stop and point to `/sdlc-start` when there is no product. Text updated in `memory-recall` (1.2.0), `artifact-manifest`, the TDD-gate wording in five skills and four agents (patch versions), CLAUDE.md and the README.
+
+### Changed (2026-12-04: synthesis decisions recorded and licence line corrected, #1567)
+
+- `.claude-plugin/plugin.json` now says `AGPL-3.0-only`, matching `LICENSE`. Decisions D050 recorded.
+
 ### Added (2026-12-03: Fresh-Eyes discovery passes 09 to 12, #1564, PR #1565)
 
 - Discovery findings for agents, commands, hooks, scripts and schemas (pass 09), maintainability (10), portability (11), and the synthesis with seven work packages and the Architecture Review re-plan (12), under `discovery/fresh-eyes/`. Findings only; nothing outside `discovery/` was changed apart from this entry.

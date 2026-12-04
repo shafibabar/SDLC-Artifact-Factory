@@ -6,10 +6,10 @@ running fully local/offline -- no network calls at query time, no
 dependency on the OpenViking repo or service.
 
 Preferred backend: `fastembed` (ONNX, CPU, no torch, no server) for both
-dense embeddings and cross-encoder rerank -- installed per-repo by
-scripts/memory/bootstrap.sh into <repo>/.sdlc-memory/.venv.
+dense embeddings and cross-encoder rerank -- installed per-repo, only when the
+user asks, by scripts/memory/bootstrap.sh into <repo>/.sdlc-memory/.venv.
 
-If fastembed isn't installed yet (bootstrap hasn't run, or offline with no
+If fastembed isn't installed (the user has not asked for it, or offline with no
 cached model), both embedding and rerank degrade to deterministic,
 dependency-free fallbacks so the rest of the pipeline (BM25 + hierarchical
 walk + hotness) keeps working correctly, just with weaker semantic
@@ -21,8 +21,10 @@ from __future__ import annotations
 
 import hashlib
 import math
+import os
 import re
 from functools import lru_cache
+from pathlib import Path
 from typing import Optional
 
 from common import load_config
@@ -37,7 +39,7 @@ def _tokenize(text: str) -> list[str]:
 def _hash_embedding(text: str, dim: int) -> list[float]:
     """Deterministic, dependency-free bag-of-hashed-tokens embedding.
     Not semantic, but stable, fast, and good enough to keep the pipeline
-    functional before fastembed is provisioned."""
+    functional without fastembed."""
     vec = [0.0] * dim
     for tok in _tokenize(text):
         h = int(hashlib.md5(tok.encode("utf-8")).hexdigest(), 16)
@@ -46,18 +48,29 @@ def _hash_embedding(text: str, dim: int) -> list[float]:
     return [v / norm for v in vec]
 
 
+def model_cache_dir() -> str:
+    """Where downloaded models are kept: the user's cache folder, shared by all
+    projects, untouched by a reboot or by a failed install. fastembed's own
+    default is the system temp folder, which a reboot clears (#1568)."""
+    explicit = os.environ.get("FASTEMBED_CACHE_PATH")
+    if explicit:
+        return explicit
+    base = os.environ.get("XDG_CACHE_HOME") or str(Path.home() / ".cache")
+    return str(Path(base) / "sdlc-artifact-factory" / "models")
+
+
 @lru_cache(maxsize=1)
 def _fastembed_embedder(model_name: str):
     from fastembed import TextEmbedding  # type: ignore
 
-    return TextEmbedding(model_name=model_name)
+    return TextEmbedding(model_name=model_name, cache_dir=model_cache_dir())
 
 
 @lru_cache(maxsize=1)
 def _fastembed_reranker(model_name: str):
     from fastembed.rerank.cross_encoder import TextCrossEncoder  # type: ignore
 
-    return TextCrossEncoder(model_name=model_name)
+    return TextCrossEncoder(model_name=model_name, cache_dir=model_cache_dir())
 
 
 class Embedder:

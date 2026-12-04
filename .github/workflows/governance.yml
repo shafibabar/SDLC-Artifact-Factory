@@ -1,20 +1,19 @@
 name: governance
 
-# Architecture Review governance gate (P1.9, closes #790), run on Linux and on
-# macOS (#1510): every script in this repository must behave the same on both.
+# Architecture Review governance gate (P1.9, closes #790), run on Linux and, when
+# it matters, on macOS (#1510): every script in this repository must behave the
+# same on both.
 #
-# Each job runs:
-#   1. scripts/lint-all.sh — the single gate that bundles, in order:
-#        * schema + arch tests           (BLOCKING)
-#        * scripts/lint-manifests.py     (BLOCKING)
-#        * scripts/lint-duplication.py   (report-only)
-#        * scripts/lint-relationships.py (BLOCKING)
-#        * build-catalog.py --check      (BLOCKING)
-#        * scripts/lint-skill-layout.py  (report-only)
-#        * scripts/lint-portability.py   (BLOCKING)
-#      The step fails iff a BLOCKING check fails.
-#   2. tests/run-smoke-tests.sh scripts schemas arch — the tests that need no
-#      model call. The pass counts on the two systems must match.
+# What runs (decided by scripts/classify-changes.sh from the changed files, #1569):
+#   always                                      the gate on Linux
+#   unless only records changed                 + the script tests on Linux
+#   scripts, tests, hooks or workflows changed  + the gate and tests on macOS
+# When the changed files cannot be worked out, everything runs.
+#
+#   * the gate is scripts/lint-all.sh; its header lists its steps and which of
+#     them block.
+#   * the script tests are tests/run-smoke-tests.sh scripts schemas arch, the
+#     tests that need no model call. The pass counts on the two systems must match.
 #
 # The macOS job puts only the system folders (and the Python that was set up)
 # on the PATH and starts /bin/bash, which is Bash 3.2, so a script that leans on
@@ -26,13 +25,30 @@ on:
     branches: [main]
 
 jobs:
-  governance:
-    name: governance gate + script tests (${{ matrix.os }})
-    runs-on: ${{ matrix.os }}
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, macos-latest]
+  changes:
+    name: what changed
+    runs-on: ubuntu-latest
+    outputs:
+      tests: ${{ steps.classify.outputs.tests }}
+      macos: ${{ steps.classify.outputs.macos }}
+    steps:
+      - name: Check out the repository with its history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Classify the changed files
+        id: classify
+        env:
+          BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          git diff --name-only --no-renames "$BASE...HEAD" | bash scripts/classify-changes.sh | tee -a "$GITHUB_OUTPUT"
+
+  linux:
+    name: governance gate + script tests (ubuntu-latest)
+    needs: changes
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
     steps:
       - name: Check out the repository
         uses: actions/checkout@v4
@@ -43,21 +59,43 @@ jobs:
           python-version: "3.12"
 
       - name: Install linter dependencies
-        run: pip install pyyaml jsonschema
+        run: pip install -r requirements-dev.txt
 
       - name: Set a git identity for the tests that build a scratch repository
         run: |
           git config --global user.email "ci@example.invalid"
           git config --global user.name "ci"
 
-      - name: Run the governance gate and the script tests (Linux)
-        if: runner.os == 'Linux'
+      - name: Run the governance gate
+        run: bash scripts/lint-all.sh
+
+      - name: Run the script tests (skipped when only records changed)
+        if: ${{ needs.changes.outputs.tests != 'false' }}
+        run: bash tests/run-smoke-tests.sh scripts schemas arch
+
+  macos:
+    name: governance gate + script tests (macos-latest)
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.macos != 'false' }}
+    runs-on: macos-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install linter dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Set a git identity for the tests that build a scratch repository
         run: |
-          bash scripts/lint-all.sh
-          bash tests/run-smoke-tests.sh scripts schemas arch
+          git config --global user.email "ci@example.invalid"
+          git config --global user.name "ci"
 
       - name: Run the governance gate and the script tests (stock macOS tools)
-        if: runner.os == 'macOS'
         run: |
           STOCK_PATH="$(dirname "$(command -v python3)"):/usr/bin:/bin:/usr/sbin:/sbin"
           env PATH="$STOCK_PATH" /bin/bash --version | head -1

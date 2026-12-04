@@ -153,6 +153,34 @@ quiet("grep -q with a here-string under pipefail", PF + 'if grep -qF -- "$sub" <
 quiet("grep -q on a file under pipefail", PF + 'if [ -f f ] || grep -q x f; then :; fi')
 quiet("pipefail mentioned only in a comment", '# set -o pipefail is not used here\necho x | grep -q x')
 
+# --- P11 a hook event passed as a command-line argument --------------------------
+CAT = 'INPUT="$(cat)"\n'
+check("P11: the event passed to python3 is flagged", rules(CAT + """python3 - "$INPUT" <<'PY'\nPY\n""") == ["P11"])
+check("P11: passed after a multi-line program is flagged", rules(CAT + """X="$(python3 -c '\nprint(1)\n' "$INPUT")"\n""") == ["P11"])
+check("P11: passed to a script is flagged", rules('EVENT=$(cat)\n./check.sh "${EVENT}"\n') == ["P11"])
+check("P11: the finding is on the line that passes it", [f["line"] for f in P.lint_text(CAT + 'echo hi\njq . "$INPUT"\n')] == [3])
+quiet("echoed to a pipe", CAT + """echo "$INPUT" | python3 x.py""")
+quiet("printf to a pipe", CAT + """printf '%s' "$INPUT" | python3 x.py""")
+quiet("a here-string", CAT + 'python3 x.py <<<"$INPUT"')
+quiet("a test of the variable", CAT + '[[ -n "$INPUT" ]] || exit 0\n[ -z "$INPUT" ] && exit 0')
+quiet("a pattern match", CAT + """case "$INPUT" in *x*) ;; esac""")
+quiet("copied to another variable", CAT + 'COPY="$INPUT"')
+quiet("a variable not read from stdin", 'INPUT="$(cat file)"\npython3 x.py "$INPUT"')
+
+# --- P12 Windows line endings ------------------------------------------------------
+check("P12: a script with CRLF line endings is flagged", rules("#!/bin/bash\r\necho ok\r\n") == ["P12"])
+check("P12: reported once, not per line", len(P.lint_text("a\r\nb\r\nc\r\n")) == 1)
+with tempfile.TemporaryDirectory() as td:
+    crlf = Path(td) / "crlf.sh"
+    crlf.write_bytes(b"#!/bin/bash\r\necho ok\r\n")
+    check("P12: seen when read from a file", [f["rule"] for f in P.lint_file(crlf)] == ["P12"])
+    root = Path(td) / "repo"
+    root.mkdir()
+    check("P12: a repository without .gitattributes eol=lf is flagged", [f["rule"] for f in P.lint_attributes(root)] == ["P12"])
+    (root / ".gitattributes").write_text("* text=auto eol=lf\n")
+    check("P12: .gitattributes with eol=lf is clean", P.lint_attributes(root) == [])
+check("the docstring says Windows is out of scope", "Windows is out of scope" in P.__doc__)
+
 # --- what is not shell --------------------------------------------------------
 quiet("a here-document body (embedded Python)", """python3 - "$1" <<'PY'
 import re

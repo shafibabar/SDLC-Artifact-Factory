@@ -11,30 +11,33 @@
 # Contract: JSON on stdin (SessionStart schema). Never blocks.
 set -uo pipefail
 
-INPUT="$(cat)"
-PLUGIN_ROOT="${CLAUDE_PLUGIN_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
+SDLC_SCRIPTS="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PLUGIN_ROOT="${CLAUDE_PLUGIN_ROOT:-$(dirname "$SDLC_SCRIPTS")}"
 MEM="$PLUGIN_ROOT/scripts/memory"
+export SDLC_SCRIPTS
 
-python3 - "$INPUT" "$MEM" <<'PYEOF'
+# The program is read from fd 3 so the event stays on stdin (an argument is
+# capped at 128 KB on Linux).
+exec python3 /dev/fd/3 "$MEM" 3<<'PYEOF'
 import json, os, sys
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.environ["SDLC_SCRIPTS"])
+from sdlc_project import find_project_root, memory_allowed, read_event
 
-try:
-    payload = json.loads(sys.argv[1])
-except Exception:
-    payload = {}
-mem_dir = sys.argv[2]
-cwd = payload.get("cwd") or "."
+payload = read_event()
+mem_dir = sys.argv[1]
+root = find_project_root(payload.get("cwd") or ".")
 
 def done(extra=None):
     print(json.dumps(extra or {"continue": True}))
     sys.exit(0)
 
-os.environ["SDLC_MEMORY_REPO_ROOT"] = cwd
+os.environ["SDLC_MEMORY_REPO_ROOT"] = str(root)
 sys.path.insert(0, mem_dir)
 
 # Orientation is read-only: in a repo with no index yet there is nothing to
 # show, and creating .sdlc-memory/ here (before any .gitignore) was #1258.
-if not os.path.exists(os.path.join(cwd, ".sdlc-memory", "index.db")):
+if not memory_allowed(root) or not (root / ".sdlc-memory" / "index.db").exists():
     done()
 
 try:

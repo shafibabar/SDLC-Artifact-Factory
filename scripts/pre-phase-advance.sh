@@ -15,17 +15,19 @@
 # skills/pre-phase-advance references, if extended later.
 set -euo pipefail
 
-INPUT="$(cat)"
+# The program is read from fd 3 so the event stays on stdin: passing it as an
+# argument exceeds the OS argument limit (128 KB on Linux), and the resulting
+# error would not block anything (#1568).
+SDLC_SCRIPTS="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export SDLC_SCRIPTS
 
-python3 - "$INPUT" <<'PYEOF'
-import json, sys, os, pathlib
+exec python3 /dev/fd/3 3<<'PYEOF'
+import json, os, sys, pathlib
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.environ["SDLC_SCRIPTS"])
+from sdlc_project import find_project_root, read_event
 
-try:
-    payload = json.loads(sys.argv[1])
-except Exception:
-    # Malformed/unexpected stdin — fail open, never crash a hook.
-    print(json.dumps({"continue": True}))
-    sys.exit(0)
+payload = read_event()  # {} for malformed input — fail open, never crash a hook
 subagent = payload.get("tool_input", {}).get("subagent_type", "")
 cwd = payload.get("cwd", ".")
 
@@ -91,7 +93,7 @@ if preceding is None:
 
 # Product state lives in the manifest (proposal 13). No manifest = no product
 # started in this repo, so there is nothing to gate (plugin development, other repos).
-manifests = sorted(pathlib.Path(cwd).glob("artifacts/*/_manifest.json"))
+manifests = sorted(find_project_root(cwd).glob("artifacts/*/_manifest.json"))
 if not manifests:
     allow()
 if len(manifests) > 1:

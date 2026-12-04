@@ -8,8 +8,8 @@ foundation the P1 linters and the P3 catalog import, so its contract is pinned
 to the live component tree. Asserts:
 
   * the skill count equals the number of skills/*/SKILL.md on disk (not a
-    pinned number: the Fresh-Eyes waves add skills), and exact agent and
-    command counts (13, 15) — a drift means the manifest missed a component;
+    pinned number: the Fresh-Eyes waves add skills), and likewise the agent and
+    command counts — a drift means the manifest missed a component;
   * filesystem-DERIVED booleans are computed correctly for a known skill
     (derived flags are checked against filesystem truth for every skill);
   * authored frontmatter is parsed correctly (fields, inline lists, block
@@ -77,8 +77,11 @@ hooks = m.load_hooks()
 # --- counts against the real repo -------------------------------------------
 FS_SKILLS = len(list((Path(__file__).resolve().parents[2] / "skills").glob("*/SKILL.md")))
 check(f"skill count matches skills/*/SKILL.md on disk ({FS_SKILLS}; got {len(skills)})", len(skills) == FS_SKILLS)
-check(f"agent count is 13 (got {len(agents)})", len(agents) == 13)
-check(f"command count is 15 (got {len(commands)})", len(commands) == 15)
+FS_AGENTS = len(list((Path(__file__).resolve().parents[2] / "agents").glob("*.md")))
+FS_COMMANDS = len(list((Path(__file__).resolve().parents[2] / "commands").glob("*.md")))
+check(f"agent count matches agents/*.md on disk ({FS_AGENTS}; got {len(agents)})", len(agents) == FS_AGENTS > 0)
+check(f"command count matches commands/*.md on disk ({FS_COMMANDS}; got {len(commands)})",
+      len(commands) == FS_COMMANDS > 0)
 
 # --- deterministic ordering --------------------------------------------------
 check("skills sorted by name", [r["name"] for r in skills] == sorted(r["name"] for r in skills))
@@ -166,7 +169,7 @@ check("scalars parsed (version, phase, owner)",
       (_fx_fm.get("version"), _fx_fm.get("phase"), _fx_fm.get("owner")) == ("4.0.0", "design", "enterprise-architect"))
 
 # --- optional fields default correctly where absent --------------------------
-# P2 (Skill Manifest Enrichment) is complete: all 186 skills now author
+# P2 (Skill Manifest Enrichment) is complete: every skill now authors
 # produces/domain/status, so the absent-optional-field contract can no longer be
 # pinned to a real skill that happens to lack them. It is pinned to a synthetic
 # frontmatter fixture instead — the parser contract is unchanged — and the real

@@ -15,3 +15,8 @@ evals/**/results/
 
 # macOS Finder metadata
 .DS_Store
+
+# Claude Code files that belong to one machine (never commit them)
+.claude/settings.local.json
+.claude/scheduled_tasks.lock
+.claude/worktrees/

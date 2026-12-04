@@ -14,7 +14,7 @@ description: >
   mocks the hook and passes but the page is broken", "axe passes so contrast
   is fine?", "add a data-testid", "the error test times out", "is 80% coverage
   enough". Produces react-component-tests.
-version: 3.0.4
+version: 3.0.5
 phase: implement
 owner: frontend-engineer
 created: 2026-06-25

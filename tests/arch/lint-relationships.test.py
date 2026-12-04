@@ -25,8 +25,10 @@ Prints PASS/FAIL lines; exits 0 iff every check passed. Standalone-runnable:
 """
 
 import importlib.util
+import json
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -183,7 +185,8 @@ real = L.run_checks(real_skills, real_agents)
 
 FS_SKILLS = len(list((REPO_ROOT / "skills").glob("*/SKILL.md")))
 check(f"real repo skills match skills/*/SKILL.md on disk ({FS_SKILLS}; got {len(real_skills)})", len(real_skills) == FS_SKILLS)
-check(f"real repo has 13 agents (got {len(real_agents)})", len(real_agents) == 13)
+FS_AGENTS = len(list((REPO_ROOT / "agents").glob("*.md")))
+check(f"real repo agents match agents/*.md on disk ({FS_AGENTS}; got {len(real_agents)})", len(real_agents) == FS_AGENTS)
 
 # The agent-skills contract IS clean on the real tree — assert it stays so.
 check(
@@ -255,6 +258,101 @@ try:
     check("linter is a pure read (git status unchanged)", before == after)
 except Exception as exc:  # pragma: no cover - git absent
     print(f"PASS: lint-relationships (purity check skipped — git unavailable: {exc})")
+
+
+# ===========================================================================
+# 3. FILE REFERENCES AND NAMES (#1569, P09-14) — fixture trees, one fault each
+# ===========================================================================
+AGENT_MD = "---\nname: {name}\n---\nbody\n"
+GOOD_TREE = {
+    "agents/domain-modeler.md": AGENT_MD.format(name="domain-modeler"),
+    "agents/ux-architect.md": AGENT_MD.format(name="ux-architect"),
+    "skills/adr-authoring/SKILL.md": "skill",
+    "skills/adr-authoring/scripts/check-adr.sh": "echo",
+    "commands/sdlc-go.md": (
+        "---\ndescription: go\n---\n"
+        "Invoke **`domain-modeler`**, `ux-architect` via `subagent_type: \"sdlc-artifact-factory:<agent-name>\"`.\n"
+        "Run `\"${CLAUDE_PLUGIN_ROOT}/scripts/state.py\" status`, read "
+        "`${CLAUDE_PLUGIN_ROOT}/skills/<skill>/SKILL.md`, then tell the user to run `/sdlc-go`.\n"
+        "`subagent_type: \"sdlc-artifact-factory:domain-modeler\"`; skill sdlc-artifact-factory:adr-authoring.\n"
+    ),
+    "scripts/state.py": "x = 1\n",
+    "scripts/gate.sh": "echo\n",
+    "scripts/pre-phase-advance.sh": (
+        "AGENT_PHASE = {\n    \"domain-modeler\": \"design\",\n    \"ux-architect\": \"design\",\n}\n"
+    ),
+    "hooks/hooks.json": json.dumps({"hooks": {
+        "SessionStart": [{"matcher": "startup|resume", "hooks": [
+            {"type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}\"/scripts/gate.sh"}]}],
+        "PostToolUse": [{"matcher": "Write|Edit", "hooks": [
+            {"type": "agent", "if": "Write(**/artifacts/**)",
+             "prompt": "Call the Skill tool with skill 'sdlc-artifact-factory:adr-authoring'."}]}],
+    }}),
+}
+
+
+def reference_findings(changes):
+    """Findings for GOOD_TREE with `changes` applied ({path: text or None})."""
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        for rel, text in {**GOOD_TREE, **changes}.items():
+            if text is None:
+                continue
+            path = root / rel
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text, encoding="utf-8")
+            if path.suffix == ".sh" or rel == "scripts/state.py":
+                path.chmod(0o755)
+        if changes.get("scripts/gate.sh") == "NOEXEC":
+            (root / "scripts/gate.sh").chmod(0o644)
+        return L.check_references(root)
+
+
+def caught(label, changes, *needles):
+    found = reference_findings(changes)
+    check(f"{label} is reported ({found})",
+          any(all(n in f for n in needles) for f in found))
+
+
+check(f"the fixture tree itself is clean ({reference_findings({})})", reference_findings({}) == [])
+
+command = GOOD_TREE["commands/sdlc-go.md"]
+hooks = GOOD_TREE["hooks/hooks.json"]
+caught("a command invoking a non-existent agent by name",
+       {"commands/sdlc-go.md": command + "Then invoke `ghost-agent`.\n"}, "sdlc-go.md", "ghost-agent")
+caught("a command naming a non-existent subagent_type",
+       {"commands/sdlc-go.md": command + 'subagent_type: "sdlc-artifact-factory:ghost"\n'}, "ghost")
+caught("a command pointing at a non-existent script",
+       {"commands/sdlc-go.md": command + 'Run `"${CLAUDE_PLUGIN_ROOT}/scripts/gone.sh"`.\n'}, "scripts/gone.sh")
+caught("an agent pointing at a non-existent skill file",
+       {"agents/ux-architect.md": AGENT_MD.format(name="ux-architect")
+        + "Read `${CLAUDE_PLUGIN_ROOT}/skills/ghost/SKILL.md`.\n"}, "ux-architect.md", "skills/ghost/SKILL.md")
+caught("a command pointing at a non-existent command",
+       {"commands/sdlc-go.md": command + "Then run `/sdlc-nothing`.\n"}, "/sdlc-nothing")
+caught("a hook running a non-existent script",
+       {"hooks/hooks.json": hooks.replace("scripts/gate.sh", "scripts/gone.sh")}, "hooks.json", "scripts/gone.sh")
+caught("a hook running a script that is not executable", {"scripts/gate.sh": "NOEXEC"}, "gate.sh", "executable")
+caught("a hook matcher typo", {"hooks/hooks.json": hooks.replace("Write|Edit", "Wrte|Edit")}, "Wrte")
+caught("a hook if-rule typo", {"hooks/hooks.json": hooks.replace("Write(**", "Wrte(**")}, "Wrte")
+caught("a hook prompt naming a non-existent skill",
+       {"hooks/hooks.json": hooks.replace("factory:adr-authoring", "factory:ghost")}, "ghost")
+caught("an agent whose name differs from its file",
+       {"agents/ux-architect.md": AGENT_MD.format(name="ux-architekt")}, "ux-architect.md", "ux-architekt")
+caught("an agent missing from the phase gate's table",
+       {"agents/new-agent.md": AGENT_MD.format(name="new-agent")}, "new-agent", "pre-phase-advance")
+caught("a phase gate row for a non-existent agent",
+       {"agents/ux-architect.md": None,
+        "commands/sdlc-go.md": command.replace(", `ux-architect`", "")}, "ux-architect", "pre-phase-advance")
+for label, rel in (("agent file", "agents/Bad_Agent.md"), ("command file", "commands/sdlc_bad.md"),
+                   ("script", "scripts/build_release.sh"), ("script in a subfolder", "scripts/sub/Bad.sh"),
+                   ("skill-owned script", "skills/adr-authoring/scripts/check_adr.sh"),
+                   ("skill folder", "skills/Bad_Skill/SKILL.md")):
+    caught(f"a badly named {label}", {rel: AGENT_MD.format(name=Path(rel).stem)}, "name", Path(rel).parts[-2 if rel.endswith("SKILL.md") else -1])
+check("a Python module may keep underscores",
+      reference_findings({"scripts/shared_module.py": "x = 1\n"}) == [])
+
+check(f"REAL: no broken file references or names ({L.check_references(REPO_ROOT)})",
+      L.check_references(REPO_ROOT) == [])
 
 
 # --- summary -----------------------------------------------------------------

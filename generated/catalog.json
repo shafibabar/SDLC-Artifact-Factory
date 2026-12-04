@@ -17,7 +17,9 @@
       ]
     },
     "access-control-model": {
-      "agents": [],
+      "agents": [
+        "security-architect"
+      ],
       "skills": [
         "access-control-model"
       ]
@@ -39,7 +41,9 @@
       ]
     },
     "analytics-requirements-document": {
-      "agents": [],
+      "agents": [
+        "data-engineer"
+      ],
       "skills": [
         "analytics-requirements"
       ]
@@ -164,13 +168,17 @@
       ]
     },
     "compliance-design": {
-      "agents": [],
+      "agents": [
+        "security-architect"
+      ],
       "skills": [
         "compliance-design"
       ]
     },
     "compliance-verification-report": {
-      "agents": [],
+      "agents": [
+        "security-engineer"
+      ],
       "skills": [
         "compliance-verification"
       ]
@@ -239,7 +247,9 @@
       ]
     },
     "dashboard-specification": {
-      "agents": [],
+      "agents": [
+        "data-engineer"
+      ],
       "skills": [
         "dashboard-specification"
       ]
@@ -277,7 +287,9 @@
       ]
     },
     "data-quality-rules": {
-      "agents": [],
+      "agents": [
+        "data-engineer"
+      ],
       "skills": [
         "data-quality-rules"
       ]
@@ -291,7 +303,9 @@
       ]
     },
     "data-story": {
-      "agents": [],
+      "agents": [
+        "data-engineer"
+      ],
       "skills": [
         "data-storytelling"
       ]
@@ -598,7 +612,9 @@
       ]
     },
     "go-security-controls": {
-      "agents": [],
+      "agents": [
+        "security-engineer"
+      ],
       "skills": [
         "security-implementation"
       ]
@@ -690,7 +706,9 @@
       ]
     },
     "information-architecture": {
-      "agents": [],
+      "agents": [
+        "ux-architect"
+      ],
       "skills": [
         "information-architecture"
       ]
@@ -760,7 +778,9 @@
       ]
     },
     "metrics-instrumentation-plan": {
-      "agents": [],
+      "agents": [
+        "data-engineer"
+      ],
       "skills": [
         "metrics-instrumentation-plan"
       ]
@@ -854,7 +874,9 @@
       ]
     },
     "pipeline-stage-worker": {
-      "agents": [],
+      "agents": [
+        "data-engineer"
+      ],
       "skills": [
         "data-pipeline-implementation"
       ]
@@ -884,7 +906,9 @@
       ]
     },
     "privacy-design": {
-      "agents": [],
+      "agents": [
+        "security-architect"
+      ],
       "skills": [
         "privacy-design"
       ]
@@ -1182,7 +1206,9 @@
       ]
     },
     "report-specification": {
-      "agents": [],
+      "agents": [
+        "data-engineer"
+      ],
       "skills": [
         "reporting-spec"
       ]
@@ -1223,13 +1249,17 @@
       ]
     },
     "secrets-management-design": {
-      "agents": [],
+      "agents": [
+        "security-architect"
+      ],
       "skills": [
         "secrets-management"
       ]
     },
     "security-architecture": {
-      "agents": [],
+      "agents": [
+        "security-architect"
+      ],
       "skills": [
         "security-architecture"
       ]
@@ -1297,7 +1327,9 @@
       ]
     },
     "threat-model": {
-      "agents": [],
+      "agents": [
+        "security-architect"
+      ],
       "skills": [
         "threat-modeling"
       ]
@@ -1341,13 +1373,17 @@
       ]
     },
     "ui-component-spec": {
-      "agents": [],
+      "agents": [
+        "ux-architect"
+      ],
       "skills": [
         "ui-component-spec"
       ]
     },
     "user-journey-map": {
-      "agents": [],
+      "agents": [
+        "ux-architect"
+      ],
       "skills": [
         "user-journey-mapping"
       ]
@@ -1377,7 +1413,9 @@
       ]
     },
     "ux-flow": {
-      "agents": [],
+      "agents": [
+        "ux-architect"
+      ],
       "skills": [
         "ux-flow-design"
       ]
@@ -1413,7 +1451,9 @@
       ]
     },
     "zero-trust-design": {
-      "agents": [],
+      "agents": [
+        "security-architect"
+      ],
       "skills": [
         "zero-trust-design"
       ]
@@ -1564,9 +1604,10 @@
       ]
     },
     "data": {
-      "agent_count": 1,
+      "agent_count": 2,
       "agents": [
-        "data-architect"
+        "data-architect",
+        "data-engineer"
       ],
       "artifacts": [
         "analytics-requirements-document",
@@ -1852,8 +1893,11 @@
       ]
     },
     "security": {
-      "agent_count": 0,
-      "agents": [],
+      "agent_count": 2,
+      "agents": [
+        "security-architect",
+        "security-engineer"
+      ],
       "artifacts": [
         "access-control-model",
         "compliance-design",
@@ -1975,8 +2019,10 @@
       ]
     },
     "ux": {
-      "agent_count": 0,
-      "agents": [],
+      "agent_count": 1,
+      "agents": [
+        "ux-architect"
+      ],
       "artifacts": [
         "information-architecture",
         "ui-component-spec",
@@ -2119,7 +2165,7 @@
           "Skill",
           "Write"
         ],
-        "version": "2.11.0"
+        "version": "2.11.1"
       },
       {
         "created": "2026-06-25",
@@ -2174,12 +2220,20 @@
       },
       {
         "created": "2026-07-20",
-        "domain": null,
+        "domain": "data",
         "file": "agents/data-engineer.md",
-        "has_acceptance_test": false,
+        "has_acceptance_test": true,
         "name": "data-engineer",
         "phase": "data",
-        "produces": [],
+        "produces": [
+          "analytics-requirements-document",
+          "dashboard-specification",
+          "data-quality-rules",
+          "data-story",
+          "metrics-instrumentation-plan",
+          "pipeline-stage-worker",
+          "report-specification"
+        ],
         "role": "Data Engineering — pipeline implementation, data quality, product analytics",
         "skills": [
           "analytics-requirements",
@@ -2189,12 +2243,14 @@
           "data-storytelling",
           "ddd-agent-handoff",
           "glossary-management",
+          "go-integration-test",
+          "go-unit-test",
           "memory-recall",
           "methodology-review",
           "metrics-instrumentation-plan",
           "reporting-spec"
         ],
-        "status": null,
+        "status": "stable",
         "tags": [
           "analytics",
           "dashboards",
@@ -2213,7 +2269,7 @@
           "Skill",
           "Write"
         ],
-        "version": "1.4.0"
+        "version": "2.0.0"
       },
       {
         "created": "2026-06-25",
@@ -2406,7 +2462,7 @@
           "Skill",
           "Write"
         ],
-        "version": "3.6.1"
+        "version": "3.6.2"
       },
       {
         "created": "2026-07-20",
@@ -2622,12 +2678,20 @@
       },
       {
         "created": "2026-06-25",
-        "domain": null,
+        "domain": "security",
         "file": "agents/security-architect.md",
-        "has_acceptance_test": false,
+        "has_acceptance_test": true,
         "name": "security-architect",
         "phase": "design",
-        "produces": [],
+        "produces": [
+          "access-control-model",
+          "compliance-design",
+          "privacy-design",
+          "secrets-management-design",
+          "security-architecture",
+          "threat-model",
+          "zero-trust-design"
+        ],
         "role": "Security Design — threat model, Zero Trust, ABAC, privacy, compliance-as-code design",
         "skills": [
           "access-control-model",
@@ -2642,7 +2706,7 @@
           "threat-modeling",
           "zero-trust-design"
         ],
-        "status": null,
+        "status": "stable",
         "tags": [
           "abac",
           "compliance",
@@ -2662,16 +2726,19 @@
           "Skill",
           "Write"
         ],
-        "version": "1.4.0"
+        "version": "2.0.0"
       },
       {
         "created": "2026-06-25",
-        "domain": null,
+        "domain": "security",
         "file": "agents/security-engineer.md",
-        "has_acceptance_test": false,
+        "has_acceptance_test": true,
         "name": "security-engineer",
         "phase": "implement, quality",
-        "produces": [],
+        "produces": [
+          "compliance-verification-report",
+          "go-security-controls"
+        ],
         "role": "Security Implementation — Go security controls, compliance tests, evidence pipeline",
         "skills": [
           "compliance-verification",
@@ -2682,7 +2749,7 @@
           "secrets-management",
           "security-implementation"
         ],
-        "status": null,
+        "status": "stable",
         "tags": [
           "audit-log",
           "compliance",
@@ -2701,7 +2768,7 @@
           "Skill",
           "Write"
         ],
-        "version": "1.4.2"
+        "version": "2.0.0"
       },
       {
         "created": "2026-06-25",
@@ -2754,16 +2821,21 @@
           "Skill",
           "Write"
         ],
-        "version": "3.0.0"
+        "version": "3.0.1"
       },
       {
         "created": "2026-06-25",
-        "domain": null,
+        "domain": "ux",
         "file": "agents/ux-architect.md",
-        "has_acceptance_test": false,
+        "has_acceptance_test": true,
         "name": "ux-architect",
         "phase": "design",
-        "produces": [],
+        "produces": [
+          "information-architecture",
+          "ui-component-spec",
+          "user-journey-map",
+          "ux-flow"
+        ],
         "role": "UX design authority — journey maps, information architecture, user flows, and UI component specifications (Shared and Local)",
         "skills": [
           "ddd-agent-handoff",
@@ -2775,7 +2847,7 @@
           "user-journey-mapping",
           "ux-flow-design"
         ],
-        "status": null,
+        "status": "stable",
         "tags": [
           "component-spec",
           "design",
@@ -2793,7 +2865,7 @@
           "Skill",
           "Write"
         ],
-        "version": "2.5.1"
+        "version": "3.0.0"
       }
     ],
     "commands": [
@@ -2882,6 +2954,18 @@
         "has_test": true,
         "model": null,
         "name": "sdlc-implement"
+      },
+      {
+        "allowed_tools": [
+          "Bash(${CLAUDE_PLUGIN_ROOT}/scripts/memory/bootstrap.sh:*), Bash(${CLAUDE_PLUGIN_ROOT}/scripts/memory/run.sh:*)"
+        ],
+        "argument_hint": null,
+        "description": "Install the optional memory search libraries (about 220 MB) into this product, only when you ask",
+        "disable_model_invocation": true,
+        "file": "commands/sdlc-memory-install.md",
+        "has_test": false,
+        "model": null,
+        "name": "sdlc-memory-install"
       },
       {
         "allowed_tools": [
@@ -3001,14 +3085,6 @@
         "event": "PreToolUse",
         "matcher": "Agent",
         "order": 0,
-        "script": "memory-bootstrap.sh",
-        "timeout": 60,
-        "type": "command"
-      },
-      {
-        "event": "PreToolUse",
-        "matcher": "Agent",
-        "order": 1,
         "script": "pre-phase-advance.sh",
         "timeout": 10,
         "type": "command"
@@ -3043,6 +3119,14 @@
         "order": 0,
         "script": "memory-session-orient.sh",
         "timeout": 60,
+        "type": "command"
+      },
+      {
+        "event": "SessionStart",
+        "matcher": "startup|resume",
+        "order": 0,
+        "script": "preflight-tools.sh",
+        "timeout": 20,
         "type": "command"
       },
       {
@@ -3547,7 +3631,7 @@
           "registry",
           "traceability"
         ],
-        "version": "2.10.0"
+        "version": "2.10.1"
       },
       {
         "created": "2026-06-25",
@@ -5945,7 +6029,7 @@
           "non-root",
           "security"
         ],
-        "version": "2.0.0"
+        "version": "2.0.1"
       },
       {
         "created": "2026-06-25",
@@ -6977,7 +7061,7 @@
           "tdd",
           "unit-test"
         ],
-        "version": "5.1.1"
+        "version": "5.1.2"
       },
       {
         "created": "2026-07-31",
@@ -7505,7 +7589,7 @@
           "memory",
           "retrieval"
         ],
-        "version": "1.1.0"
+        "version": "1.2.1"
       },
       {
         "created": "2026-07-31",
@@ -7597,7 +7681,7 @@
           "solid",
           "tdd"
         ],
-        "version": "1.3.0"
+        "version": "1.3.1"
       },
       {
         "created": "2026-07-20",
@@ -7752,7 +7836,7 @@
           "test-doubles",
           "unmanaged-dependency"
         ],
-        "version": "4.0.0"
+        "version": "4.0.1"
       },
       {
         "created": "2026-06-24",
@@ -9657,7 +9741,7 @@
           "tdd",
           "unit-test"
         ],
-        "version": "2.2.0"
+        "version": "2.2.1"
       },
       {
         "created": "2026-06-25",
@@ -9860,7 +9944,7 @@
           "vitest",
           "wcag-2-2"
         ],
-        "version": "3.0.4"
+        "version": "3.0.5"
       },
       {
         "created": "2026-06-25",
@@ -10364,7 +10448,7 @@
           "reporting",
           "scheduling"
         ],
-        "version": "2.1.0"
+        "version": "2.2.0"
       },
       {
         "created": "2026-06-24",
@@ -10543,7 +10627,7 @@
           "on-call",
           "runbooks"
         ],
-        "version": "1.2.1"
+        "version": "1.3.0"
       },
       {
         "created": "2026-07-20",
@@ -11852,10 +11936,10 @@
   "counts": {
     "agents": 13,
     "artifacts": 186,
-    "commands": 15,
+    "commands": 16,
     "domains": 14,
-    "edges_agent_produces": 147,
-    "edges_agent_skills": 190,
+    "edges_agent_produces": 167,
+    "edges_agent_skills": 192,
     "edges_skill_produces": 195,
     "edges_skill_related": 1410,
     "edges_skill_sources": 495,
@@ -11865,10 +11949,10 @@
     "unresolved_skill_related": 0
   },
   "coverage": {
-    "agents_with_acceptance_test": 9,
-    "agents_with_domain": 9,
-    "agents_with_produces": 9,
-    "agents_with_status": 9,
+    "agents_with_acceptance_test": 13,
+    "agents_with_domain": 13,
+    "agents_with_produces": 13,
+    "agents_with_status": 13,
     "commands_with_test": 15,
     "research_files_cited": 139,
     "skills_with_assets": 6,
@@ -12078,6 +12162,34 @@
       {
         "agent": "data-architect",
         "artifact": "event-schema"
+      },
+      {
+        "agent": "data-engineer",
+        "artifact": "analytics-requirements-document"
+      },
+      {
+        "agent": "data-engineer",
+        "artifact": "dashboard-specification"
+      },
+      {
+        "agent": "data-engineer",
+        "artifact": "data-quality-rules"
+      },
+      {
+        "agent": "data-engineer",
+        "artifact": "data-story"
+      },
+      {
+        "agent": "data-engineer",
+        "artifact": "metrics-instrumentation-plan"
+      },
+      {
+        "agent": "data-engineer",
+        "artifact": "pipeline-stage-worker"
+      },
+      {
+        "agent": "data-engineer",
+        "artifact": "report-specification"
       },
       {
         "agent": "domain-modeler",
@@ -12428,6 +12540,42 @@
         "artifact": "user-story-map"
       },
       {
+        "agent": "security-architect",
+        "artifact": "access-control-model"
+      },
+      {
+        "agent": "security-architect",
+        "artifact": "compliance-design"
+      },
+      {
+        "agent": "security-architect",
+        "artifact": "privacy-design"
+      },
+      {
+        "agent": "security-architect",
+        "artifact": "secrets-management-design"
+      },
+      {
+        "agent": "security-architect",
+        "artifact": "security-architecture"
+      },
+      {
+        "agent": "security-architect",
+        "artifact": "threat-model"
+      },
+      {
+        "agent": "security-architect",
+        "artifact": "zero-trust-design"
+      },
+      {
+        "agent": "security-engineer",
+        "artifact": "compliance-verification-report"
+      },
+      {
+        "agent": "security-engineer",
+        "artifact": "go-security-controls"
+      },
+      {
         "agent": "test-strategist",
         "artifact": "chaos-experiment-suite"
       },
@@ -12474,6 +12622,22 @@
       {
         "agent": "test-strategist",
         "artifact": "test-strategy"
+      },
+      {
+        "agent": "ux-architect",
+        "artifact": "information-architecture"
+      },
+      {
+        "agent": "ux-architect",
+        "artifact": "ui-component-spec"
+      },
+      {
+        "agent": "ux-architect",
+        "artifact": "user-journey-map"
+      },
+      {
+        "agent": "ux-architect",
+        "artifact": "ux-flow"
       }
     ],
     "agent_skills": [
@@ -12652,6 +12816,14 @@
       {
         "agent": "data-engineer",
         "skill": "glossary-management"
+      },
+      {
+        "agent": "data-engineer",
+        "skill": "go-integration-test"
+      },
+      {
+        "agent": "data-engineer",
+        "skill": "go-unit-test"
       },
       {
         "agent": "data-engineer",

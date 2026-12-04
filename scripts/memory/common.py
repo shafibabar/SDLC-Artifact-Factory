@@ -18,10 +18,12 @@ import hashlib
 import json
 import os
 import re
+import sys
 from pathlib import Path
 from typing import Any, Optional
 
-MEMORY_DIRNAME = ".sdlc-memory"
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from sdlc_project import MEMORY_DIRNAME, find_project_root, has_product, memory_allowed  # noqa: E402
 
 DEFAULT_CONFIG: dict[str, Any] = {
     "half_life_days": 7.0,
@@ -38,24 +40,18 @@ DEFAULT_CONFIG: dict[str, Any] = {
 
 
 def find_repo_root(start: Optional[str] = None) -> Path:
-    """Locate the consuming repo's root (nearest ancestor with a .git dir),
-    never the plugin's own root. Falls back to cwd if no .git is found.
+    """The consuming project's root, never the plugin's own: the same rule every
+    hook uses (scripts/sdlc_project.py).
 
     Hook processes are launched by Claude Code with cwd set to the PLUGIN's
     own directory, not the project being worked on (confirmed by live
     testing -- see scripts/post-artifact-created.sh's comment) -- so hook
-    scripts must pass the real project path explicitly. They do this via
-    the SDLC_MEMORY_REPO_ROOT env var (set from the hook payload's own
-    `cwd` field) rather than relying on this process's OS cwd.
+    scripts pass the real project root explicitly, via SDLC_MEMORY_REPO_ROOT.
     """
     env_root = os.environ.get("SDLC_MEMORY_REPO_ROOT")
     if env_root:
         return Path(env_root).resolve()
-    p = Path(start or os.getcwd()).resolve()
-    for candidate in [p, *p.parents]:
-        if (candidate / ".git").exists():
-            return candidate
-    return p
+    return find_project_root(start)
 
 
 def memory_root(repo_root: Optional[Path] = None) -> Path:
@@ -71,19 +67,24 @@ GITIGNORE_ENTRIES = (".sdlc-memory/.venv/", ".sdlc-memory/index.db")
 
 
 def ensure_memory_dir(repo_root: Optional[Path] = None) -> Path:
-    """Create .sdlc-memory/ and, in the same step, the .gitignore entries for its
-    local-only files (#1258: the index used to appear before .gitignore did)."""
+    """Create .sdlc-memory/ and, in a project that holds a product, the
+    .gitignore entries for its local-only files (#1258: the index used to appear
+    before .gitignore did). Refuses to create anything in any other project
+    (#1568): only a product, or a .sdlc-memory/ that already exists."""
     root = repo_root or find_repo_root()
+    if not memory_allowed(root):
+        raise RuntimeError(f"{root} holds no product and has no {MEMORY_DIRNAME}/")
     mem = root / MEMORY_DIRNAME
-    gitignore = root / ".gitignore"
-    try:
-        existing = gitignore.read_text() if gitignore.exists() else ""
-        if GITIGNORE_MARKER not in existing:
-            block = "\n".join((GITIGNORE_MARKER, *GITIGNORE_ENTRIES)) + "\n"
-            sep = "" if not existing or existing.endswith("\n\n") else ("\n" if existing.endswith("\n") else "\n\n")
-            gitignore.write_text(existing + sep + block)
-    except OSError:
-        pass  # read-only checkout: memory still works, the user just sees untracked files
+    if has_product(root):
+        gitignore = root / ".gitignore"
+        try:
+            existing = gitignore.read_text() if gitignore.exists() else ""
+            if GITIGNORE_MARKER not in existing:
+                block = "\n".join((GITIGNORE_MARKER, *GITIGNORE_ENTRIES)) + "\n"
+                sep = "" if not existing or existing.endswith("\n\n") else ("\n" if existing.endswith("\n") else "\n\n")
+                gitignore.write_text(existing + sep + block)
+        except OSError:
+            pass  # read-only checkout: memory still works, the user just sees untracked files
     mem.mkdir(parents=True, exist_ok=True)
     return mem
 

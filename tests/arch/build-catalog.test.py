@@ -327,8 +327,10 @@ check("REAL: no orphan skills (P2 drove this to 0)",
 
 check("REAL: every skill lands in exactly one capability domain",
       sum(len(c["skills"]) for c in real["capabilities"].values()) == real["counts"]["skills"])
-check("REAL: capability view covers the 14-value domain vocabulary",
-      real["counts"]["domains"] == 14)
+_domains_on_disk = {s["domain"] for s in real_skills if s.get("domain")}
+check(f"REAL: capability view covers every domain the skills declare ({len(_domains_on_disk)})",
+      real["counts"]["domains"] == len(_domains_on_disk) > 0
+      and set(real["capabilities"]) >= _domains_on_disk)
 check("REAL: P2 invariant — every skill has produces + domain + status",
       real["coverage"]["skills_with_produces"] == real["counts"]["skills"]
       and real["coverage"]["skills_with_domain"] == real["counts"]["skills"]

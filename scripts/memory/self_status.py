@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Structured status reporting over sdlc://self/... nodes (this plugin's own
-project memory, migrated out of sdlc-context.json by migrate_context.py).
+project memory: one file per decision, open question and checklist chunk under
+.sdlc-memory/tree/self/).
 
 Used by commands/sdlc-status.md and sdlc-next.md instead of instructing
 Claude to Read the old monolithic sdlc-context.json build_checklist /
 decisions / open_questions arrays in full -- this queries the structured
-overview text directly (it already encodes status, per migrate_context.py's
+overview text directly (it already encodes status, per ingest.py's
 `f"{abstract} -- {status}"` convention), which is exact and cheap, unlike a
 semantic search (semantic search is for "what's relevant to X", not for
 "what is literally the current state of Y").

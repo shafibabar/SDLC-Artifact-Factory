@@ -5,13 +5,18 @@ Commits staged changes, pushes, and moves the sub-issue to Status = In
 Review.
 
 For a sub-issue started with exec_start.py --base <branch> (the
-issue-level-integration-branch pattern, D025): this command ALSO marks its
-PR ready, merges it into <branch>, closes the sub-issue with a comment
+issue-level-integration-branch pattern, D025): this command ALSO waits for the
+CI checks of the pushed commit (up to 45 minutes; run it in the background) and,
+only if they are green, marks its PR ready, merges it into <branch>, closes the sub-issue with a comment
 referencing the merged PR, and sets Status = Done. This exists because a
 --base PR never carries "Closes #N" (merging into a non-default branch
 must not falsely claim the issue closed before the real work reaches
 main), so GitHub's own auto-close never fires for these sub-issues --
 without this step they stay open forever even after merging cleanly.
+
+If CI fails or never starts, nothing is merged and the command exits 1 with the
+sub-issue left In Review. Run it again to retry the merge: with nothing staged,
+it skips the commit and goes straight to the checks.
 
 For a sub-issue started without --base (targeting the default branch
 directly): behavior is unchanged. Review, merge, and close remain fully
@@ -28,7 +33,7 @@ import re
 import subprocess
 import sys
 
-from ghp import gh, insights_sync, project, state
+from ghp import checks, gh, insights_sync, project, state
 
 _REPO_ROOT = state._REPO_ROOT
 
@@ -58,6 +63,12 @@ def pr_number_from_url(pr_url):
     return match.group(1)
 
 
+def is_merge_retry(staged_stat, exec_info):
+    """Nothing staged, but this sub-issue was committed and its merge refused."""
+    info = exec_info or {}
+    return not staged_stat and info.get("status") == "in_review" and bool(info.get("base"))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("issue_number", type=int)
@@ -84,24 +95,32 @@ def main():
             )
 
         staged_stat = run_git(["diff", "--staged", "--stat"]).strip()
-        if not staged_stat:
-            raise gh.GhError(
-                "Nothing is staged (git diff --staged --stat is empty). "
-                "Stage the files you want committed first."
-            )
+        if is_merge_retry(staged_stat, exec_info):
+            if exec_info.get("branch") != current_branch:
+                raise gh.GhError(
+                    f"Nothing is staged. To retry the merge, check out \"{exec_info['branch']}\" first."
+                )
+            run_git(["push"])
+            print("Nothing is staged: retrying the merge of the commit already pushed.")
+        else:
+            if not staged_stat:
+                raise gh.GhError(
+                    "Nothing is staged (git diff --staged --stat is empty). "
+                    "Stage the files you want committed first."
+                )
 
-        full_message = f"{args.message}\n\nFiles changed:\n{staged_stat}"
-        run_git(["commit", "-F", "-"], input_text=full_message)
-        run_git(["push"])
+            full_message = f"{args.message}\n\nFiles changed:\n{staged_stat}"
+            run_git(["commit", "-F", "-"], input_text=full_message)
+            run_git(["push"])
 
-        project.set_status(item_id, "in_review")
+            project.set_status(item_id, "in_review")
 
-        st["executions"].setdefault(str(args.issue_number), {})
-        st["executions"][str(args.issue_number)]["status"] = "in_review"
-        state.save(st)
+            st["executions"].setdefault(str(args.issue_number), {})
+            st["executions"][str(args.issue_number)]["status"] = "in_review"
+            state.save(st)
 
-        print(f"#{args.issue_number} \"{title}\" -> In Review")
-        print("Committed and pushed.")
+            print(f"#{args.issue_number} \"{title}\" -> In Review")
+            print("Committed and pushed.")
 
         base = (exec_info or {}).get("base")
         if not base:
@@ -112,6 +131,7 @@ def main():
             pr_url = (exec_info or {}).get("pr_url")
             pr_number = pr_number_from_url(pr_url)
 
+            checks.wait_for_pr(pr_number, run_git(["rev-parse", "HEAD"]).strip())
             run_gh(["pr", "ready", pr_number])
             run_gh(["pr", "merge", pr_number, "--merge", "--delete-branch"])
             run_gh([

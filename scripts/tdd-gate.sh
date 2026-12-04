@@ -2,8 +2,10 @@
 # tdd-gate.sh — PreToolUse hook, matcher: Write|Edit
 # Purpose: block writing or editing a Go, TypeScript or Python implementation
 #          file that has no matching test file already on disk (TDD: tests
-#          first, always — an Edit is a change too, #1288). It is an EXISTENCE
-#          check only: it never compares timestamps, commits or test contents.
+#          first, always — an Edit is a change too, #1288). The test file must hold
+#          at least one test function or case. That is the whole check: it never
+#          compares timestamps or commits, or judges what the test tests.
+# Scope: only files inside a project that holds a product (sdlc_project.py).
 # Contract: JSON on stdin (PreToolUse schema). Exit 0 to allow, JSON with
 #           hookSpecificOutput.permissionDecision:"deny" + reason to block.
 # Accepted test locations, for an implementation file <dir>/<stem>.<ext>
@@ -24,17 +26,22 @@
 #   - migration files (by file-name shape, inside migrations/ or alembic/)
 #   - entry, index and __init__.py files ONLY while their content is thin
 #     (re-exports, or wiring with no classes and a line cap): see thin_* below.
-# The "project root" is the nearest ancestor holding go.mod, package.json,
-# pyproject.toml, setup.cfg or .git.
-# Applies to code the plugin generates for a product — this repo's own Python
-# tooling is only affected when the plugin is enabled while editing it.
+# In the lists above, "project root" means the module root: the nearest ancestor
+# holding go.mod, package.json, pyproject.toml, setup.cfg or .git.
+# Applies to code the plugin generates for a product.
 set -euo pipefail
 
-# The program is read from fd 3 so the payload stays on stdin: passing a large
-# Write payload as an argument exceeds the OS argument limit, and the resulting
-# error would not block the write.
+# The program is read from fd 3 so the event stays on stdin: passing it as an
+# argument exceeds the OS argument limit (128 KB on Linux), and the resulting
+# error would not block anything (#1568).
+SDLC_SCRIPTS="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export SDLC_SCRIPTS
+
 exec python3 /dev/fd/3 3<<'PYEOF'
 import ast, json, os, re, sys
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.environ["SDLC_SCRIPTS"])
+from sdlc_project import product_file, read_event
 
 VARIANTS = ("unit", "integration", "e2e", "contract", "bench", "fuzz", "internal",
             "race", "property", "chaos", "load", "perf", "example", "a11y",
@@ -61,17 +68,16 @@ def deny(reason):
     }))
     sys.exit(0)
 
-try:
-    payload = json.load(sys.stdin)
-    tool_input = payload.get("tool_input", {})
-    file_path = tool_input.get("file_path", "")
-except Exception:
-    # Malformed/unexpected stdin — fail open, never crash a hook.
-    allow()
+payload = read_event()  # {} for malformed input — fail open, never crash a hook
+tool_input = payload.get("tool_input", {})
+file_path = tool_input.get("file_path", "")
 
 ext = os.path.splitext(file_path)[1]
 if ext not in (".go", ".ts", ".tsx", ".py"):
     allow()  # not a Go/TypeScript/Python file — not in scope
+
+if not product_file(file_path, payload.get("cwd") or os.getcwd()):
+    allow()  # this project holds no product
 
 # Normalised, so "tests/../src/x.py" cannot borrow the tests/ exemption.
 path = file_path.replace("\\", "/")
@@ -324,9 +330,33 @@ else:
     candidates = [os.path.join(d, n) for d in folders for n in names]
     expected = f"{os.path.join(directory, f'test_{stem}.py')}, or a mirrored path such as tests/unit/.../test_{stem}.py"
 
-if any(os.path.isfile(c) for c in candidates):
+# --- does one of them hold a test? An empty file is not a test (#1568).
+GO_TEST = re.compile(r"^func\s+(?:\([^)]*\)\s*)?(?:Test|Benchmark|Fuzz|Example)\w*\s*[(\[]"
+                     r"|^var\s+_\s*=\s*(?:Describe|DescribeTable)\s*\(", re.M)
+TS_TEST = re.compile(r"""(?<![\w$.])(?:it|test|bench)(?:\.[\w$]+)*\s*(?:\(|<|""|'')""")
+PY_TEST = re.compile(r"^\s*(?:async\s+)?def\s+test\w*\s*\(|^\s*scenarios\s*\(|^Test\w*\s*=", re.M)
+
+def holds_a_test(test_file):
+    try:
+        with open(test_file, encoding="utf-8", errors="replace") as fh:
+            text = fh.read()
+    except OSError:
+        return False
+    if ext == ".py":
+        return bool(PY_TEST.search(text))
+    pattern = GO_TEST if ext == ".go" else TS_TEST
+    return bool(pattern.search(strip_comments_and_strings(text)))
+
+present = [c for c in candidates if os.path.isfile(c)]
+if any(holds_a_test(c) for c in present):
     allow()
 
+if present:
+    deny(
+        f"{present[0]} holds no test (no test function or case), so it does not satisfy the gate "
+        f"for {file_path}. TDD is non-negotiable in this plugin: write the failing test first, "
+        f"then the implementation."
+    )
 deny(
     f"No test file found for {file_path} (expected {expected} to already exist). "
     f"TDD is non-negotiable in this plugin: write the failing test first, then the "
