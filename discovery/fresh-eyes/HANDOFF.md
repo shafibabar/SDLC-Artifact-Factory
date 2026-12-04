@@ -37,8 +37,8 @@ All 24 testing skills are rebuilt and on `main`. The close-out (#1503, PR #1532,
 
 ## Next steps
 
-1. Passes 09 to 12 are done (#1564, PR #1565). Read `12-synthesis.md`: the product owner decides D1 to D6 there.
-2. Every work package in it needs its own "go". #1553 sits in package 3 and #1208 in package 4.
+1. The synthesis is decided (D050). **Now:** parent #1566, integration branch `fresh-eyes/follow-through`: #1567 records and licence, #1568 hook safety (synthesis package 1), #1569 accurate records (package 2), #1570 four agents and closing the Architecture Review. One pull request to `main` at the end, for the product owner.
+2. Waiting: packages 3, 5, 6 and 7 of the synthesis; skill waves are parked.
 
 ## Moving to a new machine (2026-12-03)
 
