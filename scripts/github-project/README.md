@@ -3,8 +3,8 @@
 Tracks this repo's own plan/execute workflow against the **SKILL GEN Project**
 (github.com/users/shafibabar/projects/1). This is dev tooling for working on
 *this* repo — it is not part of the SDLC Artifact Factory plugin shipped to
-downstream products, which is why it lives under `.claude/` (session-only
-commands/settings) rather than the plugin's own `commands/`/`hooks/` dirs.
+downstream products, which is why its slash commands live under `.claude/`
+(session-only commands/settings) rather than the plugin's own `commands/` dir.
 See `INVESTIGATION.md` at the repo root for how the field/mechanism choices
 below were determined.
 
@@ -139,7 +139,7 @@ merge into `main` (seen on #1552 and #1554, 2026-12-03). It does not merge
 there. The same steps by hand:
 
 1. Commit and push the staged close-out.
-2. Run `gh pr ready <pr>`.
+2. Check that CI is green (`gh pr checks <pr> --watch`), then run `gh pr ready <pr>`.
 3. Set the board with `python3 -c "from ghp import project;
    project.set_status(project.find_item(<n>)[1], 'in_review')"`, run from
    this folder.
@@ -148,7 +148,11 @@ After the product owner merges, set it to `'done'` the same way, and set
 `executions.<n>.status` in `.state.json`.
 
 If `exec_start.py` recorded a `--base` for this sub-issue, it doesn't stop
-at In Review: it also runs `gh pr ready`, `gh pr merge --merge
+at In Review. It first waits for the CI checks of the pushed commit (up to 45
+minutes, so run it in the background) and merges only if they are green
+(`ghp/checks.py`). A failed check, or no check appearing within 3 minutes,
+leaves the PR unmerged and the sub-issue In Review; fix it, then run the same
+command again (with nothing staged it only retries the merge). Then it runs `gh pr ready`, `gh pr merge --merge
 --delete-branch` against that base, `gh issue close --reason completed`
 with a comment naming the merged PR, and sets Status: Done. Without a
 recorded `--base`, behavior is unchanged — stops at In Review, review/
@@ -181,7 +185,8 @@ catalog, and how to read each chart, is in `discovery/insights/charts.md`.
   (check-before-create) and sets the Sprint iterations from
   `config.SPRINT_START / SPRINT_DAYS / SPRINT_COUNT`.
 - **Sprint horizon:** `SPRINT_COUNT = 10` covers sprints up to **2026-11-08**.
-  Before then, raise it, run `setup_insights_fields.py`, then run
+  That date has passed, so later items are labelled with the last sprint
+  (`Sprint 2026 10`) until this is done: raise it, run `setup_insights_fields.py`, then run
   `backfill_insights.py --apply`. Rewriting iterations can reset item values,
   and the backfill restores them.
 - **Charts have no API.** They live only in the Insights UI.

@@ -10,7 +10,7 @@ description: >
   boundaries), the style rules that keep runbooks imperative and free of
   tribal knowledge, and the freshness discipline that treats a stale runbook
   as a failed drill. Used by the platform-engineer during Deploy.
-version: 1.2.1
+version: 1.3.0
 phase: deploy
 owner: platform-engineer
 created: 2026-07-20
@@ -173,3 +173,5 @@ The escalation goal: convert the manual procedure into a self-service platform c
 ## References
 
 Full worked example (entity-extractor DLQ alert), quality criteria, anti-patterns, output format, and execution log template: `references/runbook-examples-and-quality.md`
+
+Writing a new runbook file, or a per-procedure one: the blank runbook file template and a worked rollback runbook are in `references/runbook-template-and-examples.md`.

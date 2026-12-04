@@ -1,20 +1,20 @@
 {
   "_meta": {
     "purpose": "Single source of truth for project context, decisions, architecture, and build progress. Read this file at the start of every session \u2014 before reading anything else \u2014 to fully restore context without re-deriving it from conversation history.",
-    "how_to_use": "1. Read this file. 2. Check build_checklist for current position. 3. Review open_questions. 4. Continue from the first incomplete checklist item after getting approval.",
-    "last_updated": "2026-12-03",
-    "updated_by": "Claude Code (Opus 5.5) \u2014 Fresh-Eyes Wave 3 (testing) merged to main, PR #1535 (chunk 73)",
+    "how_to_use": "1. Read this file. 2. Check the build checklist in .sdlc-memory/tree/self/build_checklist/ for the current position. 3. Review the open questions in .sdlc-memory/tree/self/open_questions/. 4. Continue from the first incomplete checklist item ('complete' and 'deferred' are not incomplete) after getting approval.",
+    "last_updated": "2026-12-04",
+    "updated_by": "Claude Code (Sonnet 5.5) — records corrected (#1569, PR #1573). Where the work is: discovery/fresh-eyes/HANDOFF.md",
     "_prev_updated_by": "Architecture Review P4 (Skill De-duplication & Repointing) COMPLETE \u2014 parent #1191 merged to main. RESCOPED after audit: the charter's ~120\u2013186 children of deletion rested on a backlog that was ~99% false positives (the mandated artifact-frontmatter template recurring across 62 skills is compliance, not duplication), so the 8 children fixed the DETECTOR instead. Clusters 13 \u2192 0, restatements 7 \u2192 1, lint-duplication assertions 20 \u2192 73. The single surviving restatement (opentofu-module) is a deliberate, explained finding \u2014 not remaining work. Next: P5/P6/P7, parallelizable.",
-    "_history_note": "Full per-chunk history lives in build_checklist below. This session (Chunks 52-63): (A) skill-authoring-standards refactor campaign \u2014 Chunk 52 (DevOps books \u2014 6 new skills + 22 refactors + 1 agent), 53 (domain-modeling \u2014 8), 54 (architecture \u2014 6), 55 (security \u2014 6 books + 6 skills), 56 (data \u2014 11), 57 (discovery/strategy \u2014 9), 58 (UX \u2014 3), 59 (7 medium fixes), 60 (final 10 audit closeout), 61 (body-length polish of 8). Contract-test coverage 63/142 \u2192 148/148. (B) Chunk 62 \u2014 tech-stack gap closure (epic #678): 5 research files + 10 new skills (MongoDB/RabbitMQ/Conductor/gRPC/Kong) + 2 multi-cloud refactors; #695 python spike delivered as a proposal. 148\u2192158 skills. (C-E) Python backend suite (epics #713/#739/#758, all closed) \u2014 the full go-*-mirrored python-* roster: Chunk 63 Tier 1 (Cosmic Python research + 11 MVP skills), Chunk 64 Tier 2 (pytest research + 8 messaging/testing skills), Chunk 65 Tier 3 (9 parity skills \u2014 grpc/amqp/mongo + e2e/mutation/load/chaos/performance, no research phase). 158\u2192186 skills, 158\u2192186 tests. MILESTONE: 28 python-* = 28 go-* skills, full FastAPI-vs-Go backend parity. (F) Chunk 66 \u2014 agent refactor campaign started (epic #777): the 13 agents, written before this session's skill work, are being brought current one at a time in SDLC phase order; agent 1/13 product-strategist done (v2.0.0, acceptance test written AND passing)."
+    "_history_note": "Full per-chunk history lives in .sdlc-memory/tree/self/build_checklist/. This session (Chunks 52-63): (A) skill-authoring-standards refactor campaign — Chunk 52 (DevOps books — 6 new skills + 22 refactors + 1 agent), 53 (domain-modeling — 8), 54 (architecture — 6), 55 (security — 6 books + 6 skills), 56 (data — 11), 57 (discovery/strategy — 9), 58 (UX — 3), 59 (7 medium fixes), 60 (final 10 audit closeout), 61 (body-length polish of 8). Contract-test coverage 63/142 → 148/148. (B) Chunk 62 — tech-stack gap closure (epic #678): 5 research files + 10 new skills (MongoDB/RabbitMQ/Conductor/gRPC/Kong) + 2 multi-cloud refactors; #695 python spike delivered as a proposal. 148→158 skills. (C-E) Python backend suite (epics #713/#739/#758, all closed) — the full go-*-mirrored python-* roster: Chunk 63 Tier 1 (Cosmic Python research + 11 MVP skills), Chunk 64 Tier 2 (pytest research + 8 messaging/testing skills), Chunk 65 Tier 3 (9 parity skills — grpc/amqp/mongo + e2e/mutation/load/chaos/performance, no research phase). 158→186 skills, 158→186 tests. MILESTONE: 28 python-* = 28 go-* skills, full FastAPI-vs-Go backend parity. (F) Chunk 66 — agent refactor campaign started (epic #777): the 13 agents, written before this session's skill work, are being brought current one at a time in SDLC phase order; agent 1/13 product-strategist done (v2.0.0, acceptance test written AND passing)."
   },
   "fresh_eyes_discovery": {
-    "status": "IN PROGRESS \u2014 discovery passes run between Phase C waves. Notes merged to main 2026-10-12; the discovery/fresh-eyes branch is retired.",
-    "resume": "Read discovery/fresh-eyes/README.md and continue from the first pass whose status is not 'done'. Dogfood defects are tracked as GitHub issues (see README).",
+    "status": "DONE — passes 00 to 12 are written (02 to 08 were superseded by the skill waves); the synthesis was decided on 2026-12-04 (D050).",
+    "resume": "Where the work is now: discovery/fresh-eyes/HANDOFF.md.",
     "branch": "main (notes live in discovery/fresh-eyes/)",
-    "effect_on_architecture_review_campaign": "PAUSED at P5 (5/15 children) \u2014 NOT abandoned. Pass 12 (synthesis) recommends keep/change/drop for P5\u2013P9; Shafi decides."
+    "effect_on_architecture_review_campaign": "Decided (D050): finish the four remaining agents (#1570), close the campaign, drop P6 to P9."
   },
   "fresh_eyes_campaign": {
-    "_note": "Live position for the Fresh-Eyes Refactor (approved by Shafi 2026-10-11). Cold start: discovery/fresh-eyes/README.md on branch discovery/fresh-eyes, then the GitHub Project board.",
+    "_note": "Fresh-Eyes Refactor (approved by Shafi 2026-10-11). Cold start: discovery/fresh-eyes/HANDOFF.md.",
     "goal": "Augment every skill with the research/ library where it applies (declared via sources:) and restructure it to the seven-folder progressive-disclosure spec, with per-skill evals that must beat the no-plugin baseline.",
     "phase_a": {
       "parent_issue": "#1224",
@@ -22,9 +22,9 @@
       "children": "#1225 A2 sources: \u00b7 #1226 A4 has_<folder>/has_evals \u00b7 #1227 A3 lint-skill-layout \u00b7 #1228 A6 evals runner \u00b7 #1229 A5 migrate-skill-layout \u00b7 #1230 A1 codify spec",
       "status": "complete \u2014 merged to main via PR #1237 (851ac0a), CI green"
     },
-    "next": "Plan Phase C waves (one GitHub issue per skill) \u2014 needs Shafi's go. Open decisions still unanswered: depth for every skill vs lighter for simple ones; eval budget (~$2/skill, ~$370 total); standing Go compile-check tool for the 28 Go skills.",
+    "next": "Phase C waves 1 to 3 and the agent pass are merged to main. Skill waves 4 to 9 are parked (D050). Now: the synthesis follow-through, parent #1566.",
     "decisions": "Full migration to the folder spec; evals via claude plugin eval at root evals/<skill>/ (runner refuses skills/); per-skill GitHub issues; examples scaled to the skill (simple -> enterprise); subagents run sequentially.",
-    "effect_on_architecture_review_campaign": "PAUSED at P5 (5/15) \u2014 not abandoned. The Fresh-Eyes synthesis recommends keep/change/drop for P5\u2013P9.",
+    "effect_on_architecture_review_campaign": "Decided (D050): close after the four remaining agents (#1570); P6 to P9 dropped.",
     "phase_b": {
       "parent_issue": "#1238",
       "integration_branch": "fresh-eyes/phase-b-pilot",
@@ -36,16 +36,16 @@
     "lessons_for_phase_c": "Evals must have positive per-case delta (replace zero-delta cases). Tests must never pin a live skill's shape (use fixtures + filesystem truth). Compile-check Go examples (Go 1.23.4 toolchain fetched to scratch worked). Read research recommendations explicitly: all three pilot skills had flagged-but-unapplied fixes."
   },
   "architecture_review_campaign": {
-    "_note": "Resume pointer for the Architecture Review campaign. On cold start read ARCHITECTURE-REVIEW-CAMPAIGN.md (master charter), then this block, then the GitHub Project board / open issues, then continue from the first incomplete child. Charter is the full model + standards; this block is the live position.",
+    "_note": "Architecture Review campaign: closing (D050). The charter is the model and standards as planned; this block is the record of what was done.",
     "charter": "ARCHITECTURE-REVIEW-CAMPAIGN.md",
-    "status": "P5 IN PROGRESS \u2014 6 of 15 children done. Its integration branch arch-review/p5-agent-refactor was merged to main at 5/15 as a DELIBERATE DEVIATION from charter \u00a74/\u00a75 (which merges an integration branch only at parent completion), at Shafi's direction: P5's children each need a real-model acceptance test and four of the last six sub-agents were killed mid-task by session limits, so finished, verified work is promoted rather than parked indefinitely. P5 IS NOT COMPLETE \u2014 a merged integration branch does NOT mean a finished parent here. 4 agents remain (data-engineer, security-architect, security-engineer, ux-architect; they wait for the Fresh-Eyes synthesis per D049) \u2014 test-strategist, requirements-analyst, enterprise-architect and domain-modeler were brought to the P5 standard by the Fresh-Eyes agent pass (#1539) plus the real close-out child. The integration branch will be RE-SYNCED FROM MAIN for the second pass. See p5_progress for the delivered children, the binding exemplar conventions, and the open findings. P1+P2+P3+P4 complete (P4 rescoped \u2014 see p4_complete). ALSO AVAILABLE IN PARALLEL: P6 \u00b7 P7.",
+    "status": "CLOSING (D050, 2026-12-04). P1 to P4 complete. P5 open: 9 of 13 agents at the standard; data-engineer, security-architect, security-engineer and ux-architect are #1570, after which the campaign closes. P6 to P9 are dropped. P5's integration branch was merged at 5 of 15 children (a deliberate one-off deviation, see p5_progress.interim_merge_deviation).",
     "started": "2026-08-01",
     "absorbs_epic": "#777 (agent refactor) folded into parent P5",
-    "active_parent": "P5 (Agent Deep Refactor, parent #1208) \u2014 IN PROGRESS, 5/15 children merged to main via an interim close-out; NOT complete. P1+P2+P3+P4 complete; P6 \u00b7 P7 available in parallel.",
+    "active_parent": "P5 (Agent Deep Refactor, parent #1208) — open until #1570 finishes the four remaining agents. No other parent will be started.",
     "integration_branch": "arch-review/p5-agent-refactor",
     "p1_complete": true,
     "p2_note": "CLOSED. Broken related: refs 0; orphan skills 0. lint-relationships is now BLOCKING. domain is authored on all 186 skills using the 14-value vocabulary recorded in p2_complete.",
-    "p4_backlog": "CLOSED. generated/duplication-report.md now reads 0 recurring blocks + 1 restatement. The original '13 recurring blocks + 7 CLAUDE.md restatements' were ~99% false positives \u2014 see p4_complete.",
+    "p4_backlog": "CLOSED. At P4 close, generated/duplication-report.md read 0 recurring blocks + 1 restatement. The original '13 recurring blocks + 7 CLAUDE.md restatements' were ~99% false positives — see p4_complete.",
     "p1_children": {
       "wave1_parser": "#781",
       "wave1_schemas": [
@@ -107,7 +107,7 @@
         "est_children": 15,
         "est_children_original": 13,
         "est_children_note": "Charter \u00a74 estimated 13 (one child per agent). Actual 15 = 13 agents + 1 tooling child (#1211, wiring the agent manifest fields through manifest.py -> lint-manifests.py -> build-catalog.py) + 1 close-out. The interim close-out (#1219) is counted inside the 15; the second pass ends with the real close-out that closes #1208.",
-        "status": "in-progress \u2014 5/15 children merged to main via interim close-out",
+        "status": "open — 9 of 13 agents at the standard (6 of 15 children, plus 4 agents through #1539)",
         "parent_issue": "#1208",
         "integration_branch": "arch-review/p5-agent-refactor",
         "children_done": 6
@@ -116,25 +116,25 @@
         "id": "P6",
         "title": "Hook Deep Refactor",
         "est_children": 7,
-        "status": "not-started"
+        "status": "dropped (D050)"
       },
       {
         "id": "P7",
         "title": "Command Refactor & Workflow-as-Data",
         "est_children": 24,
-        "status": "not-started"
+        "status": "dropped (D050)"
       },
       {
         "id": "P8",
         "title": "Test & Schema Infrastructure Hardening",
         "est_children": 15,
-        "status": "not-started"
+        "status": "dropped (D050)"
       },
       {
         "id": "P9",
         "title": "Catalog-driven Generation",
         "est_children": 5,
-        "status": "not-started"
+        "status": "dropped (D050)"
       }
     ],
     "order": "P1 \u2192 P2 \u2192 P3 \u2192 (P4 \u00b7 P5 \u00b7 P6 \u00b7 P7) \u2192 P8 \u2192 P9",
@@ -447,7 +447,7 @@
         "discovery",
         "validation"
       ],
-      "status": "complete \u2014 validation skills pending Chunk 17"
+      "status": "complete"
     },
     {
       "name": "domain-modeler",
@@ -831,10 +831,10 @@
       "sdlc-artifact",
       "sdlc-memory-install"
     ],
-    "status": "planned"
+    "status": "complete — 16 commands in commands/"
   },
   "hooks": {
-    "_note": "Real Claude Code hooks in hooks/hooks.json (PreToolUse, PostToolUse), not settings.json. Live-verified: loaded via claude --plugin-dir and triggered with real tool calls, not just read for coherence. 9 originally planned hooks became 7 real ones \u2014 see decision D014 for why.",
+    "_note": "Real Claude Code hooks in hooks/hooks.json (PreToolUse, PostToolUse), not settings.json. Live-verified: loaded via claude --plugin-dir and triggered with real tool calls, not just read for coherence. 9 originally planned hooks became 7 real ones (decision D014); hooks/hooks.json now binds 11 handlers on four events.",
     "built": [
       "preflight-tools \u2014 SessionStart, command handler (scripts/preflight-tools.sh): says when python3 is missing, in a product only (#1568). Every hook acts only in a project that holds a product.",
       "pre-phase-advance \u2014 PreToolUse/Agent, command handler (scripts/pre-phase-advance.sh). Consolidates the original pre-phase-advance + pre-code-generation + pre-implement (D014).",
@@ -850,12 +850,17 @@
   "scripts": {
     "_note": "Plain shell scripts under scripts/, invoked directly by hooks.json's command-type handlers or by command prompts via Bash. Not a Claude Code discovery mechanism \u2014 'Tools' in real Claude Code vocabulary means MCP-exposed tools specifically, which this is not.",
     "built": [
+      "preflight-tools.sh",
+      "memory-session-orient.sh",
+      "memory-prompt-recall.sh",
       "pre-phase-advance.sh",
       "validate-artifact-structure.sh",
       "naming-convention-enforcer.sh",
       "tdd-gate.sh",
       "post-artifact-created.sh",
-      "terminology-drift-detector.sh"
+      "terminology-drift-detector.sh",
+      "product-state.py",
+      "sdlc_project.py"
     ],
     "planned": [
       "validate-openapi-contract.sh \u2014 validates OpenAPI specifications (build when enterprise-architect/a command needs it)",
@@ -863,11 +868,11 @@
       "generate-artifact-id.sh \u2014 generates unique artifact identifiers (build when needed)",
       "cross-reference-checker.sh \u2014 verifies all referenced components exist (build when needed)"
     ],
-    "status": "partial \u2014 6 hook-backing scripts built and live-tested; 4 standalone utility scripts deferred until a command/agent actually needs them"
+    "status": "partial — the hook and product-state scripts are built and tested; 4 standalone utility scripts are deferred until a command or agent needs them"
   },
   "_migrated_to_memory_tree": {
     "migrated_at": "2026-09-15T15:02:14.960764+00:00",
-    "note": "decisions, open_questions, build_checklist, and anti_patterns now live under sdlc://self/... in .sdlc-memory/ -- query them with scripts/memory/retrieve.py rather than reading this file in full. Re-run scripts/memory/migrate_context.py after adding entries here to re-sync.",
+    "note": "decisions, open_questions, build_checklist, and anti_patterns now live under sdlc://self/... in .sdlc-memory/tree/self/ -- query them with scripts/memory/retrieve.py rather than reading this file. Add a new entry as its own file there and run scripts/memory/ingest.py on it (skills/memory-recall).",
     "counts": {
       "decisions": 0,
       "open_questions": 0,

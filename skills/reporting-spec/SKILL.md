@@ -7,7 +7,7 @@ description: >
   recipients), and the report specification artifact. Distinguishes an
   operational report from an analytical one. Used during the Data phase for
   recurring or on-demand reports.
-version: 2.1.0
+version: 2.2.0
 phase: data
 owner: data-engineer
 created: 2026-07-20
@@ -203,19 +203,9 @@ rules are in `references/report-spec-template.md`'s sensitivity section.
 
 ## Anti-Patterns
 
-- **The report that's actually a dashboard.** A live, unparameterized view
-  rendered to PDF on demand — two people generate it five minutes apart and get
-  different results with no explanation.
-- **Client-supplied tenant scope.** Accepting a tenant id from the request under
-  physical multi-tenancy. Tenant is a context fact, not a parameter.
-- **Relative date ranges baked into evidence.** "Last 6 months" computed at
-  generation time makes the report unreproducible.
-- **Silent additivity error.** Summing a point-in-time balance across the
-  report's periods and printing a meaningless total.
-- **String-built SQL from a parameter.** Interpolating a filter value into the
-  query instead of binding it — an injection vector at the export boundary.
-- **Raw content leakage via CSV.** Adding "just one more column" that carries
-  extracted document text, because CSV feels less risky than the UI.
+Before handing off, check the definition against the six named failure modes (the report that is
+really a dashboard, client-supplied tenant scope, relative dates in evidence, a silent additivity
+error, string-built SQL, raw content in a CSV): `references/report-anti-patterns.md`.
 
 ---
 

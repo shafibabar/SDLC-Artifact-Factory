@@ -163,6 +163,40 @@ make_skill "$D2" "$GOOD_FM" "Body content."
 out="$(SKILL_EVALS_DIR="$EV" bash "$SCRIPT" "$D2/SKILL.md" 2>&1)"
 if echo "$out" | grep "Gotchas" >/dev/null; then fail "skips the Gotchas check for a skill with no evals"; else pass "skips the Gotchas check for a skill with no evals"; fi
 
+# ── Another skill's reference is not a missing local file (#1569) ─────────────
+X="$SCRATCH/cross"
+mkdir -p "$X/other-skill/references"
+echo "# Theirs" > "$X/other-skill/references/theirs.md"
+make_skill "$X/other-skill" "$GOOD_FM" "Read references/theirs.md."
+D="$X/borrower"
+make_skill "$D" "$GOOD_FM" "The same standard as \`other-skill\`'s \`references/theirs.md\` covers."
+assert_exit0 "exits 0 for a pointer to a named sibling skill's reference" "$SCRIPT" "$D/SKILL.md"
+make_skill "$D" "$GOOD_FM" "This is \`other-skill\`'s standard
+(\`references/theirs.md\`'s second section)."
+assert_exit0 "exits 0 when the sibling is named on the line above" "$SCRIPT" "$D/SKILL.md"
+make_skill "$D" "$GOOD_FM" "Read \`references/theirs.md\` first."
+assert_exit1 "exits 1 when the sibling skill is not named" "$SCRIPT" "$D/SKILL.md"
+make_skill "$D" "$GOOD_FM" "\`other-skill\` covers the basics.
+
+Read \`references/theirs.md\` first."
+assert_exit1 "exits 1 when the sibling is named only in another paragraph" "$SCRIPT" "$D/SKILL.md"
+make_skill "$D" "$GOOD_FM" "Unlike \`other-skill\`, read \`./references/theirs.md\`."
+assert_exit1 "exits 1 for a ./ pointer, which is always this skill's own" "$SCRIPT" "$D/SKILL.md"
+make_skill "$D" "$GOOD_FM" "\`other-skill\`'s \`references/nowhere.md\` explains it."
+assert_exit1 "exits 1 when the sibling does not have that file either" "$SCRIPT" "$D/SKILL.md"
+
+# ── --all checks every skill in a folder ─────────────────────────────────────
+A="$SCRATCH/all-mode"
+make_skill "$A/fine-skill" "$GOOD_FM" "Body content."
+assert_exit0 "--all exits 0 when every skill is clean" "$SCRIPT" --all "$A"
+assert_output_contains "--all says how many it checked" "1 skill(s) clean" "$SCRIPT" --all "$A"
+make_skill "$A/broken-skill" "$GOOD_FM" "See references/nonexistent.md."
+assert_exit1 "--all exits 1 when any skill fails" "$SCRIPT" --all "$A"
+assert_output_contains "--all names the failing skill" "broken-skill" "$SCRIPT" --all "$A"
+assert_output_contains "--all shows why" "referenced file missing on disk" "$SCRIPT" --all "$A"
+mkdir -p "$SCRATCH/empty-root"
+assert_exit1 "--all exits 1 when it finds no skill at all" "$SCRIPT" --all "$SCRATCH/empty-root"
+
 # ── Cleanup ───────────────────────────────────────────────────────────────────
 rm -rf "$SCRATCH"
 
