@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "A Claude Code plugin that drives any product through its full SDLC lifecycle — Strategy → Ideate → Design → Implement → Data → Quality → Deploy → Customer Validation — producing real, reviewable, methodology-compliant artifacts at every phase.",
   "author": { "name": "Shafi Babar" },
-  "license": "MIT",
+  "license": "AGPL-3.0-only",
   "repository": "https://github.com/shafibabar/SDLC-Artifact-Factory",
 
   "_components_note": "This map is documentation for humans — Claude Code auto-discovers skills/, agents/, commands/*.md, and hooks/hooks.json by convention and does not read this key.",
