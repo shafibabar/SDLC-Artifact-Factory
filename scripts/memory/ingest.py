@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Any, Optional
 
 import store
-from common import ensure_config, find_repo_root, first_paragraph, parse_frontmatter, tree_root
+from common import ensure_config, find_repo_root, first_paragraph, memory_allowed, parse_frontmatter, tree_root
 from models import Embedder
 
 ARTIFACT_RE = re.compile(r"^(?:.*/)?artifacts/([a-z0-9-]+)/([a-z0-9-]+)/(.+)$")
@@ -363,6 +363,11 @@ def main(argv: list[str]) -> int:
     args = parser.parse_args(argv)
 
     repo_root = find_repo_root()
+    if not memory_allowed(repo_root):
+        # Not an error for --all; an explicitly named file must be reported (#1249).
+        print(f"SKIPPED: {repo_root} holds no product (artifacts/<product>/_manifest.json) and has "
+              "no .sdlc-memory/, so nothing was indexed or created.", file=sys.stderr)
+        return 1 if args.paths else 0
     ensure_config(repo_root)
     conn = store.connect(repo_root)
     embedder = Embedder(repo_root)

@@ -55,7 +55,7 @@ bash scripts/validate-skill-structure.sh skills/<name>/SKILL.md
 # /plan-start → /plan-exit → /exec-start → /exec-complete
 # /exec-start creates the issue-NNN branch; /exec-complete closes it and opens the PR.
 
-# Memory engine — bootstrap (idempotent) or index a file
+# Memory engine — install the optional search libraries (only on request), or index a file
 bash scripts/memory/bootstrap.sh
 bash scripts/memory/run.sh scripts/memory/ingest.py <file-path>
 ```
@@ -371,6 +371,7 @@ All 186 skills carry all three. These are the non-derivable, *consumed* inputs t
 Commands and hooks are real Claude Code mechanics, not documentation. Their shape is fixed by the platform, not by this plugin's conventions:
 
 - **Commands** are single files at `commands/<name>.md`. Frontmatter is `description` (required), `argument-hint`, `allowed-tools`, `model`, `disable-model-invocation` — never the Skill/Agent schema above. The body is a prompt: it instructs Claude to read `sdlc-context.json`, gather the artifacts a downstream agent needs, and invoke that agent via the Agent tool. `$ARGUMENTS` (everything after the command name) or `$0`/`$1`... (positional, split on `argument-hint`) substitute user input into the prompt. A command cannot programmatically invoke an agent — it can only instruct Claude to do so; the instruction must be concrete enough that Claude reliably does it.
+- **Hooks act only in a project that holds a product** (`<project root>/artifacts/*/_manifest.json`) and are silent everywhere else, this repository included (memory features also run where `.sdlc-memory/` already exists). Every hook, the phase gate and `product-state.py` take the project root and read their event (from standard input, never an argument) through `scripts/sdlc_project.py`; hook commands quote `"${CLAUDE_PLUGIN_ROOT}"` (#1568).
 - **Hooks** are entries in the single file `hooks/hooks.json`, matching the same schema as the `hooks` key in `settings.json`. Real events: `PreToolUse`, `PostToolUse`, `UserPromptSubmit`, `Stop`, `SubagentStop`, `SessionStart`, `SessionEnd`, `PreCompact`, `Notification`, `PermissionRequest`, `PermissionDenied`. A hook entry has a `matcher` (tool name or regex) and one or more handlers of type `command` (a script under `scripts/`, JSON on stdin, exit 0/2/other = success/block/non-blocking-error), `prompt` (single-turn LLM judgment — the right choice for a hook that consults `methodology-review`'s or `glossary-management`'s criteria), or `agent` (a full subagent with tool access). There is no `HOOK.md` file, no per-hook frontmatter, and no `before-file-create`/`after-agent`-style events — those never existed in Claude Code.
 - **Scripts** (`scripts/*.sh` at the repo root) are plain shell scripts with no discovery mechanism and no frontmatter. Every script and test in this repository runs the same on Linux and on stock macOS (Bash 3.2, BSD `sed`/`awk`/`grep`, no Homebrew tools): `skills/skill-authoring-standards/references/portable-scripts.md` lists what breaks and what to write instead, and `scripts/lint-portability.py` checks it (#1510). A hook's `command` handler or a command's prompt body (via the Bash tool) is the only way a repo-root script runs. A skill may additionally own `skills/<name>/scripts/*.sh` — same rule, but invoked by the agent applying that skill rather than by a hook or command; see "Skill Authoring & Progressive Disclosure" above and `skill-authoring-standards`. "Tools" in real Claude Code vocabulary means MCP-server-exposed tools specifically — never use that word for these scripts.
 
@@ -397,8 +398,10 @@ A phase does not advance until the user has approved it. A product's state lives
 
 Every artifact is also checked as it is written **or edited** (#1288): `validate-artifact-structure` (frontmatter, on the post-edit text for an Edit), terminology drift by `terminology-drift-detector` (warning-only), and methodology review by a `type: "agent"` hook that loads `methodology-review` through the Skill tool (hook subagents can't Read plugin files from a product repo, and hook prompts don't expand `${CLAUDE_PLUGIN_ROOT}`), runs only for writes under `artifacts/`, and fails closed if it can't load its criteria (#1255).
 
+All of these run only in a project that holds a product (#1568). Without `python3` they cannot run; `preflight-tools` says so at session start.
+
 The `tdd-gate` hook checks:
-- Before a Go, TypeScript or Python implementation file is written or edited, a matching test file must already exist. It is an existence check only: it compares no dates, commits or test contents. Narrow exemptions (test-support folders, configuration, type declarations, thin entry and index files, `conftest.py`, `__init__.py`, migrations) are listed in `scripts/tdd-gate.sh`.
+- Before a Go, TypeScript or Python implementation file is written or edited, a matching test file must already exist and hold at least one test function or case. That is all it checks: it compares no dates or commits and does not judge what the test tests. Narrow exemptions (test-support folders, configuration, type declarations, thin entry and index files, `conftest.py`, `__init__.py`, migrations) are listed in `scripts/tdd-gate.sh`.
 
 ---
 
@@ -410,14 +413,14 @@ The `tdd-gate` hook checks:
 
 ## Memory Engine
 
-`scripts/memory/` is this plugin's self-contained, OpenViking-parity context/retrieval engine — every repo this plugin is enabled in gets its own `.sdlc-memory/` (never inside this plugin's own repo), created on first use. It reimplements OpenViking's architecture locally, with no MCP server and no dependency on the OpenViking repo/service:
+`scripts/memory/` is this plugin's self-contained, OpenViking-parity context/retrieval engine — a repo that holds a product gets its own `.sdlc-memory/`, created on first use. No other repo gets one; where the folder already exists (this plugin's own repo does), memory keeps working. It reimplements OpenViking's architecture locally, with no MCP server and no dependency on the OpenViking repo/service:
 
 - A hierarchical L0 (abstract) / L1 (overview) / L2 (detail) context tree over every product artifact, research file, skill, and this plugin's own project memory (`sdlc://product/...`, `sdlc://research/...`, `sdlc://skills/...`, `sdlc://self/...`).
 - Hybrid dense (local `fastembed` embeddings) + sparse (SQLite FTS5/BM25) search, best-first tree-walk retrieval with score propagation and convergence, and a local cross-encoder reranker — `scripts/memory/retrieve.py`, ported from OpenViking's `hierarchical_retriever.py`.
 - Hotness lifecycle scoring (`scripts/memory/hotness.py`, same `sigmoid(log1p(active_count)) * exp(-decay*age)` formula) so frequently- and recently-accessed context ranks higher.
-- Real dependencies (`fastembed`, `sqlite-vec`, about 220 MB) are installed per-repo into an isolated `.sdlc-memory/.venv` by `scripts/memory/bootstrap.sh` (a `PreToolUse`/`Agent` hook, idempotent); the user is told once, with how to remove it, and a `.sdlc-memory/.skip-install` file opts a repo out. If install fails, is skipped, or hasn't run yet, the same code degrades to dependency-free BM25/lexical matching rather than failing. `.sdlc-memory/` is created only when something is first indexed, together with its `.gitignore` entries; session orientation never creates it.
+- Real dependencies (`fastembed`, `sqlite-vec`, about 220 MB) are **installed only on request** (D050): the user runs `/sdlc-memory-install`, which runs `scripts/memory/bootstrap.sh` to install into an isolated `.sdlc-memory/.venv`. No hook installs anything. A failed or interrupted install is recorded in `.sdlc-memory/.bootstrap-failed` and its half-made folder removed; downloaded models are cached in the user's cache folder; a `.sdlc-memory/.skip-install` file makes the installer refuse. Without the libraries the same code uses dependency-free BM25/lexical matching. `.sdlc-memory/` is created only when something is first indexed in a product, together with its `.gitignore` entries; session orientation and prompt recall never create it.
 - `SessionStart` and `UserPromptSubmit` hooks (`scripts/memory-session-orient.sh`, `scripts/memory-prompt-recall.sh`) surface cheap, always-on abstract-level orientation automatically every session/turn. Deeper `--mode thinking` drill-down is agent-invoked (`skills/memory-recall`), matching how an OpenViking-integrated agent calls its own search tool rather than paying for a full tree walk on every turn.
-- Indexing is automatic on write: `post-artifact-created.sh` calls `scripts/memory/ingest.py` on every product artifact / research file / skill write.
+- Indexing is automatic on write: `post-artifact-created.sh` registers the artifact first, then runs `scripts/memory/ingest.py` in the background.
 
 See `skills/memory-recall` for the rule every agent follows (search first, read full content only for what retrieval surfaces) and `scripts/memory/*.py`'s own docstrings for the ported algorithm details.
 

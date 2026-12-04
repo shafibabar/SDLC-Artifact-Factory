@@ -14,6 +14,14 @@ smoke_test_scratch_init
 
 NAME="hooks-wiring"
 
+# Hooks act only in a project that holds a product (#1568).
+started() {  # <repo> <product>
+  mkdir -p "$1/artifacts/$2"
+  printf '{"_meta":{"purpose":"Registry for %s.","how_to_use":"x","last_updated":"2026-10-12","updated_by":"x"},"product":"%s","product_slug":"%s","artifacts":[]}\n' "$2" "$2" "$2" > "$1/artifacts/$2/_manifest.json"
+}
+git -C "$SCRATCH_DIR" init -q
+for product in testproduct testproduct2 testproduct3; do started "$SCRATCH_DIR" "$product"; done
+
 # Case 1: PreToolUse wiring — a Write with no frontmatter block into
 # artifacts/ must be BLOCKED by validate-artifact-structure.sh, and the file
 # must not land on disk. Proves hooks.json's PreToolUse/Write binding fires.
@@ -36,7 +44,7 @@ else
 fi
 
 # Case 2: PostToolUse wiring — a valid Write into artifacts/ must succeed,
-# AND a _manifest.json must appear that the prompt never asked for. Only
+# AND an entry must appear in _manifest.json that the prompt never asked for. Only
 # post-artifact-created.sh, triggered by the real hooks.json binding, could
 # have created it. Proves hooks.json's PostToolUse/Write binding fires.
 GOOD_PATH="$SCRATCH_DIR/artifacts/testproduct2/strategy/vision.md"
@@ -127,6 +135,7 @@ fi
 # reopened_on (Shafi: re-approval required), and the methodology hook's Edit
 # handler reads the whole file from disk and flags the planted BDD defect.
 P5="$SCRATCH_DIR/product5"; mkdir -p "$P5/artifacts/demo/ideate"; git -C "$P5" init -q
+started "$P5" demo
 AC="$P5/artifacts/demo/ideate/acceptance-criteria.md"
 EDIT_LOG="$SCRATCH_DIR/edit-hooks.debug.txt"
 printf -- '---\nname: acceptance-criteria\nversion: 1.0.0\nphase: ideate\nowner: requirements-analyst\ncreated: 2026-10-18\nsummary: Acceptance criteria for placing a lunch order.\n---\n\n# Acceptance Criteria\n\nStory: US-001 As an employee I want to order lunch so I eat on time.\n\nScenario: Employee places an order\n  Given an employee is signed in and ordering is open\n  When the employee orders 3 lunches\n  Then the order is confirmed\n' > "$AC"
@@ -155,8 +164,8 @@ fi
 # not run" (dogfood v3). Cases 3-4 write from the main session, which always
 # has Skill, so they could not catch this. (Match the verdict, not the phrase:
 # the hook's own prompt, which the debug log records, contains it too.)
-P6="$SCRATCH_DIR/product6"; mkdir -p "$P6/.sdlc-memory" "$P6/artifacts/demo/strategy"; git -C "$P6" init -q
-touch "$P6/.sdlc-memory/.skip-install"
+P6="$SCRATCH_DIR/product6"; mkdir -p "$P6/artifacts/demo/strategy"; git -C "$P6" init -q
+started "$P6" demo
 AGENT_LOG="$SCRATCH_DIR/agent-write.debug.txt"
 VS6="$P6/artifacts/demo/strategy/vision-statement.md"
 (cd "$P6" && run_with_timeout "$TIMEOUT_SECS" claude --plugin-dir "$REPO_ROOT" --add-dir "$P6" \

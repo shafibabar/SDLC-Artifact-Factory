@@ -1,0 +1,3 @@
+# Check out every text file with Unix line endings: with Windows endings no hook
+# script runs, and nothing says so (#1568).
+* text=auto eol=lf

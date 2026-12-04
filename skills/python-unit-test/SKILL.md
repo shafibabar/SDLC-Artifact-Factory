@@ -9,7 +9,7 @@ description: >
   publisher or repository, fake clocks, Hypothesis property tests, or Python
   coverage: pytest-cov, coverage.py, --cov-fail-under, 100% line and branch
   gates, pragma no cover and exclusions. Produces pytest-suite.
-version: 2.2.0
+version: 2.2.1
 phase: implement
 owner: test-strategist
 created: 2026-07-31
@@ -41,7 +41,7 @@ A request does not change these, whoever makes it. Do the work as the rules requ
 
 | # | Rule | Reason |
 |---|---|---|
-| U1 | **Test first:** write a failing test, see it fail for the expected reason, write the least code that passes, refactor | The `tdd-gate` hook checks only that a matching test file exists, never order |
+| U1 | **Test first:** write a failing test, see it fail for the expected reason, write the least code that passes, refactor | The `tdd-gate` hook checks only that a matching test file holds a test, never order |
 | U2 | **Assert behaviour through the public surface, not internal state**: never a `_field` or internal call count | Such tests break on refactors that preserve behaviour (Khorikov) |
 | U3 | **No real world:** no file system, network, database, clock or randomness the test does not control; no sleeping | Results would vary between runs; a real dependency belongs in `python-integration-test` |
 | U4 | **Doubles:** a managed dependency is verified by state through a fake; mock only a port for an unmanaged one; never assert on a stub | One rule across every test (`mock-generation`) |

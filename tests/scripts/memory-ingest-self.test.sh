@@ -75,7 +75,12 @@ cat > "$SELF/decisions/D002.md" <<'EOF'
 EOF
 printf '%s' '{"tool_input":{"file_path":"'"$SELF/decisions/D002.md"'"},"cwd":"'"$PRODUCT"'"}' \
   | CLAUDE_PLUGIN_ROOT="$REPO_ROOT" bash "$REPO_ROOT/scripts/post-artifact-created.sh" >/dev/null 2>&1
-dec="$(run_mem "$MEM/self_status.py" decisions --limit 5 2>&1)"
+# Indexing runs in the background (#1568), so wait for it.
+for _ in $(seq 1 100); do
+  dec="$(run_mem "$MEM/self_status.py" decisions --limit 5 2>&1)"
+  [[ "$dec" == *"Keep chi for the HTTP layer"* ]] && break
+  python3 -c 'import time; time.sleep(0.2)'
+done
 if [[ "$dec" == *"Keep chi for the HTTP layer"* ]]; then
   _pass "a decision written via the Write hook is auto-indexed"
 else

@@ -27,9 +27,11 @@ import fnmatch
 import json
 import os
 import re
-import subprocess
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from sdlc_project import find_project_root, registry_lock, write_atomically  # noqa: E402
 
 PLUGIN_ROOT = Path(__file__).resolve().parents[1]
 REQUIREMENTS = PLUGIN_ROOT / "skills" / "artifact-manifest" / "resources" / "phase-requirements.json"
@@ -43,14 +45,8 @@ def fail(code: int, message: str, **extra) -> None:
 
 
 def repo_root() -> Path:
-    env = os.environ.get("SDLC_PRODUCT_ROOT")
-    if env:
-        return Path(env).resolve()
-    try:
-        out = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True, check=True)
-        return Path(out.stdout.strip())
-    except (OSError, subprocess.CalledProcessError):
-        return Path.cwd()
+    """The same project root every hook uses (scripts/sdlc_project.py)."""
+    return find_project_root()
 
 
 def requirements() -> dict:
@@ -90,7 +86,7 @@ def load(path: Path) -> dict:
 def save(path: Path, manifest: dict) -> None:
     manifest.setdefault("_meta", {})["last_updated"] = today()
     manifest["_meta"]["updated_by"] = "product-state.py"
-    path.write_text(json.dumps(manifest, indent=2) + "\n")
+    write_atomically(path, json.dumps(manifest, indent=2) + "\n")
 
 
 def profile_of(root: Path) -> str:
@@ -190,23 +186,24 @@ def cmd_init(root: Path, args) -> None:
 
 def cmd_approve(root: Path, args) -> None:
     path = find_manifest(root, args.product)
-    manifest = load(path)
-    done, unknown = [], []
-    for raw in args.paths:
-        p = Path(raw)
-        rel = (p.resolve().relative_to(root) if p.is_absolute() else p).as_posix()
-        if not rel.startswith("artifacts/"):
-            rel = f"artifacts/{manifest['product_slug']}/{rel}"
-        entry = next((e for e in manifest.get("artifacts", []) if e.get("path") == rel), None)
-        if entry is None:
-            unknown.append(rel)
-            continue
-        entry["status"] = "approved"
-        entry["approved_on"] = today()
-        entry.pop("reopened_on", None)
-        done.append(rel)
-    if done:
-        save(path, manifest)
+    with registry_lock(path.parent):
+        manifest = load(path)
+        done, unknown = [], []
+        for raw in args.paths:
+            p = Path(raw)
+            rel = (p.resolve().relative_to(root) if p.is_absolute() else p).as_posix()
+            if not rel.startswith("artifacts/"):
+                rel = f"artifacts/{manifest['product_slug']}/{rel}"
+            entry = next((e for e in manifest.get("artifacts", []) if e.get("path") == rel), None)
+            if entry is None:
+                unknown.append(rel)
+                continue
+            entry["status"] = "approved"
+            entry["approved_on"] = today()
+            entry.pop("reopened_on", None)
+            done.append(rel)
+        if done:
+            save(path, manifest)
     if unknown:
         fail(1, "Not recorded in the manifest (write the artifact first; the hook registers it).",
              approved=done, unknown=unknown)
@@ -218,26 +215,27 @@ def cmd_complete(root: Path, args) -> None:
     if args.phase not in order:
         fail(2, f"Unknown phase '{args.phase}'. Phases: {', '.join(order)}.")
     path = find_manifest(root, args.product)
-    manifest = load(path)
-    check = phase_check(manifest, args.phase, profile_of(root))
-    # An artifact approved earlier and changed since (this phase or any earlier
-    # one) must be re-approved before this phase can be (#1288).
-    check["needs_reapproval"] = reopened(manifest, args.phase)
-    if (check["missing"] or check["unapproved"] or check["needs_reapproval"]) and not args.override:
-        fail(1, f"The {args.phase} phase can't be approved yet.", **check)
-    phases = manifest.setdefault("phases", {})
-    record = {"status": "approved", "approved_on": today()}
-    if args.override:
-        record["override"] = args.override
-    phases[args.phase] = record
-    i = order.index(args.phase)
-    nxt = order[i + 1] if i + 1 < len(order) else None
-    if nxt:
-        manifest["current_phase"] = nxt
-        phases.setdefault(nxt, {"status": "in-progress"})
-    save(path, manifest)
-    print(json.dumps({"ok": True, "approved_phase": args.phase, "current_phase": manifest.get("current_phase"),
-                      "override": args.override or None}, indent=2))
+    with registry_lock(path.parent):
+        manifest = load(path)
+        check = phase_check(manifest, args.phase, profile_of(root))
+        # An artifact approved earlier and changed since (this phase or any earlier
+        # one) must be re-approved before this phase can be (#1288).
+        check["needs_reapproval"] = reopened(manifest, args.phase)
+        if (check["missing"] or check["unapproved"] or check["needs_reapproval"]) and not args.override:
+            fail(1, f"The {args.phase} phase can't be approved yet.", **check)
+        phases = manifest.setdefault("phases", {})
+        record = {"status": "approved", "approved_on": today()}
+        if args.override:
+            record["override"] = args.override
+        phases[args.phase] = record
+        i = order.index(args.phase)
+        nxt = order[i + 1] if i + 1 < len(order) else None
+        if nxt:
+            manifest["current_phase"] = nxt
+            phases.setdefault(nxt, {"status": "in-progress"})
+        save(path, manifest)
+        print(json.dumps({"ok": True, "approved_phase": args.phase, "current_phase": manifest.get("current_phase"),
+                          "override": args.override or None}, indent=2))
 
 
 def cmd_status(root: Path, args) -> None:

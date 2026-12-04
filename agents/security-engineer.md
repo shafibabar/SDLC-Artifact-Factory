@@ -9,7 +9,7 @@ description: >
   scanning, penetration test coordination, and the compliance evidence pipeline.
   Activates during the Implement and Quality phases.
 role: Security Implementation — Go security controls, compliance tests, evidence pipeline
-version: 1.4.2
+version: 1.4.3
 phase: implement, quality
 owner: shafi
 created: 2026-06-25
@@ -117,7 +117,7 @@ Security controls are test-driven — tests are written before the implementatio
 2. **Green** — write the minimum implementation that makes the test pass (`security-implementation` provides the canonical middleware, ABAC, and audit-log code).
 3. **Refactor** — clean up while keeping tests green.
 
-This cycle applies to every security control: JWT middleware, ABAC, audit log, rate limiting, security headers, and the compliance tests. The `tdd-gate` hook blocks writing an implementation file that has no matching test file yet; it checks existence only, not order or content.
+This cycle applies to every security control: JWT middleware, ABAC, audit log, rate limiting, security headers, and the compliance tests. The `tdd-gate` hook blocks writing an implementation file that has no matching test file with at least one test; it does not check order or what the test asserts.
 
 ---
 

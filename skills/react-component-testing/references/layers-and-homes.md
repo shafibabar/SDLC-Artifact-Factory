@@ -21,7 +21,7 @@ Self-contained. Use when deciding where a test lives and what kind it is: hooks,
 | React integration | The component with the real API client, a real `QueryClient` and MSW: requests sent, responses shown, errors mapped | beside the component |
 | Shell-to-remote contract | Below | `src/contract/` |
 
-The `tdd-gate` hook accepts `<name>.test.ts(x)` or `<name>.spec.ts(x)` (or a variant such as `<name>.a11y.test.tsx`) beside the file or in a `__tests__/` folder next to it. It is an **existence check**: before a `.ts`/`.tsx` implementation file is written or edited, a matching test file must exist. It compares no dates or contents, so seeing the test fail first is still the author's job. Test support (`src/test/`, `__mocks__`, `__fixtures__`), tool configuration, `.d.ts`, entry and thin index files are exempt.
+The `tdd-gate` hook accepts `<name>.test.ts(x)` or `<name>.spec.ts(x)` (or a variant such as `<name>.a11y.test.tsx`) beside the file or in a `__tests__/` folder next to it. It is a **presence check**: before a `.ts`/`.tsx` implementation file is written or edited, a matching test file holding at least one `it`/`test` case must exist. It compares no dates and judges no assertions, so seeing the test fail first is still the author's job. Test support (`src/test/`, `__mocks__`, `__fixtures__`), tool configuration, `.d.ts`, entry and thin index files are exempt.
 
 Keep Playwright specs out of Vitest: Vitest's default `include` picks up `*.spec.ts` anywhere (seen in the lab), so the config sets `include` to `src/**/*.test.{ts,tsx}` and excludes `e2e/**`.
 

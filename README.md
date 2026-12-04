@@ -83,7 +83,7 @@ Building software products at a professional quality bar requires deep, simultan
 |---|---|
 | **Repository Purpose** | Claude Code plugin for full-lifecycle, artifact-producing SDLC automation |
 | **Status** | Active Development |
-| **Maturity** | Complete and live-verified (186 skills, 13 agents, 15 commands, 7 hooks, 7 schemas) — Fresh-Eyes Refactor active: Waves 1 to 3 merged (Wave 3, testing, 24 skills rebuilt, merged 2026-12-03); agent pass merged (9 of 13 agents at the P5 standard); Architecture Review campaign paused at P5 (9 of 13 agents done) |
+| **Maturity** | Complete and live-verified (186 skills, 13 agents, 16 commands, 7 hooks, 7 schemas) — Fresh-Eyes Refactor active: Waves 1 to 3 merged (Wave 3, testing, 24 skills rebuilt, merged 2026-12-03); agent pass merged (9 of 13 agents at the P5 standard); Architecture Review campaign paused at P5 (9 of 13 agents done) |
 | **Documentation Standard** | Markdown, GitHub-compatible, frontmatter-governed |
 | **Governance Model** | Methodology-first; DDD, Event Storming, TDD, BDD, and SOLID are non-negotiable |
 | **Target Users** | Product Managers, Architects, Engineers, AI Engineers, Enterprise Teams |
@@ -173,6 +173,16 @@ A reusable, distributable plugin that any team can install into Claude Code and 
 - One frontmatter schema per component type
 - One directory structure per component type
 - One naming convention per component type
+
+---
+
+## What the Plugin Does on Your Machine
+
+- **It acts only in a project that holds a product** (`artifacts/<product>/_manifest.json` at the project root, created by `/sdlc-start`). In every other folder its checks block nothing and write nothing. A repository holds one product.
+- **What its checks need:** `bash` and `python3` (3.8 or newer), on macOS, Linux or WSL2. Without `python3` the checks cannot run, and you are told at session start.
+- **In a product it writes:** the product's `_manifest.json`, a `.sdlc-memory/` folder, and two `.gitignore` lines.
+- **Optional search libraries (about 220 MB):** installed only if you run `/sdlc-memory-install`. To remove them, delete `.sdlc-memory/.venv`, and `~/.cache/sdlc-artifact-factory` for the downloaded models.
+- **The test-first check** only requires a test file that holds at least one test. It cannot tell whether the test was written first or tests anything.
 
 ---
 
@@ -365,7 +375,7 @@ Hooks are not per-file, frontmatter'd documents — there is no `HOOK.md`. All h
   "hooks": {
     "PreToolUse": [
       { "matcher": "Write", "hooks": [
-        { "type": "command", "command": "${CLAUDE_PLUGIN_ROOT}/scripts/validate-artifact-structure.sh", "timeout": 10 }
+        { "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}\"/scripts/validate-artifact-structure.sh", "timeout": 10 }
       ]}
     ]
   }
@@ -673,6 +683,7 @@ agents/
 /sdlc-quality      /sdlc-deploy       /sdlc-validate
 /sdlc-status       /sdlc-next
 /sdlc-event-storm  /sdlc-adr          /sdlc-review       /sdlc-artifact
+/sdlc-memory-install
 ```
 
 **File structure — one file per command, no subdirectory:**
@@ -1135,10 +1146,10 @@ Any component that supports multiple tenants must enforce:
 
 - **Skills:** 186, flat under `skills/<name>/SKILL.md` — verified discoverable. All 186 carry `produces`/`domain`/`status` manifest fields (Architecture Review P2). Domain grouping (15 domains — strategy (8), discovery (11), domain-modeling (9), architecture (9), security (9), ux (4), data-architecture (7), backend-engineering (16), observability (7 — instrumentation + stack), frontend-engineering (14), test-engineering (12), platform (12), data-analytics (7), validation (5), governance (6)) survives as a logical tag in `sdlc-context.json`'s `skill_domains`, not as a directory.
 - **Agents:** 13 of 13 — product-strategist, requirements-analyst (Ideate + Customer Validation), domain-modeler, enterprise-architect, ux-architect, data-architect, security-architect, security-engineer, backend-engineer, frontend-engineer, test-strategist, platform-engineer, data-engineer. Flat `agents/<name>.md`, verified discoverable.
-- **Commands:** 15 of 15 — all phase-driver, navigation, and cross-cutting commands, verified discoverable and one verified by live invocation.
+- **Commands:** 16 of 16 — all phase-driver, navigation, and cross-cutting commands, verified discoverable and one verified by live invocation (`/sdlc-memory-install`, added by #1568, has not been run in a live session).
 - **Hooks:** 7 real hooks in `hooks/hooks.json` (9 originally planned, 3 consolidated into 1 once bound to a real event — see CHANGELOG), backed by 6 scripts under `scripts/`. Every hook and every script individually triggered and its outcome verified, not just read — 3 real bugs found and fixed in the process.
 - **Schemas:** 7 total (Draft 2020-12). `schemas/sdlc-config.schema.json` and `schemas/sdlc-manifest.schema.json` formalize the two governance skills' shapes. Five component-frontmatter schemas (`skill`, `agent`, `command`, `hook`, `workflow`) were added during Architecture Review P1 and are validated by `scripts/lint-all.sh` on every PR. Tested against the real `jsonschema` library.
-- **Memory engine:** `scripts/memory/` — a self-contained, OpenViking-parity context/retrieval engine. Every repo this plugin is enabled in gets its own `.sdlc-memory/` with hybrid dense+sparse search, hotness lifecycle scoring, and automatic indexing on artifact writes. `SessionStart` and `UserPromptSubmit` hooks surface orientation automatically each session/turn.
+- **Memory engine:** `scripts/memory/` — a self-contained, OpenViking-parity context/retrieval engine. A repo holding a product gets its own `.sdlc-memory/` with hybrid dense+sparse search (the dense libraries installed only on request), hotness lifecycle scoring, and automatic indexing on artifact writes. `SessionStart` and `UserPromptSubmit` hooks surface orientation automatically each session/turn.
 
 ### Planned Components
 

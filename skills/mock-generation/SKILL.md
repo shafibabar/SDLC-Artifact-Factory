@@ -9,7 +9,7 @@ description: >
   go:generate directives, replacing mockery, gomock or testify mocks, nil-func
   panics, stale generated mocks passing CI, or generated mocks and hand-written
   fakes in the 100% coverage gate. Produces go-test-doubles.
-version: 4.0.0
+version: 4.0.1
 phase: implement
 owner: test-strategist
 created: 2026-06-25
@@ -89,7 +89,7 @@ Python services use `python-unit-test` (fakes first; patching only at the unmana
 1. Read the code under test, its port interfaces, existing doubles, the tenancy design and the test strategy's exclusion register.
 2. Copy `./templates/double-plan.md`; list every dependency, its class and its double. For a doubtful class, the school, sibling services or the outbox, read `./references/choosing-a-double.md`.
 3. If doubles already exist (mockery, gomock, call assertions on repositories), the plan lists current and new double per test. Check it against M1 to M6 before changing anything.
-4. Write the failing test first. `scripts/tdd-gate.sh` only checks that a matching test file exists, so also see it fail for the expected reason.
+4. Write the failing test first. `scripts/tdd-gate.sh` only checks that a matching test file holds a test, so also see it fail for the expected reason.
 5. For mocks, read `./references/moq-generation.md`; put the directive beside the port, run `go generate ./...`, commit the output.
 6. For fakes, read `./references/keeping-fakes-honest.md`; add the compile-time assertion and run one behaviour suite against the fake and the real adapter.
 7. Copy skeletons from `./templates/go-doubles.md`, including the freshness check for CI. Create hand-written files with Write.
