@@ -8,6 +8,10 @@ Format: [Semantic Version] — Date — Description
 
 ## [Unreleased]
 
+### Fixed (2026-12-04: board sprints extended, #1576, PR #1577)
+
+- The project board's sprints ended 2026-11-08; they now run to 2027-01-03, and the Insights fields were re-synced.
+
 ### Changed (2026-12-04: last four agents at the standard, Architecture Review closed, #1570, PR #1574)
 
 - `data-engineer` 2.0.0, `security-architect` 2.0.0, `security-engineer` 2.0.0, `ux-architect` 3.0.0: trigger-surface descriptions, `produces`/`domain`/`status`, Owns / Does not own, Behavioral Directives, and a new acceptance test each (`tests/agents/`).
