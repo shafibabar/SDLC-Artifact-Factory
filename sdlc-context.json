@@ -22,7 +22,7 @@
       "children": "#1225 A2 sources: \u00b7 #1226 A4 has_<folder>/has_evals \u00b7 #1227 A3 lint-skill-layout \u00b7 #1228 A6 evals runner \u00b7 #1229 A5 migrate-skill-layout \u00b7 #1230 A1 codify spec",
       "status": "complete \u2014 merged to main via PR #1237 (851ac0a), CI green"
     },
-    "next": "Phase C waves 1 to 3 and the agent pass are merged to main. Skill waves 4 to 9 are parked (D050). Now: the synthesis follow-through, parent #1566.",
+    "next": "Phase C waves 1 to 3 and the agent pass are merged to main. Skill waves 4 to 9 are parked (D050). The synthesis follow-through (parent #1566) is merged; the next package needs a go.",
     "decisions": "Full migration to the folder spec; evals via claude plugin eval at root evals/<skill>/ (runner refuses skills/); per-skill GitHub issues; examples scaled to the skill (simple -> enterprise); subagents run sequentially.",
     "effect_on_architecture_review_campaign": "Decided (D050): close after the four remaining agents (#1570); P6 to P9 dropped.",
     "phase_b": {

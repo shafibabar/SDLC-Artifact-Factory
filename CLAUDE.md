@@ -18,7 +18,7 @@ This file is read on every session. It encodes the non-negotiable rules every ag
 
 **Resume here:** `discovery/fresh-eyes/HANDOFF.md` says where the work is. Read it first.
 
-**Campaigns (decisions D050, 2026-12-04):** the **Fresh-Eyes Refactor** (2026-10-11 →) augments each skill with the `research/` library where it applies and restructures it to the folder spec in § Skill Authoring. Waves 1 to 3 and the agent pass are merged; **skill waves 4 to 9 are parked**. Now: the synthesis follow-through (parent #1566).
+**Campaigns (decisions D050, 2026-12-04):** the **Fresh-Eyes Refactor** (2026-10-11 →) augments each skill with the `research/` library where it applies and restructures it to the folder spec in § Skill Authoring. Waves 1 to 3 and the agent pass are merged; **skill waves 4 to 9 are parked**. The synthesis follow-through (parent #1566) is merged.
 
 **Architecture Review campaign: closed (2026-12-04, D050).** All 13 agents are at its agent standard (#1570); its parents P6 to P9 were dropped and are not to be started. The model it introduced (enriched **manifests** = frontmatter, a derived **catalog**, a consistency **linter**) stays and is described below. Record: `ARCHITECTURE-REVIEW-CAMPAIGN.md` and the `architecture_review_campaign` block in `sdlc-context.json`.
 

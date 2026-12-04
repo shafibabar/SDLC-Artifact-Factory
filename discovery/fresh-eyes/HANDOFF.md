@@ -1,13 +1,13 @@
 # Cold start: where the work is (2026-12-04)
 
-**Now:** the synthesis follow-through, parent #1566, integration branch `fresh-eyes/follow-through`, one pull request to `main` at the end for the product owner. Decisions D050.
+**Now:** nothing is in progress. The synthesis follow-through (parent #1566, #1567 to #1570, decisions D050) is merged to `main`. Next, each needing its own "go": synthesis packages 3, 5, 6 and 7. One follow-up approved for after the merge: extend the board's sprints and re-sync the Sprint field.
 
 | Sub-issue | What | State |
 |---|---|---|
-| #1567 | Decisions recorded; licence line | merged into the integration branch (PR #1571) |
-| #1568 | Synthesis package 1: hooks stay in their lane | merged into the integration branch (PR #1572) |
-| #1569 | Synthesis package 2: records and checks tell the truth | merged into the integration branch (PR #1573) |
-| #1570 | The four remaining agents; close the Architecture Review | done in PR #1574: 13 of 13 agents, campaign closed |
+| #1567 | Decisions recorded; licence line | merged (PR #1571) |
+| #1568 | Synthesis package 1: hooks stay in their lane | merged (PR #1572) |
+| #1569 | Synthesis package 2: records and checks tell the truth | merged (PR #1573) |
+| #1570 | The four remaining agents; close the Architecture Review | merged (PR #1574): 13 of 13 agents, campaign closed |
 
 Waiting: synthesis packages 3, 5, 6 and 7 (`12-synthesis.md`). Skill waves 4 to 9 are parked (D050).
 

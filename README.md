@@ -4,7 +4,7 @@
 
 **Author:** Shafi Babar | **Version:** 0.1.0 | **Status:** Active Development
 
-> **Active work (2026-12-04):** the follow-through on the Fresh-Eyes synthesis (parent #1566). Where it stands: [`discovery/fresh-eyes/HANDOFF.md`](discovery/fresh-eyes/HANDOFF.md). The **Fresh-Eyes Refactor** before it rebuilt 76 of 190 skills to a seven-folder progressive-disclosure spec (`references/ resources/ templates/ examples/ steps/ scripts/ assets/`), with research grounding in a `sources:` field and per-skill evals that must beat the no-plugin baseline; the remaining skill waves are parked.
+> **Latest work (2026-12-04):** the follow-through on the Fresh-Eyes synthesis (parent #1566) is done. Where things stand: [`discovery/fresh-eyes/HANDOFF.md`](discovery/fresh-eyes/HANDOFF.md). The **Fresh-Eyes Refactor** before it rebuilt 76 of 190 skills to a seven-folder progressive-disclosure spec (`references/ resources/ templates/ examples/ steps/ scripts/ assets/`), with research grounding in a `sources:` field and per-skill evals that must beat the no-plugin baseline; the remaining skill waves are parked.
 >
 > **Closed (2026-12-04):** the **Architecture Review campaign** made the plugin's component relationships and standards machine-checked: frontmatter schemas and a governance gate (`scripts/lint-all.sh`, run by CI), `produces`/`domain`/`status` fields on every skill and agent, a derived [`generated/catalog.json`](generated/catalog.json), and a sharper duplication report. All 13 agents are at its agent standard; its later phases (P6 to P9) were dropped. The plan as written: [`ARCHITECTURE-REVIEW-CAMPAIGN.md`](ARCHITECTURE-REVIEW-CAMPAIGN.md).
 
@@ -83,7 +83,7 @@ Building software products at a professional quality bar requires deep, simultan
 |---|---|
 | **Repository Purpose** | Claude Code plugin for full-lifecycle, artifact-producing SDLC automation |
 | **Status** | Active Development |
-| **Maturity** | 190 skills, 13 agents, 16 commands, 11 hook handlers on 4 events, 6 schemas. Skill Waves 1 to 3 and the agent pass are merged (all 13 agents at the P5 standard); synthesis follow-through in progress; never yet run end to end through all eight phases |
+| **Maturity** | 190 skills, 13 agents, 16 commands, 11 hook handlers on 4 events, 6 schemas. Skill Waves 1 to 3 and the agent pass are merged (all 13 agents at the P5 standard); synthesis follow-through merged; never yet run end to end through all eight phases |
 | **Documentation Standard** | Markdown, GitHub-compatible, frontmatter-governed |
 | **Governance Model** | Methodology-first; DDD, Event Storming, TDD, BDD, and SOLID are non-negotiable |
 | **Target Users** | Product Managers, Architects, Engineers, AI Engineers, Enterprise Teams |

@@ -55,7 +55,7 @@ Phases A and B, Waves 1 to 3 and the agent pass (#1539) are merged. Skill waves 
 | C / Wave 3 — testing (24 skills) | #1450 | **merged to `main` 2026-12-03 (PR #1535)** — decisions D048; all 24 skills rebuilt; eval follow-ups #1533 (python-unit-test) and #1534 (test-pyramid) done. Findings: [wave-3-findings.md](wave-3-findings.md) |
 | Agent pass (13 agents) | #1539 | **merged to `main` 2026-12-03 (PR #1555)** — decisions D049; out-of-date lines fixed (#1540); test-strategist, requirements-analyst, enterprise-architect and domain-modeler at the P5 standard with passing acceptance tests (#1541–#1544); 9 of 13 agents done. Findings: [agent-pass-findings.md](agent-pass-findings.md). Follow-ups #1552–#1554 |
 | C / Waves 4 to 9 — the remaining skills | — | parked (D050) |
-| Synthesis follow-through | #1566 | **in progress** — #1567 and #1568 merged into `fresh-eyes/follow-through`; #1569 merged (PR #1573); #1570 in PR #1574 |
+| Synthesis follow-through | #1566 | **done** — #1567 to #1570 (PRs #1571 to #1574), merged to `main` by one pull request |
 
 Phase A facts a resuming session needs:
 - Evals live at ROOT `evals/<skill>/<case>/` — `claude plugin eval` refuses dirs inside `skills/`.
