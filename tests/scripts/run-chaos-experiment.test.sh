@@ -2,15 +2,30 @@
 # Synthetic-input test for go-chaos-test's runner and target guard. Needs no
 # Docker, Go, pytest, Toxiproxy, kubectl or cluster: kubectl, go and pytest are
 # fakes on the PATH, and one local HTTP server plays the product and the
-# Toxiproxy API. CHAOS_TEST_SKILL=python-chaos-test runs the same cases against
-# python-chaos-test's copy (tests/scripts/python-chaos-runner.test.sh).
+# Toxiproxy API.
+#
+# CHAOS_TEST_SKILL=python-chaos-test runs against python-chaos-test's copy, and
+# CHAOS_TEST_SMOKE=1 runs only a few cases (tests/scripts/python-chaos-runner.test.sh
+# uses both: python-chaos-copies.test.sh holds the two programs identical).
+#
+# One case sits out the runner's 60-second wait for a confirmation that never
+# comes. It runs in the background against a server of its own while the other
+# cases run, and its result is collected with the Chaos Mesh cases.
 set -uo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$SCRIPT_DIR/../lib/harness.sh"
 SCRIPT="$REPO_ROOT/skills/${CHAOS_TEST_SKILL:-go-chaos-test}/scripts/run-chaos-experiment.sh"
 TMP="$(cd "$(mktemp -d)" && pwd -P)"
 SERVER_PID=""
-trap '[ -z "$SERVER_PID" ] || kill "$SERVER_PID" 2>/dev/null; rm -rf "$TMP"' EXIT
+SIDE_PID=""
+SIDE_CASE=""
+cleanup() {
+  [ -z "$SIDE_CASE" ] || wait "$SIDE_CASE" 2>/dev/null
+  [ -z "$SERVER_PID" ] || kill "$SERVER_PID" 2>/dev/null
+  [ -z "$SIDE_PID" ] || kill "$SIDE_PID" 2>/dev/null
+  rm -rf "$TMP"
+}
+trap cleanup EXIT
 FAILURES=0
 mkdir -p "$TMP/bin" "$TMP/p/tests/chaos" "$TMP/state" "$TMP/home"
 
@@ -155,18 +170,25 @@ server = LoopbackServer(("127.0.0.1", 0), Handler)
 open(os.path.join(folder, "port"), "w").write(str(server.server_address[1]))
 server.serve_forever()
 PY
-echo good > "$TMP/mode"
-python3 -I "$TMP/server.py" "$TMP" &
-SERVER_PID=$!
-python3 -I - "$TMP/port" <<'PY'
+# start_server <folder>: sets STARTED_PID and writes <folder>/addr.
+start_server() {
+  local folder="$1" port
+  echo good > "$folder/mode"
+  python3 -I "$TMP/server.py" "$folder" &
+  STARTED_PID=$!
+  python3 -I - "$folder/port" <<'PY'
 import os, sys, time
 deadline = time.time() + 20
 while time.time() < deadline and not (os.path.exists(sys.argv[1]) and open(sys.argv[1]).read().strip()):
     time.sleep(0.05)
 PY
-PORT="$(cat "$TMP/port" 2>/dev/null)"
-if [[ -z "$PORT" ]]; then echo "FAIL: the fake server did not start"; exit 1; fi
-printf '127.0.0.1:%s' "$PORT" > "$TMP/addr"
+  port="$(cat "$folder/port" 2>/dev/null)"
+  if [[ -z "$port" ]]; then echo "FAIL: the fake server did not start"; exit 1; fi
+  printf '127.0.0.1:%s' "$port" > "$folder/addr"
+}
+start_server "$TMP"
+SERVER_PID="$STARTED_PID"
+PORT="$(cat "$TMP/port")"
 
 # Fixtures: experiments, manifests (JSON, which kubectl reads too), statements.
 python3 -I - "$TMP" "$PORT" <<'PY'
@@ -185,6 +207,7 @@ def write(name, data):
 write("toxic.json", base)
 write("marked.json", dict(base, experiment_id="marked", steady_state=dict(steady, fault_header="X-Degraded")))
 write("slow.json", dict(base, fault_seconds=30, abort={"sli_below": 0.9, "over_seconds": 1, "max_seconds": 40}))
+write("slow-probe.json", dict(base, recovery={"within_seconds": 5}))
 mesh = {"apiVersion": "chaos-mesh.org/v1alpha1", "kind": "PodChaos", "metadata": {"name": "kill", "namespace": "harbour"},
         "spec": {"action": "pod-kill", "mode": "one", "selector": {"namespaces": ["harbour"], "labelSelectors": {"app": "harbour"}}}}
 write("mesh.json", dict(base, experiment_id="mesh", fault={"tool": "chaos-mesh", "manifest": os.path.join(d, "kill.json")}))
@@ -242,7 +265,7 @@ run() {
   shift
   local out code
   out="$(cd "$TMP/p" && env -i PATH="$TMP/bin:/usr/bin:/bin" HOME="$TMP/home" FAKE_DIR="$TMP" ${envs[@]+"${envs[@]}"} \
-         /bin/bash "$SCRIPT" "$@" --out "$TMP/out" 2>&1)"
+         /bin/bash "$SCRIPT" "$@" --out "${OUT_DIR:-$TMP/out}" 2>&1)"
   code=$?
   if [ "$code" -eq "$want" ] && grep -E "$pattern" > /dev/null <<<"$out"; then
     echo "PASS: $name"
@@ -262,6 +285,28 @@ sys.exit(0 if json.load(urllib.request.urlopen(sys.argv[1])) == [] else 1)' "htt
 no_mesh_left() { [ ! -f "$TMP/state/mesh" ]; }
 CLUSTER=(E2E_RUN_ID=run-1 "E2E_KUBECONFIG=$TMP/kubeconfig")
 X="$TMP/p"
+
+if [[ -n "${CHAOS_TEST_SMOKE:-}" ]]; then
+  run "smoke: started by hand is refused" 3 "REFUSED: E2E_RUN_ID and E2E_KUBECONFIG are not set" -- --experiment "$X/toxic.json"
+  run "smoke: toxiproxy pass, removal verified" 0 "Fault removal: DELETE answered 204; the proxy no longer lists the toxic" "${CLUSTER[@]}" -- --experiment "$X/toxic.json"
+  expect "smoke: no toxic left" no_toxic_left
+  run "smoke: pytest passes" 0 "every pattern assertion held \(3 pytest test" "${CLUSTER[@]}" -- --experiment "$X/py.json"
+  if [[ $FAILURES -eq 0 ]]; then echo "PASS: run-chaos-experiment (smoke)"; exit 0; else echo "FAIL: $FAILURES case(s)"; exit 1; fi
+fi
+
+# The 60-second case, started now and collected below.
+SIDE="$TMP/side"
+mkdir -p "$SIDE/state"
+start_server "$SIDE"
+SIDE_PID="$STARTED_PID"
+side_case() {
+  OUT_DIR="$SIDE/out"
+  run "chaos mesh never reports AllInjected" 4 "the fault was never confirmed active" \
+    "${CLUSTER[@]}" FAKE_NOT_INJECTED=1 "FAKE_DIR=$SIDE" -- --experiment "$X/mesh.json"
+  expect "the unconfirmed object was still removed" test ! -f "$SIDE/state/mesh"
+}
+side_case > "$SIDE/log" 2>&1 &
+SIDE_CASE=$!
 
 # --- where: only this run's throwaway cluster, by default
 run "started by hand, nothing set" 3 "REFUSED: E2E_RUN_ID and E2E_KUBECONFIG are not set" -- --experiment "$X/toxic.json"
@@ -305,7 +350,7 @@ rm -f "$TMP/delete-stuck"
 # A healthy product answered too slowly for the probe's own pace after removal:
 # recovery cannot be judged, which is INVALID, never a FAIL of the product.
 echo slow-after > "$TMP/mode"
-run "a probe that cannot keep pace is INVALID" 4 "the probe never kept its own pace" "${CLUSTER[@]}" -- --experiment "$X/toxic.json"
+run "a probe that cannot keep pace is INVALID" 4 "the probe never kept its own pace" "${CLUSTER[@]}" -- --experiment "$X/slow-probe.json"
 expect "no toxic left after the slow probe" no_toxic_left
 echo good > "$TMP/mode"
 python3 -I -c 'import urllib.request, sys; urllib.request.urlopen(urllib.request.Request(sys.argv[1], method="POST", data=b"{}"))' "http://127.0.0.1:$PORT/reset"
@@ -330,8 +375,11 @@ expect "no toxic left after the interruption" no_toxic_left
 # --- Chaos Mesh
 run "chaos mesh pass, object gone" 0 "Fault removal: kubectl delete exit 0; the object is gone \(Chaos Mesh recovers" "${CLUSTER[@]}" -- --experiment "$X/mesh.json"
 expect "no chaos object left" no_mesh_left
-run "chaos mesh never reports AllInjected" 4 "the fault was never confirmed active" "${CLUSTER[@]}" FAKE_NOT_INJECTED=1 -- --experiment "$X/mesh.json"
-expect "the unconfirmed object was still removed" no_mesh_left
+wait "$SIDE_CASE"
+SIDE_CASE=""
+cat "$SIDE/log"
+FAILURES=$((FAILURES + $(grep -c '^FAIL:' "$SIDE/log")))
+expect "both results of the background case arrived" test "$(grep -c '^PASS:\|^FAIL:' "$SIDE/log")" -eq 2
 run "chaos mesh apply refused" 4 "the fault was never injected: error: admission webhook denied" "${CLUSTER[@]}" FAKE_APPLY_FAIL=1 -- --experiment "$X/mesh.json"
 run "chaos mesh object that will not go" 5 "THE FAULT MAY STILL BE ACTIVE.*kubectl delete PodChaos kill -n harbour" "${CLUSTER[@]}" FAKE_DELETE_STUCK=1 -- --experiment "$X/mesh.json"
 rm -f "$TMP/state/mesh"

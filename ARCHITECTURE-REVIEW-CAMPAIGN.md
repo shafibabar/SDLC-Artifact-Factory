@@ -8,6 +8,12 @@
 > (current parent, integration branch, child position), (3) the GitHub Project board and open issues.
 > **Read those three, in that order, then continue from the first incomplete child.**
 
+> **Where this stands (2026-12-04).** Closing. The product owner decided (D050): finish the four remaining
+> agents (data-engineer, security-architect, security-engineer, ux-architect; #1570), then close the
+> campaign. **P6 to P9 are dropped** and will not be started. P1 to P4 are complete. P5: 9 of 13 agents are
+> at the standard (five before the pause, four through the Fresh-Eyes agent pass, #1539). Everything below
+> that describes P6 to P9, or counts components, is the plan as written at the time.
+
 ---
 
 ## 1. Why this campaign exists
@@ -74,7 +80,7 @@ validates against); some later parents may interleave once P1/P3 exist.
 | **P2** ✅ | **Skill Manifest Enrichment** (`produces`/`domain`/`status`) — *complete;* also drove broken `related:` refs 11→0 and orphans 48→0, flipping `lint-relationships` to blocking | one child per skill | 186 (+2 fix) |
 | **P3** ✅ | **Derived Component Catalog + CI Integration** — *complete;* `generated/catalog.json` is committed and gated on staleness (`lint-all.sh` step 5, blocking) | build-catalog script + catalog + CI + snapshot test | 3 |
 | **P4** ✅ | **Skill De-duplication & Repointing** — *complete, but **rescoped**; see the scope-correction note below* | ~~one child per skill flagged by the P1 duplication linter~~ → one child per **duplication-detector precision fix**, plus one per genuinely-mis-attributed skill | ~~~120–186~~ → **8** |
-| **P5** 🔄 | **Agent Deep Refactor** (absorbs epic #777) — ***in progress, 5/15; NOT complete.*** Its integration branch was merged to `main` early — see the interim-merge note below | one child per agent — behavioral directives, manifest fields, owns/does-not-own, description-as-trigger-surface, acceptance test (run it) | ~~13~~ → **15** (13 agents + 1 tooling child + close-out) |
+| **P5** 🔄 | **Agent Deep Refactor** (absorbs epic #777) — ***open: 9 of 13 agents at the standard; the last four are #1570.*** Its integration branch was merged to `main` early — see the interim-merge note below | one child per agent — behavioral directives, manifest fields, owns/does-not-own, description-as-trigger-surface, acceptance test (run it) | ~~13~~ → **15** (13 agents + 1 tooling child + close-out) |
 | **P6** | **Hook Deep Refactor** | one child per hook — determinism/<2s/idempotency audit, catalog/linter integration where relevant | 7 |
 | **P7** | **Command Refactor & Workflow-as-Data** | one child per workflow spec (~9 phase workflows) + one per command thinned/refactored (15) | ~24 |
 | **P8** | **Test & Schema Infrastructure Hardening** | one child per shared test-infra artifact (harness, assertions, runner, tests/scripts group, tests/schemas, agent-test coverage) + schema completeness | ~15 |
@@ -135,6 +141,10 @@ validates against); some later parents may interleave once P1/P3 exist.
 > **real** close-out child that closes #1208. This deviation sets no precedent — P6/P7/P8/P9 still merge at
 > parent completion. Live position, the binding conventions the exemplar (#1213) established, and the open
 > findings: `sdlc-context.json` → `architecture_review_campaign.p5_progress`.
+
+> *Update 2026-12-04: the note above is as written on 2026-08-02. `data-architect` followed on 2026-08-03, and
+> `domain-modeler`, `enterprise-architect`, `requirements-analyst` and `test-strategist` came through #1539.
+> Four agents remain (#1570). The integration branch was deleted on 2026-12-03, fully merged.*
 
 > **Note on #777:** the agent-refactor epic is **folded into P5**. product-strategist (already v2.0.0,
 > acceptance test passing) gets a light P5 child for the manifest fields + linter conformance only; the
@@ -240,10 +250,10 @@ tape.
 | P2 | `arch-review/p2-skill-manifest-enrichment` | **complete — merged to main** (parent #805; incl. 2 fix children) | 188 / 188 | ✅ |
 | P3 | `arch-review/p3-derived-catalog` | **complete — merged to main** (parent #1183) | 3 / 3 | ✅ |
 | P4 | `arch-review/p4-duplication-precision` | **complete — merged to main** (parent #1191; **rescoped** — see §4 scope correction: backlog audited as ~99% false positives, so the detector was fixed, not the skills; clusters 13→0, restatements 7→1, assertions 20→73) | 8 / 8 (~~0 / ~150~~) | ✅ |
-| P5 | `arch-review/p5-agent-refactor` | **IN PROGRESS — NOT complete** (parent #1208, **still open**). Merged to `main` at 5/15 as a **deliberate one-off deviation** from the merge-at-completion rule — see the §4 interim-merge note (2026-08-02). 4 of 13 agents refactored (`product-strategist`, `backend-engineer`, `frontend-engineer`, `platform-engineer`) + the manifest-field wiring child; agent→artifact edges 0→67. **9 agents remain**; the branch is re-synced from `main` for the second pass | 5 / 15 (~~0 / 13~~) | ⚠ merged early — **parent still open** |
-| P6 | — | not started | 0 / 7 | — |
-| P7 | — | not started | 0 / ~24 | — |
-| P8 | — | not started | 0 / ~15 | — |
-| P9 | — | not started | 0 / ~5 | — |
+| P5 | `arch-review/p5-agent-refactor` (deleted 2026-12-03, fully merged) | **Open** (parent #1208). Merged to `main` at 5/15 as a **deliberate one-off deviation** from the merge-at-completion rule (§4 note, 2026-08-02). 9 of 13 agents at the standard; the last four are #1570 | 6 / 15, plus 4 agents via #1539 | ⚠ merged early — **parent still open** |
+| P6 | — | dropped (D050) | 0 / 7 | — |
+| P7 | — | dropped (D050) | 0 / ~24 | — |
+| P8 | — | dropped (D050) | 0 / ~15 | — |
+| P9 | — | dropped (D050) | 0 / ~5 | — |
 
 _This table is updated at each major commit; it is the at-a-glance resume pointer._

@@ -28,9 +28,8 @@ RULES (each finding carries its code):
                  are example CONTENT (a `/home/ci-runner/` stack trace, a
                  Dockerfile `/app`) are deliberately not matched.
 
-POLICY: REPORT-ONLY in scripts/lint-all.sh until the Fresh-Eyes waves have
-migrated every skill, then flipped to BLOCKING. The script itself exits 1 when
-it finds anything, so the flip is a one-word change in the gate.
+POLICY: BLOCKING in scripts/lint-all.sh since #1569 left every skill clean. The
+script exits 1 when it finds anything.
 
 Usage:
   python3 scripts/lint-skill-layout.py                 # all skills, summary + findings

@@ -3,15 +3,13 @@
 A whole-repo traversal to find refactor ideas. It looks at the components **as they actually are**, not through CLAUDE.md / README.md / the Architecture Review charter. There are four lenses: **skill/agent depth, real-world usage, maintainability, portability**.
 
 - **Approved by Shafi:** 2026-10-11 (plan mode). The approval covers **discovery only**. Every change outside `discovery/` needs a separate "go" after Shafi reviews the backlog.
-- **Architecture Review campaign:** **paused at P5 (5/15), not abandoned.** The synthesis (pass 12) recommends whether P5–P9 continue, change or get dropped.
+- **Architecture Review campaign:** closing (D050, 2026-12-04): finish the four remaining agents (#1570), then close it; P6 to P9 are dropped.
 - **Branch:** notes live on `main` under `discovery/fresh-eyes/` (merged 2026-10-12; the `discovery/fresh-eyes` branch is retired). Each later pass runs on a short-lived branch off `main`.
 - **Execution:** one subagent at a time (parallel runs hit Shafi's session limits). Each pass writes its file before the next starts.
 
 ## Cold-start / resume
 
-1. Read this file and find the first pass that is not `done`.
-2. Read the finished pass files before it (pass 01 especially, because it shapes the later ones).
-3. Run that pass using the handoff rules below.
+Where the work is now: [HANDOFF.md](HANDOFF.md). All discovery passes are finished (the table below); the synthesis is decided (D050).
 
 ## Rules for every pass
 
@@ -45,7 +43,7 @@ A whole-repo traversal to find refactor ideas. It looks at the components **as t
 
 ## Refactor campaign progress (scope expanded 2026-10-11: discover + augment)
 
-Plan: `~/.claude/plans/now-that-opus-5-5-transient-blossom.md`. Phases A and B and Waves 1 and 2 are merged; Wave 3 (testing) is merged; the agent pass (#1539) is merged; see HANDOFF.md.
+Phases A and B, Waves 1 to 3 and the agent pass (#1539) are merged. Skill waves 4 to 9 are parked (D050). The original plan is in [handoff/fresh-eyes-plan.md](handoff/fresh-eyes-plan.md).
 
 | Phase | Parent | Status |
 |---|---|---|
@@ -54,15 +52,17 @@ Plan: `~/.claude/plans/now-that-opus-5-5-transient-blossom.md`. Phases A and B a
 | C — domain waves (per-skill issues) | — | **started 2026-10-19** (Shafi's go; depth/eval budget/Go compile check decided 2026-10-12) |
 | C / Wave 1 — strategy + discovery + validation (21 skills + 2 new) | #1292 | **done** — merged to main via #1375 (53af4ce). Findings: [wave-1-findings.md](wave-1-findings.md) (50); 15 research files; decisions D045, D046; 23 skills rebuilt (PRs #1351–#1374), all clean on structure, layout and evals |
 | C / Wave 2 — domain-modeling + architecture (24 skills + 1 new) | #1376 | **done** — merged to main via #1448 (d845109); 25 skills rebuilt (#1387–#1411, #1423), 7 research files, pipeline D047. Findings: [wave-2-findings.md](wave-2-findings.md). Follow-up #1438 merged via #1449 (918b31f) |
-| C / Wave 3 — testing (24 skills) | #1450 | **merged to `main` 2026-12-03 (PR #1535)** — decisions D048; all 24 skills rebuilt; eval follow-ups #1533 (python-unit-test) and #1534 (test-pyramid) done. Findings: [wave-3-findings.md](wave-3-findings.md). Branch `fresh-eyes/wave-3-testing`. Cold start: [HANDOFF.md](HANDOFF.md) |
-| Agent pass (13 agents) | #1539 | **merged to `main` 2026-12-03 (PR #1555)** — decisions D049; out-of-date lines fixed (#1540); test-strategist, requirements-analyst, enterprise-architect and domain-modeler at the P5 standard with passing acceptance tests (#1541–#1544); 9 of 13 agents done. Findings: [agent-pass-findings.md](agent-pass-findings.md). Branch `fresh-eyes/agent-pass`. Follow-ups #1552–#1554 |
+| C / Wave 3 — testing (24 skills) | #1450 | **merged to `main` 2026-12-03 (PR #1535)** — decisions D048; all 24 skills rebuilt; eval follow-ups #1533 (python-unit-test) and #1534 (test-pyramid) done. Findings: [wave-3-findings.md](wave-3-findings.md) |
+| Agent pass (13 agents) | #1539 | **merged to `main` 2026-12-03 (PR #1555)** — decisions D049; out-of-date lines fixed (#1540); test-strategist, requirements-analyst, enterprise-architect and domain-modeler at the P5 standard with passing acceptance tests (#1541–#1544); 9 of 13 agents done. Findings: [agent-pass-findings.md](agent-pass-findings.md). Follow-ups #1552–#1554 |
+| C / Waves 4 to 9 — the remaining skills | — | parked (D050) |
+| Synthesis follow-through | #1566 | **in progress** — #1567 and #1568 merged into `fresh-eyes/follow-through`; #1569 in PR #1573; #1570 next |
 
 Phase A facts a resuming session needs:
 - Evals live at ROOT `evals/<skill>/<case>/` — `claude plugin eval` refuses dirs inside `skills/`.
 - `tests/run-skill-evals.sh <skill>` passes only if all cases pass AND mean delta > 0. Cost ref: 3 cases × 3 runs × 2 arms ≈ $4.50–7; budget up to $7 per run (raised from ~$2/skill on 2026-10-30), the default cap; re-runs after a fix are fine.
 - Evals are written by a fresh subagent, not the rewriting session, and frozen in a `Freeze evals: <skill>` commit before the first run; a grader changed after that is logged in the PR (added 2026-10-30 on the user's go; applies from #1346 on). Brief: `skills/skill-authoring-standards/templates/eval-author-brief.md`.
 - Skill pointers start with `./`. A bare `templates/` or `scripts/` may be a product path (Helm) or repo-root scripts.
-- Layout baseline: 177/187 skills clean. The linter is report-only until the waves finish.
+- Layout: every skill is clean, and the linter and `validate-skill-structure.sh --all` block in the gate (since #1569).
 - Plan tooling runs from the main-tracking worktree, with `.state.json` symlinked to the primary checkout's.
 
 ## Side-task: required `summary` (DONE — merged to main in dc5d07f)

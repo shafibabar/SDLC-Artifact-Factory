@@ -18,6 +18,9 @@ Arguments text: `$ARGUMENTS`
    quoting the commit message exactly as given.
 4. This command itself is the approval checkpoint — no further confirmation
    needed before running step 3, since typing this slash command with a
-   message already is the explicit approval. Report the result: commit
-   pushed, sub-issue Status now In Review. Remind Shafi that review, merge,
-   and closing the PR/issue are manual from here — this tooling stops.
+   message already is the explicit approval. For a sub-issue whose PR targets
+   a branch other than the default one, the script also waits for CI (up to 45
+   minutes, so run it in the background), then merges, closes the sub-issue and
+   sets Status Done; it merges nothing unless CI is green. For one that targets
+   the default branch it stops at In Review: review, merge and close are manual.
+   Report which of these happened.

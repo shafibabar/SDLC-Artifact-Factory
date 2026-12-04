@@ -8,6 +8,15 @@ Format: [Semantic Version] — Date — Description
 
 ## [Unreleased]
 
+### Fixed (2026-12-04: records and checks tell the truth, synthesis package 2, #1569, PR #1573)
+
+- **Records:** CLAUDE.md, the READMEs, `sdlc-context.json`, the handoff, the build checklist, the Architecture Review record and `/skill-refactor` corrected. Work Record: each thing is written once, and records go in the same pull request as the change.
+- **Gate (now blocking):** broken references from commands, agents and hooks; component names; the skill layout; the per-skill structure rubric; every skill has a test or evals (`memory-recall` listed as the exception). Fixed the validator's false cross-skill case and three real failures (`go-dockerfile` 2.0.1, `reporting-spec` 2.2.0, `runbook-authoring` 1.3.0).
+- **Tests:** `--changed` covers every changed file and fails when nothing is selected; `--list` added; paid tests are announced. The two chaos tests are much faster. Tests no longer hard-code component counts.
+- **CI:** records-only changes run the gate alone on Linux; macOS runs only for scripts, tests, hooks or workflows (`scripts/classify-changes.sh`).
+- **Board script:** `exec_complete.py` merges only after CI is green for the pushed commit.
+- **Tidy-up:** `SETUP.md` and `requirements-dev.txt` added; machine-only Claude files ignored; `status` values defined; the one-off `migrate_context.py` and the empty `lsp/`, `mcp/`, `monitors/`, `output-styles/`, `themes/` folders removed (`memory-recall` 1.2.1).
+
 ### Fixed (2026-12-04: hooks stay in their lane and never switch off silently, #1568, PR #1572)
 
 - Every hook now acts only in a project that holds a product (`<project root>/artifacts/*/_manifest.json`). Other repositories are no longer blocked, warned, written to or given a `.gitignore` line; the methodology review agent returns at once for anything else. `artifacts/` counts only at the project root.

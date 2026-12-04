@@ -29,7 +29,7 @@ GLOSSARY_RE = re.compile(r"^(?:.*/)?glossary/(.+)\.md$")
 ADR_RE = re.compile(r"^(?:.*/)?decisions/adr/(.+)\.md$")
 CONTEXT_JSON_RE = re.compile(r"^sdlc-context\.json$")
 # Project memory nodes: decisions, open questions, build checklist, written by
-# /sdlc-start, agents, or migrate_context.py. Leaf names never start with "."
+# /sdlc-start or agents. Leaf names never start with "."
 # (that is where directory nodes keep their .abstract.md/.overview.md sidecars).
 SELF_RE = re.compile(r"^\.sdlc-memory/tree/self/([a-z_]+)/([^/.][^/]*)\.md$")
 
@@ -166,7 +166,7 @@ def _field(text: str, name: str) -> str:
 
 def build_self_texts(collection: str, raw_text: str) -> tuple[str, str, str]:
     """(abstract, overview) for a sdlc://self/<collection>/<id> node, matching
-    the overview conventions migrate_context.py writes and self_status.py reads:
+    the overview conventions self_status.py reads:
     open_questions -> "Status: <status>" (open unless it says resolved),
     build_checklist -> "<title> -- <status>", decisions -> "<decision> (<date>)".
     Accepts plain markdown (the memory-recall rule) or frontmatter fields."""

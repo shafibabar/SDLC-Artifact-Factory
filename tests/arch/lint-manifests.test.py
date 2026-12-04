@@ -20,7 +20,7 @@ repo, and returns a well-formed result + an integer exit code). Asserts:
     and a typo'd/unknown key on an agent (or a command) is REJECTED by
     additionalProperties:false rather than silently dropped by the projection;
   * lint() returns {'violations','summary','ok'} with per-kind pass/total and
-    the real-repo counts (186 skills, 13 agents, 16 commands, 1 hooks.json);
+    the real-repo counts (equal to what is on disk, and 1 hooks.json);
   * ok is the boolean complement of 'any violations';
   * main() runs and returns an int in {0,1}.
 
@@ -219,8 +219,10 @@ check("lint() returns a dict with the documented keys",
 summary = result.get("summary", {})
 FS_SKILLS = len(list((Path(__file__).resolve().parents[2] / "skills").glob("*/SKILL.md")))
 check(f"summary reports every skill on disk ({FS_SKILLS})", summary.get("skill", {}).get("total") == FS_SKILLS)
-check("summary reports 13 agents", summary.get("agent", {}).get("total") == 13)
-check("summary reports 16 commands", summary.get("command", {}).get("total") == 16)
+for kind, folder in (("agent", "agents"), ("command", "commands")):
+    on_disk = len(list((Path(__file__).resolve().parents[2] / folder).glob("*.md")))
+    check(f"summary reports every {kind} on disk ({on_disk})",
+          summary.get(kind, {}).get("total") == on_disk > 0)
 check("summary reports the hooks.json file", summary.get("hook", {}).get("total") == 1)
 check("violations is a list of '<file>: <reason>' strings",
       isinstance(result["violations"], list)

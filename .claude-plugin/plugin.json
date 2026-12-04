@@ -13,9 +13,8 @@
     "commands": "commands/",
     "hooks": "hooks/hooks.json",
     "scripts": "scripts/",
-    "lsp": "lsp/",
+    "lsp": ".lsp.json",
     "mcp": ".mcp.json",
-    "monitors": "monitors/",
     "bin": "bin/"
   },
 
@@ -36,7 +35,7 @@
     "/sdlc-next"
   ],
 
-  "_agent_roster_note": "Human-readable roster only — not a manifest key Claude Code reads. agents/*/AGENT.md is auto-discovered.",
+  "_agent_roster_note": "Human-readable roster only — not a manifest key Claude Code reads. agents/*.md is auto-discovered.",
   "agent_roster": [
     "product-strategist",
     "requirements-analyst",

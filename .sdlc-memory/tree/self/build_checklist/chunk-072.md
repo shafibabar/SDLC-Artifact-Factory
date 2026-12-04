@@ -1,6 +1,6 @@
 # Chunk 72: Architecture Review P5 — Agent Deep Refactor INTERIM CLOSE-OUT: 5 of 15 children merged to main (parent #1208 — STILL OPEN)
 
-**Status:** in-progress
+**Status:** complete — the interim merge is done. P5 itself is still open (#1208): 9 of 13 agents; the rest is #1570 (chunk 75). Corrected 2026-12-04 (#1569).
 
 **Completed:** 
 

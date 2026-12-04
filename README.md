@@ -4,9 +4,9 @@
 
 **Author:** Shafi Babar | **Version:** 0.1.0 | **Status:** Active Development
 
-> **Active work (2026-10-11 →):** the **Fresh-Eyes Refactor** — every skill augmented with the `research/` library where it applies and restructured to a seven-folder progressive-disclosure spec (`references/ resources/ templates/ examples/ steps/ scripts/ assets/`), with research grounding declared in a `sources:` field and behaviour proven by per-skill evals that must beat the no-plugin baseline. Phase A (the standard and its tooling) is parent issue #1224; resume from `discovery/fresh-eyes/README.md`. The Architecture Review campaign below is **paused at P5 (5/15)**, not abandoned.
+> **Active work (2026-12-04):** the follow-through on the Fresh-Eyes synthesis (parent #1566). Where it stands: [`discovery/fresh-eyes/HANDOFF.md`](discovery/fresh-eyes/HANDOFF.md). The **Fresh-Eyes Refactor** before it rebuilt 76 of 190 skills to a seven-folder progressive-disclosure spec (`references/ resources/ templates/ examples/ steps/ scripts/ assets/`), with research grounding in a `sources:` field and per-skill evals that must beat the no-plugin baseline; the remaining skill waves are parked.
 >
-> **Paused:** the **Architecture Review campaign** — making the platform's component relationships and standards machine-explicit and self-enforcing (manifests as enriched frontmatter, a derived catalog, declarative workflow specs, and a consistency linter). The governance foundation (P1) is merged — component-frontmatter schemas + a consistency linter gate (`scripts/lint-all.sh`, CI-enforced) — skill manifest enrichment (P2) is complete (all 186 skills declare `produces`/`domain`/`status`, driving broken cross-references and orphan skills to 0), the derived component catalog (P3) is live — [`generated/catalog.json`](generated/catalog.json) is derived from component frontmatter, committed for review, and gated on staleness so it can never drift from the tree — and skill de-duplication (P4) is complete, though **not** as chartered: auditing the duplication backlog before acting on it showed ~99% of it was false positives (the *mandated* artifact-frontmatter template recurring across 62 skills is compliance, not duplication), so P4 sharpened the detector instead of deleting compliant skill prose, taking [`generated/duplication-report.md`](generated/duplication-report.md) from 13 recurring-block clusters + 7 restatements to **0 + 1** — that last one an accepted, explained finding rather than open work. **The agent deep refactor (P5) is under way and is *not* finished: 5 of 15 children are done** (`product-strategist`, `backend-engineer`, `frontend-engineer`, `platform-engineer`, plus the child that wired agent manifest fields through the linter and catalog), taking agent→artifact edges from 0 to 67 and closing a real hole where a typo'd agent field passed the governance gate silently. That work was merged to `main` early, at 5/15 rather than at parent completion, so five finished and verified refactors would not sit on a branch indefinitely — a deliberate one-off deviation from the campaign's own merge rule. **9 agents still have no P5 child**, so a merged P5 branch does not mean a completed P5. See [`ARCHITECTURE-REVIEW-CAMPAIGN.md`](ARCHITECTURE-REVIEW-CAMPAIGN.md) for the plan and resumable status.
+> **Closing:** the **Architecture Review campaign** made the plugin's component relationships and standards machine-checked: frontmatter schemas and a governance gate (`scripts/lint-all.sh`, run by CI), `produces`/`domain`/`status` fields on every skill, a derived [`generated/catalog.json`](generated/catalog.json), and a sharper duplication report. 9 of 13 agents are at its agent standard; the last four are #1570, after which it closes and its later phases (P6 to P9) are dropped. The plan as written: [`ARCHITECTURE-REVIEW-CAMPAIGN.md`](ARCHITECTURE-REVIEW-CAMPAIGN.md).
 
 ---
 
@@ -83,7 +83,7 @@ Building software products at a professional quality bar requires deep, simultan
 |---|---|
 | **Repository Purpose** | Claude Code plugin for full-lifecycle, artifact-producing SDLC automation |
 | **Status** | Active Development |
-| **Maturity** | Complete and live-verified (186 skills, 13 agents, 16 commands, 7 hooks, 7 schemas) — Fresh-Eyes Refactor active: Waves 1 to 3 merged (Wave 3, testing, 24 skills rebuilt, merged 2026-12-03); agent pass merged (9 of 13 agents at the P5 standard); Architecture Review campaign paused at P5 (9 of 13 agents done) |
+| **Maturity** | 190 skills, 13 agents, 16 commands, 11 hook handlers on 4 events, 7 schemas. Skill Waves 1 to 3 and the agent pass are merged (9 of 13 agents at the P5 standard); synthesis follow-through in progress; never yet run end to end through all eight phases |
 | **Documentation Standard** | Markdown, GitHub-compatible, frontmatter-governed |
 | **Governance Model** | Methodology-first; DDD, Event Storming, TDD, BDD, and SOLID are non-negotiable |
 | **Target Users** | Product Managers, Architects, Engineers, AI Engineers, Enterprise Teams |
@@ -209,9 +209,9 @@ sdlc-artifact-factory/
 │   └── hooks.json
 ├── scripts/                  # Shell scripts backing hooks.json and commands
 ├── schemas/                  # sdlc-config.schema.json + sdlc-manifest.schema.json — Draft 2020-12, tested
-├── mcp/                      # MCP server definitions           (deferred)
-├── lsp/                      # LSP integrations                 (deferred)
-├── monitors/, output-styles/, themes/, bin/   # placeholders
+├── bin/                      # placeholder
+├── SETUP.md                  # Setting up a new machine to work on this repository
+├── requirements-dev.txt      # Python packages for the gate and the tests
 ├── README.md
 ├── LICENSE
 └── CHANGELOG.md
@@ -228,8 +228,7 @@ Skills carry exactly one definition file per component (`SKILL.md`) and are pure
 | `agents/` | Reasoning specialists | Architecture lead | One flat `<name>.md` per agent — auto-discovered, verified |
 | `commands/` | User-facing slash commands | Product/engineering | One real `<name>.md` per command — auto-discovered, verified |
 | `hooks/` | Event-driven governance | Platform/governance | One `hooks.json` binding all hooks to real events — auto-discovered |
-| `mcp/` | External system integrations | Platform engineering | `.mcp.json` at repo root (deferred); this directory holds supporting assets |
-| `lsp/` | Code intelligence integrations | Engineering | `.lsp.json` at repo root (deferred); this directory holds supporting assets |
+| `.mcp.json`, `.lsp.json` | External system and code intelligence integrations | Platform engineering | Empty today (deferred) |
 | `scripts/` | Shell scripts invoked by hooks/commands | Engineering | `<action>-<noun>.sh`, referenced directly — no discovery mechanism, not "Tools" (that term means MCP-exposed tools in real Claude Code) |
 | `bin/` | PATH executables | Platform engineering | Executables for Bash tool |
 
@@ -364,7 +363,7 @@ Commands are single files (`commands/<name>.md`), invoked as `/<name>`. Frontmat
 | `model` | No | Overrides the default model for this command's turn |
 | `disable-model-invocation` | No | `true` = only runs when a user explicitly types `/<name>`, never auto-invoked |
 
-The body is a prompt, not a workflow spec: it instructs Claude what to read (`sdlc-context.json`, upstream artifacts) and which agent to invoke via the Agent tool, with `$ARGUMENTS` or `$0`/`$1`... substituting user input. A command cannot programmatically call an agent — only instruct Claude to do so.
+The body is a prompt, not a workflow spec: it instructs Claude what to read (the product's state from `scripts/product-state.py status`, upstream artifacts) and which agent to invoke via the Agent tool, with `$ARGUMENTS` or `$0`/`$1`... substituting user input. A command cannot programmatically call an agent — only instruct Claude to do so.
 
 #### Hook Configuration
 
@@ -488,7 +487,7 @@ Pointers are relative and start with `./`; no folder is created empty. `scripts/
 
 **Agents** — Purpose, Responsibilities, Non-Responsibilities, Inputs, Outputs, Decision Process, Workflow, Escalation Rules, Examples, Edge Cases.
 
-**Commands** — A prompt, not a spec document: what to read (`sdlc-context.json`, upstream artifacts), what to check before proceeding, which agent to invoke via the Agent tool and with what context, what to report back. `$ARGUMENTS`/`$0`/`$1` substitute user input.
+**Commands** — A prompt, not a spec document: what to read (the product's state from `scripts/product-state.py status`, upstream artifacts), what to check before proceeding, which agent to invoke via the Agent tool and with what context, what to report back. `$ARGUMENTS`/`$0`/`$1` substitute user input.
 
 **Hooks** — Not prose at all: a `hooks.json` entry (event, matcher, handler type, handler payload). The "purpose," "trigger condition," and "failure handling" a HOOK.md would have described are instead: the event+matcher (trigger), the handler itself (logic), and the exit code / `permissionDecision` (failure handling).
 
@@ -776,7 +775,7 @@ Service Account     Certificate-Based
 { "status": "error", "code": "PERMISSION_DENIED", "message": "..." }
 ```
 
-**MCP subdirectory structure:**
+**MCP subdirectory structure (planned; the folder does not exist yet):**
 
 ```
 mcp/
@@ -816,7 +815,7 @@ mcp/
 | C# | `omnisharp` |
 | Rust | `rust-analyzer` |
 
-**LSP subdirectory structure:**
+**LSP subdirectory structure (planned; the folder does not exist yet):**
 
 ```
 lsp/
@@ -844,7 +843,7 @@ lsp/
 - Scripts must not make business decisions — judgment-based checks are `prompt`/`agent`-type hooks instead, consulting a skill
 - A script reads JSON on stdin (when invoked as a hook handler) and signals via exit code: `0` pass, `2` block (with an actionable message on stderr), other = non-blocking error
 
-**This plugin's planned scripts:**
+**Example and planned scripts** (most of this table is not built; the hook scripts that exist are in `scripts/`):
 
 | Script | Purpose |
 |---|---|
@@ -1144,10 +1143,10 @@ Any component that supports multiple tenants must enforce:
 
 ### Delivered So Far
 
-- **Skills:** 186, flat under `skills/<name>/SKILL.md` — verified discoverable. All 186 carry `produces`/`domain`/`status` manifest fields (Architecture Review P2). Domain grouping (15 domains — strategy (8), discovery (11), domain-modeling (9), architecture (9), security (9), ux (4), data-architecture (7), backend-engineering (16), observability (7 — instrumentation + stack), frontend-engineering (14), test-engineering (12), platform (12), data-analytics (7), validation (5), governance (6)) survives as a logical tag in `sdlc-context.json`'s `skill_domains`, not as a directory.
+- **Skills:** 190, flat under `skills/<name>/SKILL.md` — verified discoverable. All carry `produces`/`domain`/`status` manifest fields. 14 domains — testing (24), validation (5), security (9), architecture (13), domain-modeling (12), observability (8), data (15), governance (9), platform (18), strategy (9), backend (41), frontend (13), discovery (10), ux (4) — as a frontmatter field, not a directory. [`generated/catalog.json`](generated/catalog.json) is the current list.
 - **Agents:** 13 of 13 — product-strategist, requirements-analyst (Ideate + Customer Validation), domain-modeler, enterprise-architect, ux-architect, data-architect, security-architect, security-engineer, backend-engineer, frontend-engineer, test-strategist, platform-engineer, data-engineer. Flat `agents/<name>.md`, verified discoverable.
-- **Commands:** 16 of 16 — all phase-driver, navigation, and cross-cutting commands, verified discoverable and one verified by live invocation (`/sdlc-memory-install`, added by #1568, has not been run in a live session).
-- **Hooks:** 7 real hooks in `hooks/hooks.json` (9 originally planned, 3 consolidated into 1 once bound to a real event — see CHANGELOG), backed by 6 scripts under `scripts/`. Every hook and every script individually triggered and its outcome verified, not just read — 3 real bugs found and fixed in the process.
+- **Commands:** 16 — all phase-driver, navigation, and cross-cutting commands, verified discoverable. `/sdlc-memory-install` (#1568) has not been run in a live session.
+- **Hooks:** 11 handlers in `hooks/hooks.json` on four events (`SessionStart`, `UserPromptSubmit`, `PreToolUse`, `PostToolUse`): 9 shell scripts under `scripts/` and 2 review agents. Each script has tests under `tests/scripts/`; the hook bindings themselves are checked by `tests/hooks/`, which makes paid model calls and does not run in CI.
 - **Schemas:** 7 total (Draft 2020-12). `schemas/sdlc-config.schema.json` and `schemas/sdlc-manifest.schema.json` formalize the two governance skills' shapes. Five component-frontmatter schemas (`skill`, `agent`, `command`, `hook`, `workflow`) were added during Architecture Review P1 and are validated by `scripts/lint-all.sh` on every PR. Tested against the real `jsonschema` library.
 - **Memory engine:** `scripts/memory/` — a self-contained, OpenViking-parity context/retrieval engine. A repo holding a product gets its own `.sdlc-memory/` with hybrid dense+sparse search (the dense libraries installed only on request), hotness lifecycle scoring, and automatic indexing on artifact writes. `SessionStart` and `UserPromptSubmit` hooks surface orientation automatically each session/turn.
 
@@ -1163,7 +1162,8 @@ Any component that supports multiple tenants must enforce:
 
 - Automated frontmatter validation on every PR (`scripts/lint-all.sh`, wired into `.github/workflows/governance.yml`)
 - Naming convention enforcement (`scripts/naming-convention-enforcer.sh`)
-- Cross-reference validation — broken `related:`/`skills:` refs are a blocking gate failure (`scripts/lint-relationships.py`)
+- Cross-reference validation — broken `related:`/`skills:` refs, commands, agents or hooks pointing at things that do not exist, and component names that break the naming rule are blocking gate failures (`scripts/lint-relationships.py`)
+- Skill structure — the folder layout and each `SKILL.md`'s rubric are blocking gate checks (`scripts/lint-skill-layout.py`, `scripts/validate-skill-structure.sh --all`)
 - Derived catalog staleness check — `generated/catalog.json` must match the component tree or the gate fails
 
 ### Planned Automation

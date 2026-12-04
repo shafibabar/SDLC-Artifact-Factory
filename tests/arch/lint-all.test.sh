@@ -7,8 +7,8 @@
 #   * is executable (the CI job and the arch smoke view both exec it directly);
 #   * exits 0 on the current integration branch — i.e. every BLOCKING step
 #     (schema + arch tests, lint-manifests, lint-relationships, catalog
-#     staleness) is green, and the report-only step (lint-duplication) never
-#     gates;
+#     staleness, skill layout, portability, skill structure) is green, and the
+#     report-only step (lint-duplication) never gates;
 #   * still emits the dynamic broken-ref count for lint-relationships, and
 #     labels that step BLOCKING (it was REPORTING ONLY until P2 drove the count
 #     to 0 — the label is pinned so a silent regression is caught);
@@ -77,7 +77,7 @@ fi
 # 6. the relationship step is BLOCKING since P2 close-out (it was REPORTING ONLY
 #    while the backlog stood). Pin the label so a silent regression to
 #    report-only is caught.
-if grep -qE "STEP 4/7[[:space:]]+lint-relationships\.py[[:space:]]+\[BLOCKING\]" <<<"$GATE_OUT"; then
+if grep -qE "STEP 4/8[[:space:]]+lint-relationships\.py[[:space:]]+\[BLOCKING\]" <<<"$GATE_OUT"; then
   ok "lint-relationships labelled BLOCKING"
 else
   bad "lint-relationships labelled BLOCKING" "label absent or still REPORTING ONLY"
@@ -85,16 +85,16 @@ fi
 
 # 7. the P3 catalog-staleness step runs, is labelled BLOCKING, and reports the
 #    committed catalog as current on a green tree
-if grep -qE "STEP 5/7[[:space:]]+build-catalog\.py --check[[:space:]]+\[BLOCKING\]" <<<"$GATE_OUT"; then
+if grep -qE "STEP 5/8[[:space:]]+build-catalog\.py --check[[:space:]]+\[BLOCKING\]" <<<"$GATE_OUT"; then
   ok "catalog staleness step present and labelled BLOCKING"
 else
   bad "catalog staleness step present and labelled BLOCKING" "step 5 banner absent"
 fi
 
-if grep -qE "STEP 6/7[[:space:]]+lint-skill-layout\.py[[:space:]]+\[REPORT-ONLY\]" <<<"$GATE_OUT"; then
-  ok "gate runs lint-skill-layout as step 6, REPORT-ONLY"
+if grep -qE "STEP 6/8[[:space:]]+lint-skill-layout\.py[[:space:]]+\[BLOCKING\]" <<<"$GATE_OUT"; then
+  ok "gate runs lint-skill-layout as step 6, BLOCKING"
 else
-  bad "gate runs lint-skill-layout as step 6, REPORT-ONLY" "step 6 banner absent"
+  bad "gate runs lint-skill-layout as step 6, BLOCKING" "step 6 banner absent"
 fi
 if grep -q "lint-skill-layout summary:" <<<"$GATE_OUT"; then
   ok "step 6 prints the layout summary"
@@ -102,7 +102,7 @@ else
   bad "step 6 prints the layout summary" "summary block absent"
 fi
 
-if grep -qE "STEP 7/7[[:space:]]+lint-portability\.py[[:space:]]+\[BLOCKING\]" <<<"$GATE_OUT"; then
+if grep -qE "STEP 7/8[[:space:]]+lint-portability\.py[[:space:]]+\[BLOCKING\]" <<<"$GATE_OUT"; then
   ok "gate runs lint-portability as step 7, BLOCKING"
 else
   bad "gate runs lint-portability as step 7, BLOCKING" "step 7 banner absent"
@@ -111,6 +111,17 @@ if grep -qE "lint-portability: [0-9]+ script\(s\) clean" <<<"$GATE_OUT"; then
   ok "step 7 reports the scripts clean"
 else
   bad "step 7 reports the scripts clean" "clean line absent"
+fi
+
+if grep -qE "STEP 8/8[[:space:]]+validate-skill-structure\.sh[[:space:]]+\[BLOCKING\]" <<<"$GATE_OUT"; then
+  ok "gate runs validate-skill-structure as step 8, BLOCKING"
+else
+  bad "gate runs validate-skill-structure as step 8, BLOCKING" "step 8 banner absent"
+fi
+if grep -qE "validate-skill-structure: [0-9]+ skill\(s\) clean" <<<"$GATE_OUT"; then
+  ok "step 8 reports every skill clean"
+else
+  bad "step 8 reports every skill clean" "clean line absent"
 fi
 
 if grep -q "catalog is current" <<<"$GATE_OUT"; then

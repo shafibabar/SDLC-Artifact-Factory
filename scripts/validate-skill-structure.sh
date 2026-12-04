@@ -1,12 +1,18 @@
 #!/usr/bin/env bash
 # validate-skill-structure.sh <path-to-SKILL.md>
+# validate-skill-structure.sh --all [skills-folder]
+#
+# --all checks every <skills-folder>/*/SKILL.md (default: this repository's
+# skills/), prints only what fails, and is a BLOCKING step of scripts/lint-all.sh.
 #
 # Checks a single SKILL.md against the skill-authoring-standards rubric:
 #   1. Required frontmatter fields present in the canonical order
 #   2. Body line count flagged if it exceeds the 200-line split threshold
 #   3. Pointer integrity — bidirectional, across every spec folder:
 #      a. Every <folder>/<file> the body mentions exists on disk
-#         (folder = references|resources|templates|examples|steps|scripts|assets)
+#         (folder = references|resources|templates|examples|steps|scripts|assets).
+#         A bare references/ path is another skill's, not a missing file, when
+#         that sibling skill is named in the same paragraph and has the file.
 #      b. The folder spec itself — delegated to scripts/lint-skill-layout.py, the
 #         single definition of the layout rules: entry file, allowed folders,
 #         no empty dirs, every file reachable from SKILL.md (transitively), and
@@ -20,6 +26,31 @@
 #   bash scripts/validate-skill-structure.sh skills/my-skill/SKILL.md
 
 set -uo pipefail
+
+if [[ "${1:-}" == "--all" ]]; then
+  ROOT="${2:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/skills}"
+  total=0
+  broken=0
+  for file in "$ROOT"/*/SKILL.md; do
+    [[ -f "$file" ]] || continue
+    total=$((total + 1))
+    if ! out="$(bash "${BASH_SOURCE[0]}" "$file" 2>&1)"; then
+      broken=$((broken + 1))
+      echo "--- $file"
+      grep '^FAIL:' <<<"$out" || echo "$out"
+    fi
+  done
+  if [[ $total -eq 0 ]]; then
+    echo "validate-skill-structure: no SKILL.md found under $ROOT"
+    exit 1
+  fi
+  if [[ $broken -gt 0 ]]; then
+    echo "validate-skill-structure: $broken of $total skill(s) failed"
+    exit 1
+  fi
+  echo "validate-skill-structure: $total skill(s) clean"
+  exit 0
+fi
 
 SKILL_FILE="${1:-}"
 if [[ -z "$SKILL_FILE" ]]; then
@@ -89,6 +120,33 @@ done < <( { grep -oE "\./($FOLDERS)/[A-Za-z0-9_./-]*[A-Za-z0-9_-]\.[A-Za-z0-9]+"
               | sed -E 's#^[^r]##'; } \
           | sed 's#^\./##' | sort -u)
 
+# sibling_owner <references/file> — succeeds, printing the owning skill, when
+# EVERY mention of it sits in a paragraph that also names (in backticks) a
+# sibling skill holding that file. A ./ mention is always this skill's own.
+sibling_owner() {
+  python3 - "$SKILL_FILE" "$1" <<'PY'
+import re, sys
+from pathlib import Path
+skill_file, ref = Path(sys.argv[1]).resolve(), sys.argv[2]
+siblings = skill_file.parent.parent
+mention = re.compile(r"(?<![A-Za-z0-9_-])" + re.escape(ref) + r"(?![A-Za-z0-9_-])")
+owners = set()
+for paragraph in re.split(r"\n[ \t]*\n", skill_file.read_text(encoding="utf-8", errors="replace")):
+    if not mention.search(paragraph):
+        continue
+    if "./" + ref in paragraph:
+        sys.exit(1)
+    found = [n for n in re.findall(r"`([a-z0-9-]+)`", paragraph)
+             if n != skill_file.parent.name and (siblings / n / ref).is_file()]
+    if not found:
+        sys.exit(1)
+    owners.add(found[0])
+if not owners:
+    sys.exit(1)
+print(", ".join(sorted(owners)))
+PY
+}
+
 if [[ "${#mentioned[@]}" -eq 0 ]]; then
   pass "no folder files mentioned in body (nothing to check)"
 else
@@ -96,6 +154,8 @@ else
     target="$SKILL_DIR/$ref"
     if [[ -f "$target" ]]; then
       pass "referenced file exists: $ref"
+    elif owner="$(sibling_owner "$ref")"; then
+      pass "referenced file belongs to a named skill: $ref ($owner)"
     else
       fail "referenced file missing on disk: $ref (mentioned in body but does not exist)"
     fi
